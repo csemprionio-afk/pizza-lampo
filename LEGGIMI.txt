@@ -1,0 +1,1 @@
+Solo il pacchetto del sito web per Cloudflare Pages. Non tocca l'app (ramo main).
