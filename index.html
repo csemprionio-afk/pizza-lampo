@@ -1665,7 +1665,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch">✕ Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 91</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 92</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -1828,6 +1828,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
           <label class="field">Tastiera sullo schermo<select id="setVkb"><option value="auto">Automatica: compare quando scrivi col dito</option><option value="on">Sempre</option><option value="off">Mai (uso la tastiera del PC)</option></select></label>
           <label class="field">Animazioni su questo dispositivo<select id="setAnim"><option value="auto">Belle e leggere (consigliato): lampi e neve sempre, il resto si muove a tratti</option><option value="full">Sempre complete</option><option value="lite">Leggere: tutto più fluido sui PC lenti</option></select></label>
           <label class="check"><input type="checkbox" id="setCfd"> <b>Schermo per il cliente</b>: mentre fai un ordine al banco, il chiosco mostra al cliente dal vivo pizze, prezzi e totale</label>
+          <label class="check"><input type="checkbox" id="setWeb"> <b>Ordini dal sito</b>: questo PC riceve gli ordini fatti sul sito e pubblica gli orari liberi del forno. Attivalo <b>solo sul PC della cassa</b>.</label>
           <button class="ghost" id="printTest">Stampa uno scontrino di prova</button>
           <label class="field">PIN per uscire dal chiosco<input type="text" id="setPin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Nessun PIN"></label>
           <p class="note">Sul chiosco tieni premuto il logo in alto a sinistra per 2 secondi e inserisci il PIN. Il PIN iniziale è 1234: cambialo. Se lo lasci vuoto si esce senza PIN.</p>
@@ -6653,7 +6654,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 91;
+  const APPVER = 92;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -7688,6 +7689,170 @@ window.PLForno = (function(){
   send({ type: 'hello' }, false);
   syncBadge();
   cloudInit();
+  /* =========================== ORDINI DAL SITO (web1) ===========================
+     Il sito di Pizza Lampo NON scrive mai negli ordini dell'app. Funziona così:
+     1) questo PC (solo quello con «Ordini dal sito» attivo) pubblica in pub/sito il menu e gli orari
+        liberi del forno, calcolati con la stessa Linea del forno della cassa (solo orari e numeri, nessun nome);
+     2) il cliente lascia la richiesta in webOrders/{id} (stato «nuovo»);
+     3) questo PC la controlla (prodotti e prezzi presi dal menu della cassa, orario ancora libero),
+        la trasforma in un normale ordine al telefono con ritiro (numero T..) e risponde al cliente
+        (accettato con numero, oppure rifiutato con un orario alternativo);
+     4) quando l'ordine cambia stato (pronto, ritirato, annullato) il cliente lo vede sul sito.
+     Con la casella spenta non succede nulla: l'app funziona esattamente come prima. */
+  (function webSito(){
+    const KEY = 'pl-web-ricevi', DEV = 'pl-web-dev';
+    const devId = (() => { try { let d = localStorage.getItem(DEV); if (!d){ d = 'w' + Math.random().toString(36).slice(2, 10); localStorage.setItem(DEV, d); } return d; } catch(e){ return 'w' + tabId; } })();
+    const ricevo = () => { try { return localStorage.getItem(KEY) === '1'; } catch(e){ return false; } };
+    const MAXQ = 30, MAXRIGHE = 40, ANTICIPO = 20;   // minuti minimi tra adesso e il ritiro
+    const fatti = new Set(), statoInviato = new Map();
+    let unsub = null, pubSig = '', pubAt = 0, lockOk = false, lockAt = 0, timer = null;
+
+    /* casella nelle impostazioni (vale solo per questo dispositivo) */
+    const box = $('setWeb');
+    if (box){
+      box.checked = ricevo();
+      box.addEventListener('change', e => {
+        try { localStorage.setItem(KEY, e.target.checked ? '1' : '0'); } catch(err){}
+        if (e.target.checked){ feedback('Questo PC riceve gli ordini dal sito e pubblica gli orari liberi del forno.', 'ok'); avvia(); }
+        else { feedback('Ordini dal sito fermati su questo PC: sul sito risultano chiusi.', 'ok'); ferma(true); }
+      });
+    }
+
+    /* menu per il sito: solo i dati pubblici (niente foto, niente prodotti nascosti) */
+    function menuPub(){
+      return (state.menu || []).filter(m => m && m.name && !m.off && !m.fuori && !isBk(m) && m.mode !== 'massimo')
+        .map(m => ({ n: m.name, c: m.cat || '', p: +m.price || 0, i: m.ing || '', a: Array.isArray(m.all) ? m.all.filter(x => typeof x === 'number') : [],
+          md: m.mode === 'parti' ? 'parti' : '', pp: +m.pp || 0, gs: +m.gusti || 0, sh: m.shape || '' }));
+    }
+    /* orari liberi: per ogni fascia, quante pizze tonde ci stanno ancora nel verde, e se ci sta una famiglia / una metro */
+    function giornoPub(d0){
+      const today = d0 === startOfDay(Date.now());
+      const b = today ? fornoBase() : fornoBase(d0 + 60000), idx = menuIdx(), out = [];
+      const min = Date.now() + ANTICIPO * 60000;
+      b.slots.forEach((s, j) => {
+        if (j < b.cur || s.t1 < min) return;
+        let n = 0;
+        while (n < MAXQ && FN.fitAt(b, [{ name: '__tonda__', q: n + 1, price: 0, g: 'pizze' }], idx, j) === 'verde') n++;
+        const fam = FN.fitAt(b, [{ name: 'Pizza famiglia', q: 1, price: 0, g: 'pizze' }], idx, j) === 'verde' ? 1 : 0;
+        const metro = FN.fitAt(b, [{ name: 'Pizza al metro', q: 1, price: 0, g: 'pizze' }], idx, j) === 'verde' ? 1 : 0;
+        out.push([s.t1, n, fam, metro]);
+      });
+      return { d: d0, s: out };
+    }
+    function pubblica(forza){
+      if (!cloud.db) return;
+      const d0 = startOfDay(Date.now()), d1 = startOfDay(d0 + 36 * 3600000);
+      let dati;
+      try {
+        dati = { v: 1, aperto: ricevo() && lockOk, slot: fornoCfgRaw().slot || 15, menu: menuPub(), giorni: ricevo() && lockOk ? [giornoPub(d0), giornoPub(d1)] : [] };
+      } catch(e){ console.warn('pub/sito', e); return; }
+      const sig = JSON.stringify(dati);
+      /* scrive solo se qualcosa è cambiato (al massimo ogni 20 s) e comunque ogni 5 minuti per dire «la cassa è accesa» */
+      if (!forza && ((sig === pubSig && Date.now() - pubAt < 5 * 60000) || Date.now() - pubAt < 20000)) return;
+      pubSig = sig; pubAt = Date.now(); dati.at = Date.now();
+      cloud.db.doc('pub/sito').set(dati).catch(e => console.warn('pub/sito', e));
+    }
+
+    /* un solo PC riceve gli ordini: «lucchetto» con battito ogni minuto */
+    async function prendiLucchetto(){
+      try {
+        const s = await cloud.db.doc('pl/web').get(), d = s.exists ? plain(s.data()) : null;
+        if (!d || d.dev === devId || Date.now() - (+d.at || 0) > 3 * 60000){
+          await cloud.db.doc('pl/web').set({ dev: devId, at: Date.now() }); lockOk = true; lockAt = Date.now();
+        } else if (lockOk || !lockAt){
+          lockOk = false; lockAt = Date.now();
+          feedback('Gli ordini dal sito li sta già ricevendo un altro PC: su questo restano spenti.', 'warn');
+        }
+      } catch(e){ console.warn('pl/web', e); }
+    }
+
+    function rispondi(id, patch){ return cloud.db.doc('webOrders/' + id).update(Object.assign({ aggiornato: Date.now() }, patch)).catch(e => console.warn('webOrders', e)); }
+    function primoLibero(items, d0){
+      const b = d0 === startOfDay(Date.now()) ? fornoBase() : fornoBase(d0 + 60000), min = Date.now() + ANTICIPO * 60000;
+      for (let j = Math.max(0, b.cur); j < b.slots.length; j++){
+        if (b.slots[j].t1 < min) continue;
+        if (FN.fitAt(b, items, menuIdx(), j) === 'verde') return b.slots[j].t1;
+      }
+      return 0;
+    }
+
+    function controlla(id, r){
+      if (fatti.has(id)) return;
+      fatti.add(id);
+      const gia = state.orders.find(o => o.web === id);                  // già trasformato: ripete solo la risposta
+      if (gia){ rispondi(id, { stato: 'accettato', num: labOf(gia), due: gia.due || 0, orderId: gia.id, totale: gia.total }); return; }
+      const rifiuta = (motivo, proposta) => rispondi(id, { stato: 'rifiutato', motivo, proposta: proposta || 0 });
+      const righe = Array.isArray(r.righe) ? r.righe.slice(0, MAXRIGHE) : [];
+      if (!righe.length) return rifiuta('Ordine vuoto.');
+      const lines = [], note = [];
+      for (const x of righe){
+        const m = byName(String(x.n || ''));
+        if (!m || m.off || m.fuori || isBk(m) || m.mode === 'massimo') return rifiuta('«' + String(x.n || '').slice(0, 40) + '» non è più disponibile. Aggiorna il menu e riprova.');
+        const q = Math.max(1, Math.min(MAXQ, Math.round(+x.q || 1)));
+        let gusti = [], price = +m.price || 0;
+        if (m.mode === 'parti'){
+          gusti = (Array.isArray(x.gusti) ? x.gusti : []).map(String).filter(n => byName(n)).slice(0, +m.gusti || 5);
+          price = (+m.price || 0) + (+m.pp || 0) * gusti.filter(n => n !== 'Margherita').length;
+        }
+        lines.push({ name: m.name, q, price, g: groupOf(m), gusti });
+        if (x.nota) note.push(m.name + ': ' + String(x.nota).slice(0, 120));
+      }
+      const due = +r.due || 0, d0 = startOfDay(due), oggi = startOfDay(Date.now());
+      if (!due || d0 < oggi || d0 > startOfDay(oggi + 36 * 3600000) || due < Date.now() + 10 * 60000) return rifiuta('Orario di ritiro non valido.');
+      const items = buildItems(lines); items.forEach(enrichItem);
+      const b = d0 === oggi ? fornoBase() : fornoBase(d0 + 60000);
+      const j = b.slots.findIndex(s => s.t1 === due);
+      const tono = j >= b.cur && j >= 0 ? FN.fitAt(b, items, menuIdx(), j) : '';
+      if (!tono) return rifiuta('Alle ' + hhmm(due) + ' il forno si è appena riempito.', primoLibero(items, d0));
+      const tel = String(r.tel || '').slice(0, 20), nome = String(r.nome || '').slice(0, 60);
+      const nt = ['ORDINE DAL SITO'].concat(note, r.note ? [String(r.note).slice(0, 300)] : []).join(' · ');
+      const o = createOrder(lines, 'telefono', { cliente: nome, tel, telN: digits(tel), due, note: nt, web: id });
+      statoInviato.set(id, 'accettato');
+      rispondi(id, { stato: 'accettato', num: labOf(o), due, orderId: o.id, totale: o.total });
+      blip(true);
+      feedback('Nuovo ordine dal SITO: ' + labOf(o) + ' · ' + nome + ' · ritiro ' + dueLabel(due) + '.', 'ok');
+      try { toast('Ordine dal sito ' + labOf(o), nome + ' · ritiro ' + dueLabel(due) + ' · ' + eur(o.total) + ' da pagare al ritiro.'); } catch(e){}
+    }
+
+    /* lo stato dell'ordine in cassa torna al cliente sul sito */
+    function specchia(){
+      (state.orders || []).forEach(o => {
+        if (!o.web) return;
+        const st = o.status === 'annullato' ? 'annullato' : o.status === 'ritirato' ? 'ritirato' : o.status === 'pronto' ? 'pronto' : o.started ? 'in_forno' : 'accettato';
+        const due = o.due || 0, k = st + '|' + due + '|' + o.total;
+        if (statoInviato.get(o.web) === k) return;
+        statoInviato.set(o.web, k);
+        rispondi(o.web, { stato: st, due, num: labOf(o), totale: o.total });
+      });
+    }
+
+    function giro(){
+      if (!ricevo() || !cloud.db) return;
+      if (Date.now() - lockAt > 60000 || !lockOk) prendiLucchetto().then(() => pubblica(false));
+      else pubblica(false);
+      if (lockOk) specchia();
+    }
+    function avvia(){
+      if (!ricevo() || window.PL_CLOUD !== 'firebase'){ return; }
+      if (!cloud.db){ setTimeout(avvia, 3000); return; }
+      if (timer) return;
+      prendiLucchetto().then(() => {
+        pubblica(true);
+        if (!unsub) unsub = subscribe(() => cloud.db.collection('webOrders').where('stato', '==', 'nuovo').limit(50), snap => {
+          if (!ricevo() || !lockOk) return;
+          snap.docs.forEach(d => { try { controlla(d.id, plain(d.data())); } catch(e){ console.warn('ordine dal sito', e); } });
+        });
+      });
+      timer = setInterval(giro, 15000);
+    }
+    function ferma(chiudi){
+      clearInterval(timer); timer = null;
+      if (unsub){ try { unsub(); } catch(e){} unsub = null; }
+      if (chiudi && cloud.db && lockOk){ lockOk = false; pubblica(true); cloud.db.doc('pl/web').set({ dev: '', at: 0 }).catch(() => {}); }
+      lockOk = false;
+    }
+    setTimeout(avvia, 4000);
+  })();
 })();
 
 </script>
