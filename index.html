@@ -73,8 +73,8 @@ main[data-view="telefono"] .o-actions button,main[data-view="telefono"] .o-actio
 main[data-view="telefono"] .t-bar{display:grid;grid-template-columns:3fr 2fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:12;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
 .t-new{height:60px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);font:800 18px/1 var(--ui)}
 .t-new.tel{background:#E3262B;color:#fff}
-body:has(main[data-view="telefono"]) .switch{display:none}
-body:has(main[data-view="tv"]) .bar,body:has(main[data-view="chiosco"]) .bar{display:none}
+body[data-pv="telefono"] .switch{display:none}
+body[data-pv="tv"] .bar,body[data-pv="chiosco"] .bar{display:none}
 
 main{flex:1;min-height:0;display:grid}
 main[data-view="entrambe"]{grid-template-columns:minmax(360px,450px) 1fr}
@@ -127,7 +127,7 @@ main[data-view="entrambe"] .cassa-side{border-left:0;border-top:1px solid var(--
 .undo{width:max-content}
 .undo button{flex:none;height:42px;padding:0 16px;border-radius:10px;border:0;background:#FFD23F;color:#141011;font-weight:900;font-size:15px}
 @keyframes undoin{from{opacity:0;transform:translate(-50%,12px)}}
-main[data-view="telefono"] ~ .undo,body:has(main[data-view="telefono"]) .undo{bottom:96px}
+main[data-view="telefono"] ~ .undo,body[data-pv="telefono"] .undo{bottom:96px}
 .cassa-main{container-type:inline-size}
 main:not([data-view="telefono"]) .q-seg{display:none!important}
 .q-empty.sm{padding:10px;font-size:13px}
@@ -359,6 +359,7 @@ html.xm-baita .k-welcome{background:radial-gradient(110% 70% at 50% 40%,#7a4a2a 
 .kd-slot .ks-n b{font-size:20px;color:var(--k-ink)}
 .kd-slot .ks-n small{font-size:14px;color:var(--k-dim);white-space:normal}
 .kd-slot .ks-b{display:flex;gap:6px}
+img.art-svg{display:block;width:100%;height:100%;object-fit:contain}
 /* v80: nei riquadri dei gusti il nome sta sopra, a tutta larghezza, e i tasti «Ingredienti» e ✕ sotto: niente più tasto sopra il nome */
 .k-detail.fmt .kd-slot.full{align-items:flex-start;row-gap:8px}
 .k-detail.fmt .kd-slot.full .ks-n{flex:1 1 100%}
@@ -416,7 +417,7 @@ html.vkb-on body{padding-bottom:var(--vkb-h,300px)}
 .toast p{margin:0;font-size:14px;opacity:.9}
 .toast button{justify-self:end;height:36px;padding:0 16px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700}
 @keyframes tin{from{transform:translateY(-10px);opacity:0}}
-body:has(main[data-view="tv"]) .toasts,body:has(main[data-view="chiosco"]) .toasts{display:none}
+body[data-pv="tv"] .toasts,body[data-pv="chiosco"] .toasts{display:none}
 .k-when{display:flex;flex-direction:column;gap:12px}
 .k-top .k-mode{color:#fff!important}
 .k-fields label{min-width:0}
@@ -887,7 +888,7 @@ main[data-view="chiosco"] .kiosk,.kiosk.modal{display:block;position:fixed;inset
   .cfd-hint{flex-basis:100%}
 }
 /* prestazioni: le pizze che girano si fermano quando sono coperte da una finestra o fuori dallo schermo */
-.k-wrap:has(> .k-over:not([hidden])) .k-screen .spin,.k-wrap:has(> .k-over:not([hidden])) .k-screen .float,.k-card.far .spin,.k-card.far .float{animation-play-state:paused}
+.k-wrap.over-open .k-screen .spin,.k-wrap.over-open .k-screen .float,.k-card.far .spin,.k-card.far .float{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.spin,.float{animation:none}}
 .k-done small{color:var(--k-dim);font-size:15px}
 /* Scheda prodotto */
@@ -1198,7 +1199,7 @@ main[data-view="telefono"] .fl-mini{display:flex;flex-direction:column;gap:8px;p
 .tv-wait{margin:0;font-size:max(12px,3.6cqh);font-weight:800;color:var(--tv-ink);background:rgba(22,17,18,.75);padding:.3em .8em;border-radius:999px;white-space:nowrap}
 /* indietro + scorrimento tra le schermate */
 .nav-back{flex:none;height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:800;font-size:14px;color:var(--ink)}
-body:has(main[data-view="tv"]) .nav-back,body:has(main[data-view="chiosco"]) .nav-back{display:none!important}
+body[data-pv="tv"] .nav-back,body[data-pv="chiosco"] .nav-back{display:none!important}
 main.swipe-l{animation:swipeL .28s ease-out}main.swipe-r{animation:swipeR .28s ease-out}
 @keyframes swipeL{from{transform:translateX(40px);opacity:.4}}
 @keyframes swipeR{from{transform:translateX(-40px);opacity:.4}}
@@ -1665,7 +1666,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch">✕ Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 93</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 94</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -3510,7 +3511,7 @@ window.PLForno = (function(){
     if (pu) return '<img class="art-photo" src="' + esc(pu) + '" alt="" decoding="async">';
     const k0 = kindOf(it); if (k0 !== 'formato') gusti = null;
     const key = [it.id, it.name, it.ing, it.cat, it.shape, it.gusti, (gusti || []).join('+')].join('|');
-    if (artCache.has(key)) return artCache.get(key);
+    if (artCache.has(key)) return liteArt(it, artCache.get(key));
     const k = kindOf(it);
     let svg;
     if (k === 'bevanda') svg = '<svg viewBox="0 0 200 200" aria-hidden="true">' + drinkInner(it) + '</svg>';
@@ -3520,8 +3521,23 @@ window.PLForno = (function(){
       svg = it.shape === 'metro' ? metroSvg(gs) : sectorSvg(gs);
     } else svg = '<svg viewBox="0 0 200 200" aria-hidden="true">' + pizzaInner(it.name, it.ing) + '</svg>';
     artCache.set(key, svg);
-    return svg;
+    return liteArt(it, svg);
   }
+  /* v94: solo con animazioni «Leggere» i disegni delle pizze diventano immagini già pronte (stesso aspetto, molto meno lavoro per il PC).
+     Le foto restano foto; se un'immagine non si carica torna da sola il disegno di prima. */
+  const artUrls = new Map(), artBack = new Map();
+  function liteArt(it, svg){
+    try {
+      if (window.plArtOff || !it || !it.id || !document.documentElement.classList.contains('lite') || !window.URL || !URL.createObjectURL) return svg;
+      if (artUrls.has(svg)) return artUrls.get(svg);
+      const full = svg.replace(/^<svg /, '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/^(<svg[^>]*>)/, '$1' + DEFS);
+      const url = URL.createObjectURL(new Blob([full], { type: 'image/svg+xml' }));
+      artBack.set(url, svg);
+      const h = '<img class="art-svg" src="' + url + '" alt="" decoding="async" draggable="false" onerror="plArtBack(this)" onload="if(!this.naturalWidth)plArtBack(this)">';
+      artUrls.set(svg, h); return h;
+    } catch(e){ return svg; }
+  }
+  window.plArtBack = img => { try { window.plArtOff = true; const s = artBack.get(img.getAttribute('src')); if (s){ artUrls.forEach((v, k) => { if (k === s) artUrls.delete(k); }); img.outerHTML = s; } } catch(e){} };
 
   /* ---------- Comunicazione tra schermate ---------- */
   let bc = null;
@@ -3544,6 +3560,13 @@ window.PLForno = (function(){
 
   /* ---------- Viste ---------- */
   const main = $('main');
+  /* v94: le regole «:has» facevano ricalcolare tutta la pagina a ogni cambio della lista: ora la schermata è segnata direttamente sul body */
+  try { document.body.dataset.pv = main.dataset.view || ''; } catch(e){}
+  try {
+    const kw = document.querySelector('.k-wrap'), ovs = [...document.querySelectorAll('.k-wrap > .k-over')];
+    const ovSync = () => { if (kw) kw.classList.toggle('over-open', ovs.some(o => !o.hidden)); };
+    if (kw && window.MutationObserver){ const mo = new MutationObserver(ovSync); ovs.forEach(o => mo.observe(o, { attributes: true, attributeFilter: ['hidden'] })); ovSync(); }
+  } catch(e){}
   const VIEWS = ['cassa', 'entrambe', 'tv', 'chiosco', 'stats', 'menu', 'telefono', 'spesa', 'forno'];
   let view = 'entrambe', cassaOn = true, tvOn = true, kioskOn = false;
   const NAVFX = { telefono: ['fulmine', 'Telefono'], cassa: ['fulmine', 'Cassa'], entrambe: ['fulmine', 'Cassa + TV'], chiosco: ['pizza', 'Chiosco'], menu: ['pizza', 'Menu'], tv: ['neon', 'TV in sala'], stats: ['forno', 'Statistiche'], spesa: ['pizza', 'Spesa'], forno: ['forno', 'Linea del forno'] };
@@ -3566,7 +3589,7 @@ window.PLForno = (function(){
     if (!VIEWS.includes(v)) v = window.innerWidth < 700 ? 'cassa' : 'entrambe';
     if (v !== view || firstView) playNav(v);
     if (kMode !== 'cliente') closeBanco();
-    view = v; main.dataset.view = v;
+    view = v; main.dataset.view = v; document.body.dataset.pv = v;
     cassaOn = v === 'cassa' || v === 'entrambe' || v === 'telefono';
     tvOn = v === 'tv' || v === 'entrambe';
     kioskOn = v === 'chiosco';
@@ -6654,7 +6677,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 93;
+  const APPVER = 94;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
