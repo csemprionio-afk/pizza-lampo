@@ -1665,7 +1665,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch">✕ Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 92</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 93</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -6654,7 +6654,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 92;
+  const APPVER = 93;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -7735,7 +7735,7 @@ window.PLForno = (function(){
         while (n < MAXQ && FN.fitAt(b, [{ name: '__tonda__', q: n + 1, price: 0, g: 'pizze' }], idx, j) === 'verde') n++;
         const fam = FN.fitAt(b, [{ name: 'Pizza famiglia', q: 1, price: 0, g: 'pizze' }], idx, j) === 'verde' ? 1 : 0;
         const metro = FN.fitAt(b, [{ name: 'Pizza al metro', q: 1, price: 0, g: 'pizze' }], idx, j) === 'verde' ? 1 : 0;
-        out.push([s.t1, n, fam, metro]);
+        out.push({ t: s.t1, n: n, f: fam, m: metro });   /* oggetto: Firestore non accetta liste dentro liste */
       });
       return { d: d0, s: out };
     }
