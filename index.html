@@ -1636,6 +1636,17 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
 </style>
 </head>
 <body>
+<div id="plLoad" hidden role="status" aria-label="Caricamento del chiosco"><style>
+#plLoad{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#151112;color:#FFF3E2;font:700 26px/1.2 system-ui,sans-serif;transition:opacity .35s}
+#plLoad[hidden]{display:none}#plLoad.out{opacity:0;pointer-events:none}
+#plLoad svg{width:min(34vmin,260px);height:auto}
+#plLoad .pll-d{transform-box:fill-box;transform-origin:center;animation:pllPop 2.6s ease-out infinite}
+#plLoad .pll-w{animation:pllWipe 2.6s ease-in-out infinite}
+@keyframes pllWipe{0%{stroke-dasharray:0 252}40%,82%{stroke-dasharray:63 252;opacity:1}100%{stroke-dasharray:63 252;opacity:0}}
+@keyframes pllPop{0%,38%{transform:scale(0)}48%{transform:scale(1.3)}56%,82%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+</style><svg viewBox="0 0 120 120" aria-hidden="true"><defs><mask id="pllM"><circle class="pll-w" cx="20" cy="100" r="40" fill="none" stroke="#fff" stroke-width="80" transform="rotate(-90 20 100)"/></mask></defs><path d="M20 100 V20 A80 80 0 0 1 100 100 Z" fill="#3A2A26"/><g mask="url(#pllM)"><path d="M20 100 V20 A80 80 0 0 1 100 100 Z" fill="#B42318"/></g><circle class="pll-d" cx="32.4" cy="34.5" r="5.6" fill="#fff" style="animation-delay:0.00s"/><circle class="pll-d" cx="49" cy="41.8" r="5.6" fill="#fff" style="animation-delay:0.05s"/><circle class="pll-d" cx="34.5" cy="60" r="5.6" fill="#fff" style="animation-delay:0.10s"/><circle class="pll-d" cx="61.5" cy="49" r="5.6" fill="#F2A33A" style="animation-delay:0.15s"/><circle class="pll-d" cx="45.5" cy="69.5" r="5.6" fill="#5C1E12" style="animation-delay:0.20s"/><circle class="pll-d" cx="58.5" cy="67.3" r="5.6" fill="#fff" style="animation-delay:0.25s"/><circle class="pll-d" cx="73.3" cy="67.3" r="5.6" fill="#5C1E12" style="animation-delay:0.30s"/><circle class="pll-d" cx="34.5" cy="83.3" r="5.6" fill="#fff" style="animation-delay:0.35s"/><circle class="pll-d" cx="52.7" cy="84.7" r="5.6" fill="#F2A33A" style="animation-delay:0.40s"/><circle class="pll-d" cx="74.5" cy="84.7" r="5.6" fill="#fff" style="animation-delay:0.45s"/></svg><p style="margin:0">Accendo il forno…</p></div>
+<script>/* v95: caricamento «Si riempie» mentre il chiosco si apre */
+(function(){try{var h=location.hash||'';if(/chiosco/.test(h)||window.name==='plChiosco'){var L=document.getElementById('plLoad');L.hidden=false;var done=false;var off=function(){if(done)return;done=true;L.classList.add('out');setTimeout(function(){L.hidden=true;},400);};window.addEventListener('load',function(){setTimeout(off,250);});setTimeout(off,9000);window.plLoadOff=off;}}catch(e){}})();</script>
 <header class="bar">
   <div class="brand"><button class="nav-back" id="navBack" type="button" hidden aria-label="Torna alla schermata di prima">‹ Indietro</button><img class="brand-logo" id="brandLogo" alt="" hidden><strong id="brandName">Pizza Lampo</strong></div>
   <nav class="switch" role="tablist" aria-label="Schermata">
@@ -1666,7 +1677,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch">✕ Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 94</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 95</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -2319,7 +2330,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
   function loginBox(U, auth){
     return new Promise(done => {
       const box = document.createElement('div');
-      box.id = 'plFbLogin';
+      box.id = 'plFbLogin'; try { if (window.plLoadOff) window.plLoadOff(); } catch(e){}
       box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Accesso Pizza Lampo');
       box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(20,16,17,.94);display:grid;place-items:center;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif';
       box.innerHTML = '<form style="background:#fff;color:#13261F;border-radius:20px;padding:24px;width:min(420px,100%);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)">'
@@ -3528,7 +3539,7 @@ window.PLForno = (function(){
   const artUrls = new Map(), artBack = new Map();
   function liteArt(it, svg){
     try {
-      if (window.plArtOff || !it || !it.id || !document.documentElement.classList.contains('lite') || !window.URL || !URL.createObjectURL) return svg;
+      if (window.plArtOff || !it || !it.id || !(document.documentElement.classList.contains('lite') || (document.body && document.body.dataset.pv && document.body.dataset.pv !== 'chiosco')) || !window.URL || !URL.createObjectURL) return svg;
       if (artUrls.has(svg)) return artUrls.get(svg);
       const full = svg.replace(/^<svg /, '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/^(<svg[^>]*>)/, '$1' + DEFS);
       const url = URL.createObjectURL(new Blob([full], { type: 'image/svg+xml' }));
@@ -3537,6 +3548,29 @@ window.PLForno = (function(){
       artUrls.set(svg, h); return h;
     } catch(e){ return svg; }
   }
+  /* v95: nei momenti liberi prepara in anticipo i disegni del menu, così la prima apertura di una categoria non si blocca */
+  const artWarm = new Map();
+  function warmArt(){ try {
+    if (window.plArtOff || !state || !Array.isArray(state.menu) || !/^(chiosco|cassa|telefono|entrambe)$/.test(document.body.dataset.pv || '')) return;
+    const todo = state.menu.filter(it => it && !it.fuori && !it.img && !artWarm.has(it.id + '|' + it.name + '|' + it.ing + '|' + it.shape));
+    if (!todo.length) return;
+    const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2000 }) : f => setTimeout(f, 60);
+    let i = 0;
+    const step = dl => { try {
+      if (window.plArtOff) return;
+      do {
+        const it = todo[i++]; if (!it) return;
+        const kk = it.id + '|' + it.name + '|' + it.ing + '|' + it.shape; if (artWarm.has(kk)) continue;
+        const h = art(it), m = /src="(blob:[^"]+)"/.exec(h || '');
+        if (!m){ artWarm.set(kk, null); continue; }
+        const im = new Image(); im.decoding = 'async'; im.src = m[1]; artWarm.set(kk, im);
+        if (im.decode) im.decode().catch(() => {});
+      } while (dl && dl.timeRemaining && dl.timeRemaining() > 8);
+      if (i < todo.length) idle(step);
+    } catch(e){} };
+    idle(step);
+  } catch(e){} }
+  [2500, 9000, 30000].forEach(t => setTimeout(warmArt, t));
   window.plArtBack = img => { try { window.plArtOff = true; const s = artBack.get(img.getAttribute('src')); if (s){ artUrls.forEach((v, k) => { if (k === s) artUrls.delete(k); }); img.outerHTML = s; } } catch(e){} };
 
   /* ---------- Comunicazione tra schermate ---------- */
@@ -6677,7 +6711,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 94;
+  const APPVER = 95;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
