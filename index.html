@@ -1677,7 +1677,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch">✕ Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 95</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 96</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -6711,7 +6711,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 95;
+  const APPVER = 96;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -7779,8 +7779,13 @@ window.PLForno = (function(){
     function menuPub(){
       return (state.menu || []).filter(m => m && m.name && !m.off && !m.fuori && !isBk(m) && m.mode !== 'massimo')
         .map(m => ({ n: m.name, c: m.cat || '', p: +m.price || 0, i: m.ing || '', a: Array.isArray(m.all) ? m.all.filter(x => typeof x === 'number') : [],
-          md: m.mode === 'parti' ? 'parti' : '', pp: +m.pp || 0, gs: +m.gusti || 0, sh: m.shape || '' }));
+          md: m.mode === 'parti' ? 'parti' : '', pp: +m.pp || 0, gs: +m.gusti || 0, sh: m.shape || '',
+          /* v96: per togliere/raddoppiare ingredienti sul sito: tipo, pizza «bloccata», prezzo di ogni ingrediente (come al chiosco) */
+          k: kindOf(m), fx: fixedPizza(m) ? 1 : 0, ip: kindOf(m) === 'pizza' ? ingsOf(m).map(x => +extraPrice(x) || 0) : [] }));
     }
+    /* v96: ingredienti da aggiungere, impasti speciali e sconto per gli ingredienti tolti (gli stessi del chiosco) */
+    function extraPub(){ return (state.extras || []).filter(e => e && e.n && !e.off).map(e => ({ n: e.n, p: +e.p || 0, m: e.more ? 1 : 0 })); }
+    function dietPub(){ return Object.keys(DIET).filter(k => DIET[k].on()).map(k => ({ k, n: DIET[k].n, p: +DIET[k].p() || 0, note: DIET[k].note || '' })); }
     /* orari liberi: per ogni fascia, quante pizze tonde ci stanno ancora nel verde, e se ci sta una famiglia / una metro */
     function giornoPub(d0){
       const today = d0 === startOfDay(Date.now());
@@ -7801,7 +7806,7 @@ window.PLForno = (function(){
       const d0 = startOfDay(Date.now()), d1 = startOfDay(d0 + 36 * 3600000);
       let dati;
       try {
-        dati = { v: 1, aperto: ricevo() && lockOk, slot: fornoCfgRaw().slot || 15, menu: menuPub(), giorni: ricevo() && lockOk ? [giornoPub(d0), giornoPub(d1)] : [] };
+        dati = { v: 2, aperto: ricevo() && lockOk, slot: fornoCfgRaw().slot || 15, menu: menuPub(), ex: extraPub(), diet: dietPub(), less: lessOn() ? 1 : 0, giorni: ricevo() && lockOk ? [giornoPub(d0), giornoPub(d1)] : [] };
       } catch(e){ console.warn('pub/sito', e); return; }
       const sig = JSON.stringify(dati);
       /* scrive solo se qualcosa è cambiato (al massimo ogni 20 s) e comunque ogni 5 minuti per dire «la cassa è accesa» */
@@ -7846,12 +7851,30 @@ window.PLForno = (function(){
         const m = byName(String(x.n || ''));
         if (!m || m.off || m.fuori || isBk(m) || m.mode === 'massimo') return rifiuta('«' + String(x.n || '').slice(0, 40) + '» non è più disponibile. Aggiorna il menu e riprova.');
         const q = Math.max(1, Math.min(MAXQ, Math.round(+x.q || 1)));
-        let gusti = [], price = +m.price || 0;
-        if (m.mode === 'parti'){
-          gusti = (Array.isArray(x.gusti) ? x.gusti : []).map(String).filter(n => byName(n)).slice(0, +m.gusti || 5);
-          price = (+m.price || 0) + (+m.pp || 0) * gusti.filter(n => n !== 'Margherita').length;
+        let gusti = [];
+        if (m.mode === 'parti') gusti = (Array.isArray(x.gusti) ? x.gusti : []).map(String).filter(n => byName(n)).slice(0, +m.gusti || 5);
+        /* v96: ingredienti tolti, doppi, aggiunti e impasti: valgono solo quelli che la cassa conosce, il prezzo lo fa la cassa */
+        const lista = v => Array.isArray(v) ? v.map(String).slice(0, 30).filter((n, i, a) => a.indexOf(n) === i) : [];
+        const voleva = { t: lista(x.t), d: lista(x.d), e: lista(x.e), k: lista(x.k) };
+        let tolti = [], doppi = [], extra = [];
+        const kind = kindOf(m);
+        if (voleva.t.length || voleva.d.length || voleva.e.length){
+          if (kind !== 'pizza' || fixedPizza(m)) return rifiuta('«' + m.name + '» non si può modificare: toglila e rimettila nel carrello.');
+          const own = ingsOf(m);
+          tolti = voleva.t.filter(n => own.includes(n));
+          doppi = voleva.d.filter(n => own.includes(n) && !tolti.includes(n));
+          extra = voleva.e.map(n => (state.extras || []).find(e => e && !e.off && e.n === n)).filter(Boolean).map(e => ({ n: e.n, p: +e.p || 0 }));
+          if (tolti.length !== voleva.t.length || doppi.length !== voleva.d.length || extra.length !== voleva.e.length || extra.length > 15)
+            return rifiuta('Gli ingredienti di «' + m.name + '» sono cambiati. Aggiorna il menu e scegli di nuovo.');
         }
-        lines.push({ name: m.name, q, price, g: groupOf(m), gusti });
+        for (const k of voleva.k){
+          const D = DIET[k];
+          if (!D || !D.on() || !dietOk(m) || (k === 'bb' && kind !== 'pizza') || (k === 'in' && voleva.k.includes('sg')))
+            return rifiuta('L\u2019impasto scelto per «' + m.name + '» non è disponibile. Aggiorna il menu e scegli di nuovo.');
+          extra.unshift({ n: D.n, p: +D.p() || 0, d: k });
+        }
+        const price = currentLine(m, { gusti, tolti, doppi, extra }).price;
+        lines.push({ name: m.name, q, price, g: groupOf(m), gusti, tolti, doppi, extra });
         if (x.nota) note.push(m.name + ': ' + String(x.nota).slice(0, 120));
       }
       const due = +r.due || 0, d0 = startOfDay(due), oggi = startOfDay(Date.now());
