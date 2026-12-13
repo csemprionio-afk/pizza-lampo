@@ -1718,7 +1718,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch">✕ Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 97</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 98</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -6822,7 +6822,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 97;
+  const APPVER = 98;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -7877,6 +7877,7 @@ window.PLForno = (function(){
     const ricevo = () => { try { return localStorage.getItem(KEY) === '1'; } catch(e){ return false; } };
     const MAXQ = 30, MAXRIGHE = 40, ANTICIPO = 20;   // minuti minimi tra adesso e il ritiro
     const fatti = new Set(), statoInviato = new Map();
+    let unsubAnn = null;
     let unsub = null, pubSig = '', pubAt = 0, lockOk = false, lockAt = 0, timer = null;
 
     /* casella nelle impostazioni (vale solo per questo dispositivo) */
@@ -7957,6 +7958,7 @@ window.PLForno = (function(){
       if (fatti.has(id)) return;
       fatti.add(id);
       const gia = state.orders.find(o => o.web === id);                  // già trasformato: ripete solo la risposta
+      if (r.annulla && !gia) return rispondi(id, { stato: 'annullato', annullaVisto: true, motivo: 'Hai annullato l\u2019ordine prima della conferma.' });   // v98
       if (gia){ rispondi(id, { stato: 'accettato', num: labOf(gia), due: gia.due || 0, orderId: gia.id, totale: gia.total }); return; }
       const rifiuta = (motivo, proposta) => rispondi(id, { stato: 'rifiutato', motivo, proposta: proposta || 0 });
       const righe = Array.isArray(r.righe) ? r.righe.slice(0, MAXRIGHE) : [];
@@ -8021,6 +8023,25 @@ window.PLForno = (function(){
       });
     }
 
+    /* v98: il cliente annulla dal sito. Si annulla solo se la pizza non è ancora in preparazione; la cassa lo vede con un avviso. */
+    const annVisti = new Set();
+    function annullaDalSito(id, r){
+      if (!r || !r.annulla || r.annullaVisto || annVisti.has(id)) return;
+      annVisti.add(id);
+      const o = state.orders.find(x => x.web === id);
+      if (!o){ rispondi(id, { annullaVisto: true, annullaNo: 'Non troviamo l\u2019ordine in cassa: chiamaci al 0744 461582.' }); return; }
+      if (o.status === 'annullato'){ rispondi(id, { annullaVisto: true, stato: 'annullato' }); return; }
+      const inLavoro = o.status !== 'fila' || o.started || isActive(o, leadMin());
+      if (inLavoro){
+        rispondi(id, { annullaVisto: true, annullaNo: 'La pizza è già in preparazione: per cambiare qualcosa chiamaci al 0744 461582.' });
+        try { toast('Richiesta dal sito', 'Il cliente di ' + labOf(o) + ' voleva annullare, ma è già in preparazione: se chiama, decidi tu.'); } catch(e){}
+        return;
+      }
+      updateOrder(o.id, 'annullato');
+      rispondi(id, { annullaVisto: true, stato: 'annullato', motivo: 'Hai annullato l\u2019ordine dal sito.' });
+      try { toast('Ordine annullato dal sito', 'Il cliente ha annullato l\u2019ordine ' + labOf(o) + (o.cliente ? ' (' + o.cliente + ')' : '') + '.'); } catch(e){}
+    }
+
     function giro(){
       if (!ricevo() || !cloud.db) return;
       if (Date.now() - lockAt > 60000 || !lockOk) prendiLucchetto().then(() => pubblica(false));
@@ -8037,12 +8058,17 @@ window.PLForno = (function(){
           if (!ricevo() || !lockOk) return;
           snap.docs.forEach(d => { try { controlla(d.id, plain(d.data())); } catch(e){ console.warn('ordine dal sito', e); } });
         });
+        if (!unsubAnn) unsubAnn = subscribe(() => cloud.db.collection('webOrders').where('stato', '==', 'accettato').limit(100), snap => {
+          if (!ricevo() || !lockOk) return;
+          snap.docs.forEach(d => { try { annullaDalSito(d.id, plain(d.data())); } catch(e){ console.warn('annullo dal sito', e); } });
+        });
       });
       timer = setInterval(giro, 15000);
     }
     function ferma(chiudi){
       clearInterval(timer); timer = null;
       if (unsub){ try { unsub(); } catch(e){} unsub = null; }
+      if (unsubAnn){ try { unsubAnn(); } catch(e){} unsubAnn = null; }
       if (chiudi && cloud.db && lockOk){ lockOk = false; pubblica(true); cloud.db.doc('pl/web').set({ dev: '', at: 0 }).catch(() => {}); }
       lockOk = false;
     }
