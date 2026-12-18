@@ -405,6 +405,46 @@ html.vkb-on body{padding-bottom:var(--vkb-h,300px)}
 .badge.tel{background:#FFF1C2;color:#7A5200}
 .order.tel{border-left:8px solid #FFC21A}
 .order.tel .o-num{color:#C98A00}
+/* v102: Menu diviso in schede (Prodotti · Ingredienti extra · Varianti) */
+.me-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.me-tabs button{height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:16px;color:var(--ink,#1A1414)}
+.me-tabs button[aria-pressed="true"]{background:var(--ink,#1A1414);border-color:var(--ink,#1A1414);color:var(--bg)}
+.me-tabs button small{font-weight:700;opacity:.7;margin-left:6px}
+.menued[data-mt="prod"] .mt-ing,.menued[data-mt="prod"] .mt-var,.menued[data-mt="ing"] .mt-prod,.menued[data-mt="ing"] .mt-var,.menued[data-mt="var"] .mt-prod,.menued[data-mt="var"] .mt-ing{display:none!important}
+.ex-help{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ex-help b{color:var(--ink,#1A1414)}
+.ex-new{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:12px;margin:0 0 12px;border-radius:14px;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.ex-new>b{grid-column:1/-1;font-size:15px}
+.ex-new input[type=text]{height:48px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:16px;min-width:0}
+.ex-new .check{margin:0;white-space:nowrap;font-size:14px}
+.ex-new button{height:48px;padding:0 20px;font-weight:800}
+.ex-msg{grid-column:1/-1;margin:0;font-weight:700}
+.ex-msg.ok{color:#1F8A4C}.ex-msg.warn{color:#B3261E}
+@media (max-width:760px){.ex-new{grid-template-columns:1fr 1fr}}
+.ex-list{display:grid!important;grid-template-columns:1fr!important;max-width:860px}
+.ex-row input{font-size:15px;height:44px}
+.ex-row input.ex-n{flex:1 1 auto;font-weight:700}
+.ex-row input.p{width:96px;flex:none;text-align:right}
+.ex-row button{height:44px;border-radius:10px;font-weight:700;font-size:13px;padding:0 10px;white-space:nowrap}
+.ex-row .ex-mv{color:var(--ink,#1A1414)!important;font-size:13px!important;min-width:0!important;width:auto!important}
+.ex-row .ex-on{gap:6px;font-size:13px;font-weight:700;padding:0 6px;width:auto!important}
+.ex-row .ex-del{display:inline-flex;align-items:center;gap:5px}
+.ex-row .ex-del .ic{width:1em;height:1em}
+.ex-row.saved input.ex-n,.ex-row.saved input.p{border-color:#1F8A4C;box-shadow:0 0 0 2px rgba(31,138,76,.18)}
+.me-palq{height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:15px}
+.me-pal button{font-size:15px;padding:8px 12px}
+/* v102: chiosco e cassa, ingredienti più grandi e facili da trovare */
+.kd-ing>span{font-size:24px}
+.kd-tri button{font-size:18px;min-height:56px;min-width:104px}
+.kd-extra button{font-size:19px;min-height:62px}
+.kd-extra button .ic{width:1.05em;height:1.05em;stroke-width:2.6;flex:none}
+.kd-extra button .xl{display:inline-flex;align-items:center;gap:10px}
+.kd-extra .kd-xg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.kd-extra .kd-xg button{min-height:50px;font-size:16px;border-radius:999px;padding:0 18px;justify-content:center;background:transparent}
+.kd-extra .kd-xg button small{font-weight:700;opacity:.7;margin-left:6px;font-size:14px}
+.kd-extra .kd-xg button[aria-pressed="true"]{background:#FFF6E5;border-color:#FFF6E5;color:#151112}
+.kd-extra .kd-xh{grid-column:1/-1;margin:10px 0 0;font:800 14px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:#FFD23F}
+
 /* v100: icone a linee al posto delle emoji; pulsanti con icona + testo, almeno 44 px */
 .ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ic.fill{fill:currentColor;stroke:none}
@@ -1798,7 +1838,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 101</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 102</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -2257,15 +2297,21 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
   </section>
 
   <!-- MENU -->
-  <section class="menued" aria-label="Gestione menu">
+  <section class="menued" aria-label="Gestione menu" data-mt="prod">
     <div class="me-wrap">
       <div class="st-head"><h2>Menu</h2><button class="ghost" id="regBtn" style="padding:0 14px">Registro allergeni da stampare</button><button class="ghost" id="meAdd" style="padding:0 14px">+ Aggiungi prodotto</button><button class="ghost" id="meCreatePizza" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 11h.01M11 15h.01M16 16h.01M2 16l20 6-6-20A20 20 0 0 0 2 16"/><path d="M5.71 17.11a17.04 17.04 0 0 1 11.4-11.4"/></svg>Nuova pizza nel menu</button><button class="ghost" id="meCreateFry" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.86 6.78l-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>Nuovo fritto</button><button class="btn-new alt me-create" id="meCreate"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12zM19 3v4M17 5h4"/></svg>Crea una novità</button></div>
-      <div class="me-search"><input type="search" id="meSearch" placeholder="Cerca nel menu: nome o ingrediente (es. salsiccia)…" autocomplete="off" aria-label="Cerca nel menu"></div>
-      <p class="note">Le modifiche compaiono subito sul chiosco. Fritti, bevande, pizze famiglia e al metro hanno prezzi di esempio, segnati «da verificare»: correggili con «Modifica». Per una pizza nuova: «Nuova pizza nel menu» (va nella categoria che scegli) oppure «Crea una novità» (in evidenza sul chiosco).</p>
-      <div class="chips" id="meCats"></div>
-      <ul class="me-list" id="meList"></ul>
-      <div class="card"><h3>Varianti delle pizze</h3><p class="note" style="margin-bottom:10px">Pizza baby, impasto senza glutine, impasto integrale e mozzarella senza lattosio: il cliente le sceglie toccando la pizza, al chiosco e al banco. Il prezzo è quanto si aggiunge alla pizza (per la baby, con il meno, quanto si toglie).</p><div class="mv-list" id="mvList"></div></div>
-      <div class="card"><h3>Ingredienti extra</h3><p class="note" style="margin-bottom:10px">Ci sono tutti gli ingredienti delle pizze: è il prezzo per aggiungerli o raddoppiarli, al chiosco e alla cassa. Scrivi <b>gratis</b> (o premi «0 €») per non farli pagare. ★ = in evidenza sul chiosco, ☆ = sotto «+ Altri ingredienti». La spunta a destra toglie un ingrediente dalle aggiunte.</p><label class="check" style="margin:0 0 12px"><input type="checkbox" id="setLess"> <span><b>Togliendo un ingrediente il prezzo scende</b> di quanto costa quell’ingrediente qui sotto (es. Margherita senza pomodoro). Una pizza non scende mai sotto la metà del suo prezzo.</span></label><div class="ex-list" id="exList"></div><button class="ghost" id="exAdd" style="margin-top:10px;padding:0 14px">+ Aggiungi ingrediente extra</button></div>
+      <div class="me-tabs" id="meTabs" role="tablist"><button type="button" data-mt="prod" aria-pressed="true">Prodotti del menu</button><button type="button" data-mt="ing" aria-pressed="false">Ingredienti extra <small id="meTabIngN"></small></button><button type="button" data-mt="var" aria-pressed="false">Varianti delle pizze</button></div>
+      <div class="me-search mt-prod"><input type="search" id="meSearch" placeholder="Cerca nel menu: nome o ingrediente (es. salsiccia)…" autocomplete="off" aria-label="Cerca nel menu"></div>
+      <p class="note mt-prod">Le modifiche compaiono subito sul chiosco. Fritti, bevande, pizze famiglia e al metro hanno prezzi di esempio, segnati «da verificare»: correggili con «Modifica». Per una pizza nuova: «Nuova pizza nel menu» (va nella categoria che scegli) oppure «Crea una novità» (in evidenza sul chiosco).</p>
+      <div class="chips mt-prod" id="meCats"></div>
+      <ul class="me-list mt-prod" id="meList"></ul>
+      <div class="card mt-var"><h3>Varianti delle pizze</h3><p class="note" style="margin-bottom:10px">Pizza baby, impasto senza glutine, impasto integrale e mozzarella senza lattosio: il cliente le sceglie toccando la pizza, al chiosco e al banco. Il prezzo è quanto si aggiunge alla pizza (per la baby, con il meno, quanto si toglie).</p><div class="mv-list" id="mvList"></div></div>
+      <div class="card mt-ing"><h3>Ingredienti extra</h3>
+        <p class="note" style="margin-bottom:6px">Il prezzo scritto qui è quanto costa <b>aggiungere</b> o <b>raddoppiare</b> l’ingrediente, al chiosco e in cassa. Ci sono già tutti gli ingredienti delle pizze del menu.</p>
+        <ul class="ex-help"><li><b>Metti in evidenza</b>: l’ingrediente compare subito nella scheda della pizza. <b>Negli altri</b>: lo trovi dentro «Altri ingredienti».</li><li><b>Gratis</b>: si aggiunge senza pagare.</li><li>La spunta <b>Attivo</b> toglie un ingrediente dalle aggiunte senza cancellarlo.</li><li>Ogni modifica si salva da sola: il bordo verde vuol dire «salvato».</li></ul>
+        <label class="check" style="margin:0 0 12px"><input type="checkbox" id="setLess"> <span><b>Togliendo un ingrediente il prezzo scende</b> di quanto costa quell’ingrediente qui sotto (es. Margherita senza pomodoro). Una pizza non scende mai sotto la metà del suo prezzo.</span></label>
+        <div class="ex-new" id="exNew"><b>Aggiungi un nuovo ingrediente</b><input type="text" id="exNewN" placeholder="Nome, es. Funghi porcini" maxlength="40" autocomplete="off" aria-label="Nome del nuovo ingrediente"><input type="text" id="exNewP" placeholder="Prezzo, es. 1,50" inputmode="decimal" maxlength="6" autocomplete="off" aria-label="Prezzo del nuovo ingrediente"><label class="check"><input type="checkbox" id="exNewMore"> Negli altri</label><button type="button" class="call" id="exNewOk">Aggiungi</button><p class="ex-msg" id="exMsg" aria-live="polite"></p></div>
+        <div class="ex-list" id="exList"></div></div>
     </div>
   </section>
 
@@ -2384,6 +2430,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
       <div class="me-build" id="meBuild" hidden>
         <p class="me-build-h">Crea la pizza: tocca gli ingredienti</p>
         <div class="me-ings" id="meIngs"></div>
+        <input type="search" class="me-palq" id="mePalQ" placeholder="Cerca un ingrediente nella tavolozza…" autocomplete="off" aria-label="Cerca un ingrediente">
         <div class="me-pal" id="mePal"></div>
         <div class="me-newing"><input type="text" id="meNewIng" placeholder="Nuovo ingrediente, es. Crema di zucca" maxlength="40" autocomplete="off"><button type="button" class="ghost" id="meNewIngBtn">+ Crea ingrediente</button></div>
         <label class="check me-newex"><input type="checkbox" id="meNewEx"> <span>Mettilo anche tra gli <b>ingredienti extra</b> del chiosco (si può aggiungere a tutte le pizze, 1 €)</span></label>
@@ -5114,7 +5161,8 @@ window.PLForno = (function(){
   /* v81: togliendo un ingrediente da una pizza il prezzo scende del prezzo di quell'ingrediente (lo stesso dell'elenco «Ingredienti extra»),
      mai sotto la metà del prezzo della pizza. Solo pizze normali: nei formati (famiglia, metro, metà e metà) i gusti hanno già il loro prezzo a parte. */
   const lessOn = () => !state.settings || state.settings.lessOn !== false;
-  const lessOf = name => { const p = +extraPrice(name); return lessOn() && p > 0 ? p : 0; };
+  /* v102: togliere il pomodoro non abbassa il prezzo (la pizza diventa bianca ma costa uguale) */
+  const lessOf = name => { if (/^(pomodoro|salsa di pomodoro|passata di pomodoro)$/.test(String(name || '').trim().toLowerCase())) return 0; const p = +extraPrice(name); return lessOn() && p > 0 ? p : 0; };
   function lessCredit(it, tolti){
     if (!lessOn() || !it || kindOf(it) !== 'pizza' || !tolti || !tolti.length) return 0;
     const c = tolti.reduce((t, x) => t + lessOf(String(x).split(' › ').pop()), 0);
@@ -5224,9 +5272,18 @@ window.PLForno = (function(){
     const exOwn = (state.extras || []).filter(e => !e.more && !e.off && !own.some(o => o === norm(e.n) || o.includes(norm(e.n)) || norm(e.n).includes(o))).sort((a, b) => String(a.n).localeCompare(String(b.n), 'it', { sensitivity: 'base' }));
     const others = moreIngs(own);
     const moreOn = detail.more || detail.extra.some(x => !x.d && others.includes(x.n));
-    $('kdExtra').innerHTML = exOwn.map(e => '<button data-extra="' + esc(e.n) + '" aria-pressed="' + detail.extra.some(x => x.n === e.n) + '">+ ' + esc(e.n) + '<em>' + pTxt(e.p) + '</em></button>').join('')
-      + (others.length ? '<button class="kd-more" data-xmore="1" aria-expanded="' + moreOn + '">' + (moreOn ? 'Nascondi gli altri ingredienti' : '+ Altri ingredienti (' + others.length + ')') + '</button>' : '')
-      + (moreOn ? others.map(n => '<button data-xing="' + esc(n) + '" aria-pressed="' + detail.extra.some(x => x.n === n) + '">+ ' + esc(n) + '<em>' + pTxt(extraPrice(n)) + '</em></button>').join('') : '');
+    const xb = (attr, n, p) => { const on = detail.extra.some(x => x.n === n); return '<button ' + attr + '="' + esc(n) + '" aria-pressed="' + on + '"><span class="xl">' + ic(on ? 'check' : 'plus') + esc(n) + '</span><em>' + pTxt(p) + '</em></button>'; };
+    let xHtml = exOwn.map(e => xb('data-extra', e.n, e.p)).join('')
+      + (others.length ? '<button class="kd-more" data-xmore="1" aria-expanded="' + moreOn + '">' + (moreOn ? 'Nascondi gli altri ingredienti' : 'Altri ingredienti (' + others.length + ')') + '</button>' : '');
+    if (moreOn){
+      /* v102: divisi per tipo (formaggi, salumi, verdure…), con i pulsanti per trovarli subito */
+      const GN = ING_GROUPS.map(g => g[0]).concat('Altro'), byG = {};
+      others.forEach(nn => { const k = ingKey(nn), gi = ING_GROUPS.findIndex(g => g[1].test(k)), g = gi < 0 ? GN.length - 1 : gi; (byG[g] = byG[g] || []).push(nn); });
+      const gs = Object.keys(byG).map(Number).sort((a, b) => a - b), xg = detail.xg != null && byG[detail.xg] ? detail.xg : -1;
+      if (gs.length > 1) xHtml += '<div class="kd-xg"><button data-xg="-1" aria-pressed="' + (xg < 0) + '">Tutti<small>' + others.length + '</small></button>' + gs.map(g => '<button data-xg="' + g + '" aria-pressed="' + (xg === g) + '">' + esc(GN[g]) + '<small>' + byG[g].length + '</small></button>').join('') + '</div>';
+      xHtml += gs.filter(g => xg < 0 || g === xg).map(g => (gs.length > 1 ? '<p class="kd-xh">' + esc(GN[g]) + '</p>' : '') + byG[g].map(nn => xb('data-xing', nn, extraPrice(nn))).join('')).join('');
+    }
+    $('kdExtra').innerHTML = xHtml;
     $('kdGustiWrap').hidden = !fmt;
     $('kDetail').querySelector('.k-detail').classList.toggle('fmt', fmt);
     if (fmt){
@@ -5289,6 +5346,7 @@ window.PLForno = (function(){
     else if (d.diet){ const D = DIET[d.diet]; if (D){ detail.extra = detail.extra.some(x => x.d === d.diet) ? detail.extra.filter(x => x.d !== d.diet) : [{ n: D.n, p: D.p(), d: d.diet }].concat(detail.extra.filter(x => !((d.diet === 'sg' && x.d === 'in') || (d.diet === 'in' && x.d === 'sg')))).sort((a, b) => (a.d ? (a.d === 'sl' ? 1 : 0) : 2) - (b.d ? (b.d === 'sl' ? 1 : 0) : 2)); } }
     else if (d.extra != null){ const e = (state.extras || []).find(x => x.n === d.extra); if (e){ detail.extra = detail.extra.some(x => x.n === e.n) ? detail.extra.filter(x => x.n !== e.n) : detail.extra.concat({ n: e.n, p: e.p }); } }
     else if (d.xmore != null){ const mi = moreIngs([]); detail.more = !(detail.more || detail.extra.some(x => !x.d && mi.includes(x.n))); }
+    else if (d.xg != null){ detail.xg = +d.xg; }
     else if (d.xing != null){ const n = d.xing; detail.extra = detail.extra.some(x => x.n === n) ? detail.extra.filter(x => x.n !== n) : detail.extra.concat({ n, p: extraPrice(n) }); }
     else if (d.slot != null){ const i = +d.slot; detail.gusti.splice(i, 1); detail.gm.splice(i, 1); if (detail.gEdit === i) detail.gEdit = -1; else if (detail.gEdit > i) detail.gEdit--; artToo = true; }
     else if (d.gedit != null){ detail.gEdit = detail.gEdit === +d.gedit ? -1 : +d.gedit; if (detail.gEdit >= 0) requestAnimationFrame(() => { const g = $('kdGIng'); if (g && !g.hidden) g.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); }
@@ -6021,12 +6079,19 @@ window.PLForno = (function(){
   });
   let exQ = '';
   const usedIng = () => { const s = new Set(); state.menu.forEach(m => { if (kindOf(m) === 'pizza' && m.ing && !/·/.test(m.ing)) String(m.ing).split(',').forEach(x => s.add(norm(x.trim()))); }); return s; };
+  /* v102: la lista non si ridisegna mentre scrivi in una riga (prima il testo spariva) */
+  function exTyping(){ const a = document.activeElement; return !!(a && a.closest && a.closest('#exList') && a.id !== 'exQ' && a.matches('input[type=text]')); }
   function renderExtras(){
-    if (syncExtras()) pushSettings();
+    let ch = syncExtras();
+    if (state.extras && state.extras.some(e => !e || !e.n || e.n === 'Nuovo ingrediente')){ state.extras = state.extras.filter(e => e && e.n && e.n !== 'Nuovo ingrediente'); ch = true; }   /* pulizia: righe vuote lasciate dal vecchio «+ Aggiungi» */
+    if (ch) pushSettings();
+    try { const nOn = (state.extras || []).filter(e => !e.off).length; $('meTabIngN').textContent = '(' + nOn + ')'; } catch(e){}
+    if (exTyping()){ renderExtras.pending = true; return; }
+    renderExtras.pending = false;
     /* v72: in ordine alfabetico (il nuovo ingrediente appena creato resta in fondo finché non gli dai un nome) */
     if (state.extras) state.extras.sort((a, b) => (a.n === 'Nuovo ingrediente') - (b.n === 'Nuovo ingrediente') || String(a.n).localeCompare(String(b.n), 'it', { sensitivity: 'base' }));
     const used = usedIng(), q = norm(exQ);
-    const row = (e, i) => '<div class="ex-row' + (e.off ? ' off' : '') + '"><input type="text" data-exn="' + i + '" value="' + esc(e.n) + '" maxlength="40" aria-label="Ingrediente"><input class="p" type="text" data-exp="' + i + '" value="' + (+e.p > 0 ? String(e.p).replace('.', ',') : 'gratis') + '" aria-label="Prezzo (0 o gratis)"><button class="ex-g" data-exfree="' + i + '" title="Gratis">Gratis</button><button class="ex-mv" data-exmv="' + i + '" title="' + (e.more ? 'Metti in evidenza' : 'Sposta negli altri') + '">' + (e.more ? '☆' : '★') + '</button>' + (used.has(norm(e.n)) ? '<label class="ex-on" title="Si può aggiungere"><input type="checkbox" data-exon="' + i + '"' + (e.off ? '' : ' checked') + '></label>' : '<button data-exdel="' + i + '" aria-label="Elimina">×</button>') + '</div>';
+    const row = (e, i) => '<div class="ex-row' + (e.off ? ' off' : '') + '" data-k="' + esc(e.n) + '"><input type="text" class="ex-n" value="' + esc(e.n) + '" maxlength="40" aria-label="Nome ingrediente"><input class="p" type="text" inputmode="decimal" value="' + (+e.p > 0 ? (+e.p).toFixed(2).replace('.', ',') : 'gratis') + '" aria-label="Prezzo (numero o gratis)"><button type="button" class="ex-g" data-act="free" title="Rendi gratis">Gratis</button><button type="button" class="ex-mv" data-act="mv">' + (e.more ? 'Metti in evidenza' : 'Negli altri') + '</button>' + (used.has(norm(e.n)) ? '<label class="ex-on" title="Si può aggiungere"><input type="checkbox" data-act="on"' + (e.off ? '' : ' checked') + '> Attivo</label>' : '<button type="button" class="ex-del" data-act="del" aria-label="Elimina ' + esc(e.n) + '">' + ic('x') + 'Elimina</button>') + '</div>';
     const list = (state.extras || []).map((e, i) => [e, i]).filter(([e]) => !q || norm(e.n).includes(q));
     const top = list.filter(([e]) => !e.more), oth = list.filter(([e]) => e.more);
     $('exList').innerHTML = '<input type="search" class="ex-q" id="exQ" placeholder="Cerca ingrediente…" autocomplete="off" value="' + esc(exQ) + '">'
@@ -6035,24 +6100,59 @@ window.PLForno = (function(){
       + (!list.length ? '<p class="note">Nessun ingrediente trovato.</p>' : '');
   }
   $('exList').addEventListener('input', e => { if (e.target.id !== 'exQ') return; exQ = e.target.value; clearTimeout(renderExtras.t); renderExtras.t = setTimeout(() => { renderExtras(); const q = $('exQ'); if (q){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 150); });
+  /* v102: ogni riga si riconosce dal nome (prima dal numero di riga, che cambiava quando arrivava un aggiornamento: si modificava l'ingrediente sbagliato o non si salvava) */
+  const exIdx = el => { const r = el && el.closest && el.closest('.ex-row'); if (!r) return -1; const k = r.dataset.k; return (state.extras || []).findIndex(x => x.n === k); };
+  const exPrice = v => { const s = String(v || '').trim(); if (/^gr/i.test(s) || s === '' || s === '0') return 0; const x = parseFloat(s.replace(/[€\s]/g, '').replace(',', '.')); return isNaN(x) || x < 0 || x > 50 ? null : Math.round(x * 100) / 100; };
+  function exSaved(el){ const r = el && el.closest && el.closest('.ex-row'); if (!r) return; r.classList.add('saved'); clearTimeout(r._t); r._t = setTimeout(() => r.classList.remove('saved'), 1400); }
+  function exCommit(t, final){
+    const i = exIdx(t); if (i < 0) return false;
+    const x = state.extras[i], r = t.closest('.ex-row');
+    if (t.classList.contains('ex-n')){
+      const v = t.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+      if (!v || v === x.n){ if (final) t.value = x.n; return false; }
+      if (state.extras.some((y, j) => j !== i && norm(y.n) === norm(v))){ if (final){ exMsg('«' + v + '» c’è già nella lista: scegli un altro nome.', 'warn'); t.value = x.n; } return false; }
+      x.n = v; r.dataset.k = v; return true;
+    }
+    if (t.classList.contains('p')){ const v = exPrice(t.value); if (v == null){ if (final){ exMsg('Prezzo non valido: scrivi per esempio 1,50 oppure «gratis».', 'warn'); t.value = +x.p > 0 ? String(x.p).replace('.', ',') : 'gratis'; } return false; } if (v === +x.p) return false; x.p = v; return true; }
+    return false;
+  }
+  function exMsg(t, cls){ const m = $('exMsg'); if (!m) return; m.textContent = t; m.className = 'ex-msg' + (cls ? ' ' + cls : ''); clearTimeout(exMsg.t); exMsg.t = setTimeout(() => { m.textContent = ''; }, 6000); }
+  const exSave = (el, txt) => { otherIngsC = null; markChange(txt || 'Ingredienti extra aggiornati'); pushSettings(); renderKiosk(true); if (el) exSaved(el); };
+  let exT = 0;
+  $('exList').addEventListener('input', e => { const t = e.target; if (!t.matches || !t.matches('.ex-n, .p')) return; clearTimeout(exT); exT = setTimeout(() => { if (exCommit(t, false)) exSave(t); }, 700); });
   $('exList').addEventListener('change', e => {
-    const t = e.target, ex = state.extras;
+    const t = e.target;
     if (t.id === 'exQ') return;
-    if (t.dataset.exn != null){ const v = t.value.trim().slice(0, 40); if (v) ex[+t.dataset.exn].n = v; }
-    else if (t.dataset.exp != null){ const s = t.value.trim(); const v = /^gr/i.test(s) || s === '' ? 0 : parseFloat(s.replace(',', '.')); if (!isNaN(v) && v >= 0 && v <= 50) ex[+t.dataset.exp].p = Math.round(v * 100) / 100; }
-    else if (t.dataset.exon != null){ const x = ex[+t.dataset.exon]; if (t.checked) delete x.off; else x.off = 1; }
-    else return;
-    otherIngsC = null; markChange('Ingredienti extra aggiornati'); pushSettings(); renderExtras(); renderKiosk(true);
+    if (t.matches && t.matches('.ex-n, .p')){ clearTimeout(exT); if (exCommit(t, true)) exSave(t); return; }
+    if (t.dataset.act === 'on'){ const i = exIdx(t); if (i < 0) return; const x = state.extras[i]; if (t.checked) delete x.off; else x.off = 1; exSave(t); renderExtras(); }
   });
+  $('exList').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.ex-n, .p')){ e.preventDefault(); e.target.blur(); } });
+  $('exList').addEventListener('focusout', () => { setTimeout(() => { if (renderExtras.pending && !exTyping()) renderExtras(); }, 50); });
   $('exList').addEventListener('click', e => {
-    const b = e.target.closest('[data-exdel],[data-exfree],[data-exmv]'); if (!b) return;
-    const d = b.dataset;
-    if (d.exdel != null) state.extras.splice(+d.exdel, 1);
-    else if (d.exfree != null) state.extras[+d.exfree].p = 0;
-    else if (d.exmv != null){ const x = state.extras[+d.exmv]; if (x.more) delete x.more; else x.more = 1; }
-    otherIngsC = null; markChange('Ingredienti extra aggiornati'); pushSettings(); renderExtras(); renderKiosk(true);
+    const b = e.target.closest('[data-act]'); if (!b || b.dataset.act === 'on') return;
+    const i = exIdx(b); if (i < 0) return;
+    const x = state.extras[i];
+    if (b.dataset.act === 'del') state.extras.splice(i, 1);
+    else if (b.dataset.act === 'free') x.p = 0;
+    else if (b.dataset.act === 'mv'){ if (x.more) delete x.more; else x.more = 1; }
+    exSave(null); renderExtras();
   });
-  $('exAdd').addEventListener('click', () => { state.extras = state.extras || []; exQ = ''; state.extras.push({ n: 'Nuovo ingrediente', p: 1 }); markChange('Ingredienti extra aggiornati'); pushSettings(); renderExtras(); const ins = $('exList').querySelectorAll('[data-exn]'); const last = ins[ins.length - 1]; if (last){ last.focus(); last.select(); } });
+  function exAddNew(){
+    const raw = $('exNewN').value.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!raw){ exMsg('Scrivi il nome del nuovo ingrediente.', 'warn'); $('exNewN').focus(); return; }
+    const nm = raw.charAt(0).toUpperCase() + raw.slice(1);
+    const p = $('exNewP').value.trim() === '' ? 1 : exPrice($('exNewP').value);
+    if (p == null){ exMsg('Prezzo non valido: scrivi per esempio 1,50 oppure «gratis».', 'warn'); $('exNewP').focus(); return; }
+    state.extras = state.extras || [];
+    const old = state.extras.find(x => norm(x.n) === norm(nm));
+    if (old){ old.p = p; delete old.off; if ($('exNewMore').checked) old.more = 1; else delete old.more; exMsg('«' + old.n + '» c’era già: aggiornato, ' + pTxt(p) + '.', 'ok'); }
+    else { const x = { n: nm, p }; if ($('exNewMore').checked) x.more = 1; state.extras.push(x); exMsg('Salvato: «' + nm + '», ' + pTxt(p) + '. È già sul chiosco e in cassa.', 'ok'); }
+    $('exNewN').value = ''; $('exNewP').value = ''; $('exNewMore').checked = false; exQ = '';
+    exSave(null, 'Ingrediente extra aggiunto'); renderExtras(); $('exNewN').focus();
+  }
+  $('exNewOk').addEventListener('click', exAddNew);
+  ['exNewN', 'exNewP'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); exAddNew(); } }));
+  $('meTabs').addEventListener('click', e => { const b = e.target.closest('[data-mt]'); if (!b) return; const sec = b.closest('.menued'); sec.dataset.mt = b.dataset.mt; $('meTabs').querySelectorAll('[data-mt]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (b.dataset.mt === 'ing') renderExtras(); window.scrollTo(0, 0); });
   $('meCat').innerHTML = CATS.filter(c => !c.virtual).map(c => '<option value="' + c.id + '">' + c.label + '</option>').join('');
   function meFill(){
     const d = meDraft, fmt = kindOf(d) === 'formato';
@@ -6137,8 +6237,14 @@ window.PLForno = (function(){
     const groups = ING_GROUPS.map(g => [g[0], []]).concat([['Altri', []]]);
     ingLibrary().forEach(it => { const gi = ING_GROUPS.findIndex(g => g[1].test(ingKey(it.n))); groups[gi < 0 ? groups.length - 1 : gi][1].push(it); });
     $('mePal').innerHTML = groups.filter(g => g[1].length).map(([t, items]) => '<h4>' + t + '</h4><div>' + items.sort((a, b) => a.n.localeCompare(b.n, 'it')).map(it => '<button type="button" data-ing="' + esc(it.n) + '" aria-pressed="' + selK.includes(ingKey(it.n)) + '"' + (it.mine ? ' class="mine" title="Ingrediente creato da te"' : '') + '>' + esc(it.n) + '</button>').join('') + '</div>').join('');
+    palFilter();
     $('meSugg').innerHTML = sel.length ? 'Prezzo consigliato: <b>' + eur(suggestPrice(sel)) + '</b> <span class="note">(base + ingredienti extra)</span> <button type="button" class="linkbtn" id="meUseSugg">Usa questo prezzo</button>' : '';
   }
+  function palFilter(){
+    const q = norm($('mePalQ').value || '');
+    $('mePal').querySelectorAll('h4').forEach(h => { const box = h.nextElementSibling; let any = false; if (box) box.querySelectorAll('button').forEach(b => { const ok = !q || norm(b.textContent).includes(q); b.hidden = !ok; if (ok) any = true; }); h.hidden = !any; if (box) box.hidden = !any; });
+  }
+  $('mePalQ').addEventListener('input', palFilter);
   function setDraftIngs(list){
     const s = list.map((x, i) => i ? ingNice(x) : x.charAt(0).toUpperCase() + x.slice(1)).join(', ');
     meDraft.ing = s; $('meIng').value = s;
@@ -6198,9 +6304,16 @@ window.PLForno = (function(){
     $('mePhotoMsg').textContent = 'Senza foto il chiosco mostra un disegno fatto con gli ingredienti.'; $('meCrop').hidden = true; $('meSave').disabled = false;
     meFill(); $('meSheet').hidden = false; $('meName').focus();
   }
-  const closeMe = () => { $('meSheet').hidden = true; $('meCrop').hidden = true; crop.img = null; meDraft = null; };
+  const closeMe = () => { try { $('mePalQ').value = ''; } catch(e){} $('meSheet').hidden = true; $('meCrop').hidden = true; crop.img = null; meDraft = null; };
   $('meCancel').addEventListener('click', closeMe);
-  $('meSheet').addEventListener('click', e => { if (e.target === $('meSheet')) closeMe(); });
+  /* v102: toccando fuori dalla scheda, se ci sono modifiche chiede se salvarle (prima si perdevano) */
+  $('meSheet').addEventListener('click', async e => {
+    if (e.target !== $('meSheet') || !meDraft) return;
+    const strip = o => { const c = Object.assign({}, o || {}); delete c.all; delete c._algManual; delete c._photoNew; return JSON.stringify(c); };
+    const orig = byId(meDraft.id), dirty = meIsNew ? !!(String(meDraft.name || '').trim() || String(meDraft.ing || '').trim()) : strip(orig) !== strip(meDraft) || !!$('meNewIng').value.trim();
+    if (!dirty){ closeMe(); return; }
+    if (await askConfirm('Vuoi salvare le modifiche a «' + (String(meDraft.name || '').trim() || 'nuovo prodotto') + '»?')) $('meSave').click(); else closeMe();
+  });
   ['meName', 'meIng'].forEach(id => $(id).addEventListener('input', () => { meDraft[id === 'meName' ? 'name' : 'ing'] = $(id).value; mePreview(); if (id === 'meIng') renderBuild(); }));
   $('mePrice').addEventListener('input', () => { const v = parseFloat($('mePrice').value.replace(',', '.')); meDraft.price = isNaN(v) ? 0 : Math.round(v * 100) / 100; });
   $('meCat').addEventListener('change', () => { meDraft.cat = $('meCat').value; if (kindOf(meDraft) === 'formato'){ meDraft.gusti = meDraft.gusti || 2; meDraft.mode = meDraft.mode || 'fisso'; meDraft.shape = meDraft.shape || 'tonda'; } meFill(); });
@@ -6300,6 +6413,8 @@ window.PLForno = (function(){
   $('meNoPhoto').addEventListener('click', () => { delete meDraft.img; delete meDraft._photoNew; $('mePhotoMsg').textContent = 'Torna il disegno fatto con gli ingredienti.'; mePreview(); });
   $('meSave').addEventListener('click', async () => {
     const d = meDraft; if (!d) return;
+    /* v102: un ingrediente scritto nel campo «Nuovo ingrediente» ma senza premere «Crea» non si perde più */
+    if (kindOf(d) === 'pizza' && $('meNewIng').value.trim()) createIng();
     d.name = d.name.trim();
     if (!d.name){ $('meName').focus(); return; }
     /* v74: la foto nuova va nell'archivio delle foto (documento a parte), nel menu resta solo il riferimento */
@@ -6960,7 +7075,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 101;
+  const APPVER = 102;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
