@@ -405,6 +405,43 @@ html.vkb-on body{padding-bottom:var(--vkb-h,300px)}
 .badge.tel{background:#FFF1C2;color:#7A5200}
 .order.tel{border-left:8px solid #FFC21A}
 .order.tel .o-num{color:#C98A00}
+/* v99: modifiche degli ingredienti più grandi e chiare (cassa e chiosco) */
+.mi{display:inline-block;font-size:14px;font-weight:800;line-height:1.25;border-radius:7px;padding:1px 7px;margin:3px 4px 0 0;vertical-align:baseline}
+.mi-no{background:#FDE4E4;color:#A61B1B}
+.mi-x2{background:#E2F3E7;color:#17663A}
+.mi-add{background:#E4ECF9;color:#1D4A86}
+.mi-g{background:#F1ECE2;color:#4A3F33}
+.mi-dt{background:#FFF1C9;color:#7A5300}
+.o-items{font-size:17px}
+body.no-stats [data-go="stats"],body.no-stats [data-boot-go="stats"]{display:none!important}
+.o-items li>.o-nm{font-weight:800}
+.order.gone .o-items .mi{font-size:12px}
+.kiosk .mi-no{background:rgba(255,92,92,.2);color:#FFB0A8}
+.kiosk .mi-x2{background:rgba(70,200,120,.2);color:#9BE8B4}
+.kiosk .mi-add{background:rgba(110,160,255,.2);color:#B9D0FF}
+.kiosk .mi-g{background:rgba(255,255,255,.12);color:#FFF}
+.kiosk .mi-dt{background:rgba(255,200,60,.2);color:#FFE08A}
+.k-lines .mi,.k-sum .mi{font-size:15px}
+.k-sum li small{display:block}
+.kd-ing{flex-wrap:wrap;row-gap:6px}
+.kd-ing>span{font-size:22px;font-weight:800}
+.kd-ing.lv0>span{text-decoration:line-through;text-decoration-thickness:3px;color:#FF9A90}
+.kd-ing.lv2>span::after{content:" ×2";color:#9BE8B4}
+.kd-tri button{font-size:17px;line-height:1.1;min-width:92px}
+.kd-tri button em{display:block;font-style:normal;font-size:13px;font-weight:700;opacity:.85;margin-top:2px}
+.kd-ing .kd-tri button.no[aria-pressed="true"]{background:#C62828;border-color:#C62828;color:#fff}
+.kd-ing .kd-tri button.mid[aria-pressed="true"]{background:#FFFFFF;border-color:#FFFFFF;color:#151112}
+.kd-ing .kd-tri button.dbl[aria-pressed="true"]{background:#1F8A4C;border-color:#1F8A4C;color:#fff}
+/* v99: consegna a casa */
+.badge.del{background:#0E7C86;color:#fff;font-weight:800}
+.o-meta>.o-who .o-addr{flex:1 1 100%;font-size:16px;font-weight:800;color:#0E7C86}
+.k-del{display:grid;gap:8px;margin:10px 0 4px}
+.k-delchk,.kc-delchk{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;cursor:pointer}
+.k-delchk input,.kc-delchk input{width:26px;height:26px;accent-color:#0E7C86}
+.k-delchk b,.kc-delchk b{color:#5FD3DB}
+#ticket .t-del{font:900 13pt/1.2 Arial,Helvetica,sans-serif;border:2px solid #000;padding:1.5mm;margin:1mm 0;text-align:center;word-break:break-word}
+.fl-o .fl-del{font-style:normal;color:#0E7C86;font-weight:900}
+
 /* v97: ogni provenienza ha il suo colore (uguale in cassa e nel forno): chiosco rosso, banco arancio, telefono blu, sito viola */
 .order.src-chiosco{border-left:8px solid #E3262B}
 .order.src-banco{border-left:8px solid #F2A33A}
@@ -1718,7 +1755,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch">✕ Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 98</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 99</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -1850,6 +1887,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
             <p class="note" id="srvMsg">Tutti i dispositivi stampano qui, senza finestre di conferma.</p>
           </div>
           <label class="check" hidden><input type="checkbox" id="setPrint"> Il chiosco stampa lo scontrino sulla sua stampante</label>
+          <label class="check"><input type="checkbox" id="setStats"> Mostra le <b>Statistiche</b> (per ora sospese: i conti del giorno restano salvati)</label>
           <label class="check"><input type="checkbox" id="setPayFirst"> Gli ordini del chiosco vanno in forno <b>solo dopo il pagamento in cassa</b></label>
           <label class="field">Dove esce lo scontrino degli ordini del chiosco
             <select id="setKioskPrint"><option value="qui">Sul chiosco: il cliente lo prende e lo porta alla cassa</option><option value="cassa">Sulla stampante della cassa</option></select>
@@ -2002,6 +2040,8 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
           <label>Telefono<input type="tel" id="kcTel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="333 1234567"></label>
           <label>Nome<input type="text" id="kcName" maxlength="40" autocomplete="off" placeholder="Rossi"></label>
           <label class="wide">Note per la cucina<input type="text" id="kcNote" maxlength="80" autocomplete="off" placeholder="Es. ben cotta, tagliata a spicchi"></label>
+          <label class="kc-delchk wide"><input type="checkbox" id="kcDel"> 🛵 Consegna a casa <b>+ € 3,00</b></label>
+          <label class="wide" id="kcAddrW" hidden>Indirizzo di consegna (via, numero, citofono)<input type="text" id="kcAddr" maxlength="90" autocomplete="off" placeholder="Via Mentana 32, citofono Rossi"></label>
           <div class="k-known" id="kcKnown"></div>
         </div>
         <nav class="k-side" id="kTabs" aria-label="Categorie"></nav>
@@ -2087,6 +2127,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
           <ul class="k-sum" id="kSum"></ul>
           <label class="k-ig" id="kIgWrap" hidden><input type="checkbox" id="kIg"><span class="k-igtxt" id="kIgTxt"></span><span class="k-qr" id="kQr"></span></label>
           <div class="k-row2 k-disc" id="kDiscRow" hidden><span id="kDiscLab"></span><b id="kDiscVal"></b></div>
+          <div class="k-row2 k-disc" id="kDelRow" hidden><span>🛵 Consegna a casa</span><b id="kDelVal"></b></div>
           <div class="k-row2"><span>Totale</span><b id="kSumTot">€ 0,00</b></div>
           <p class="k-alg-sum" id="kSumAlg"></p>
           <p class="k-pay" id="kPay">Paghi alla cassa quando ritiri l’ordine.</p>
@@ -2094,6 +2135,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
             <div class="k-fields"><label>Nome cliente<input type="text" id="kName" maxlength="40" autocomplete="off"></label><label>Telefono<input type="tel" id="kPhone" maxlength="20" autocomplete="off"></label></div>
             <div class="k-seg" id="kWhenSeg"><button data-when="now" aria-pressed="true">Il prima possibile</button><button data-when="later" aria-pressed="false">Scegli data e ora</button></div>
             <label class="k-note-f">Note per la cucina<input type="text" id="kNote" maxlength="80" autocomplete="off"></label>
+            <div class="k-del" id="kDelBox"><label class="k-delchk"><input type="checkbox" id="kDel"> 🛵 Consegna a casa <b id="kDelFee">+ € 3,00</b></label><label class="k-note-f" id="kAddrW" hidden>Indirizzo di consegna (via, numero, citofono)<input type="text" id="kAddr" maxlength="90" autocomplete="off"></label></div>
             <div id="kWhenPick" hidden><div class="k-days" id="kDays"></div><div class="k-times" id="kTimes"></div></div>
             <p class="k-pay" id="kLoad"></p>
           </div>
@@ -3428,6 +3470,22 @@ window.PLForno = (function(){
     try { const q = window.qrcode(0, text.length < 300 ? 'M' : 'L'); q.addData(text, 'Alphanumeric'); q.make(); return q.createSvgTag({ cellSize: 2, margin: 2, scalable: true }); } catch(e){ return ''; }
   }
   const toPizze = items => (items || []).map(i => ({ name: i.name, q: i.q }));
+  /* v99: le stesse modifiche di subText, ma colorate e leggibili (senza = rosso, doppio = verde, aggiunte = blu) */
+  function modsHtml(i){
+    try {
+      const out = [], dt = dietText(i);
+      if (dt) out.push('<span class="mi mi-dt">' + esc(dt) + '</span>');
+      if (isBkLine(i)){ const t = subText(i); if (t) out.push('<span class="mi mi-g">' + esc(t) + '</span>'); return out.join(''); }
+      const mg = modsByGusto(i, false), P = mg.plain;
+      if (i.gusti && i.gusti.length) out.push('<span class="mi mi-g">' + esc(i.gusti.join(', ')) + '</span>');
+      if (P.tolti.length) out.push('<span class="mi mi-no">✕ senza ' + esc(P.tolti.join(', ')) + '</span>');
+      if (P.doppi.length) out.push('<span class="mi mi-x2">×2 doppio ' + esc(P.doppi.join(', ')) + '</span>');
+      if (P.extra.length) out.push('<span class="mi mi-add">+ ' + esc(P.extra.map(e => e.n).join(', ')) + '</span>');
+      mg.groups.forEach(g => out.push('<span class="mi mi-g">' + esc(g) + '</span>'));
+      return out.join('');
+    } catch(e){ const t = [dietText(i), subText(i)].filter(Boolean).join('; '); return t ? '<span class="mi mi-g">' + esc(t) + '</span>' : ''; }
+  }
+  const DEL_FEE = () => { const f = +state.settings.delFee; return isFinite(f) && f >= 0 && state.settings.delFee != null ? f : 3; };
   const subText = i => isBkLine(i) ? [(i.extra || []).filter(e => /^Cestino /.test(e.n)).map(e => e.n).join(''), (i.gusti || []).join(', '), (i.extra || []).some(e => !/^Cestino /.test(e.n)) ? '+ ' + i.extra.filter(e => !/^Cestino /.test(e.n)).map(e => e.n).join(', ') : ''].filter(Boolean).join('; ') : (() => { const mg = modsByGusto(i, false), P = mg.plain; return [i.gusti && i.gusti.length ? i.gusti.join(', ') : '', P.tolti.length ? 'senza ' + P.tolti.join(', ') : '', P.doppi.length ? 'doppio ' + P.doppi.join(', ') : '', P.extra.length ? '+ ' + P.extra.map(e => e.n).join(', ') : ''].concat(mg.groups).filter(Boolean).join('; '); })();
   const dietText = i => (i.extra || []).filter(e => e.d).map(e => e.d === 'sg' ? 'SENZA GLUTINE' : e.d === 'sl' ? 'SENZA LATTOSIO' : e.d === 'in' ? 'INTEGRALE' : e.d === 'bb' ? 'BABY' : String(e.n).toUpperCase()).join(' · ');
   const GORD = { pizze: 0, fritti: 1, bevande: 2 };
@@ -3669,6 +3727,8 @@ window.PLForno = (function(){
   }
   function setView(v){
     if (!VIEWS.includes(v)) v = window.innerWidth < 700 ? 'cassa' : 'entrambe';
+    if (v === 'stats' && state.settings.statsOn !== true) v = 'cassa';   /* v99: statistiche sospese */
+    try { document.body.classList.toggle('no-stats', state.settings.statsOn !== true); } catch(e){}
     if (v !== view || firstView) playNav(v);
     if (kMode !== 'cliente') closeBanco();
     view = v; main.dataset.view = v; document.body.dataset.pv = v;
@@ -3728,7 +3788,7 @@ window.PLForno = (function(){
     li.className = 'order' + (o.status === 'pronto' ? ' ready' + (o.calledAt ? '' : ' tocall') : '') + (o.status === 'attesa' ? ' topay' + (Date.now() - o.at > 15 * 60000 ? ' stale' : '') : '') + (booked ? ' booked' : '') + (newIds.has(o.id) ? ' new' : '');
     const st = stagesOf(o), fase = Math.min(o.fase || 0, st.length), showSt = o.status === 'fila' && !booked;
     const items = st.map((g, gi) => '<li class="o-grp' + (showSt ? (gi < fase ? ' done' : gi === fase ? ' now' : '') : '') + '"><span class="o-step">' + (gi + 1) + '. ' + (showSt && gi < fase ? STG[g].done : STG[g].label) + '</span><ul>' +
-      o.items.filter(i => (i.g || 'pizze') === g).map(i => { const sub = subText(i), dt = dietText(i); return '<li>' + (i.q > 1 ? i.q + '× ' : '') + esc(i.name) + (dt ? ' <b class="o-diet">' + esc(dt) + '</b>' : '') + (sub ? ' <small style="font-weight:500;color:var(--muted)">(' + esc(sub) + ')</small>' : '') + '</li>'; }).join('') + '</ul></li>').join('');
+      o.items.filter(i => (i.g || 'pizze') === g).map(i => { const mh = modsHtml(i); return '<li><span class="o-nm">' + (i.q > 1 ? i.q + '× ' : '') + esc(i.name) + '</span>' + (mh ? '<br>' + mh : '') + '</li>'; }).join('') + '</ul></li>').join('');
     const waitMin = Math.floor((Date.now() - o.at) / 60000);
     const when = o.status === 'ritirato' ? 'consegnato alle ' + hhmm(o.doneAt || o.calledAt || o.at) : o.status === 'pronto' ? (o.calledAt ? 'chiamato in TV alle ' + hhmm(o.calledAt) : 'pronto alle ' + hhmm(o.readyAt || o.at)) : o.status === 'attesa' ? (waitMin >= 15 ? 'NON PAGATO da ' + waitMin + ' min (ordinato alle ' + hhmm(o.at) + ')' : 'ordinato alle ' + hhmm(o.at) + (waitMin >= 1 ? ', ' + waitMin + ' min fa' : '')) : 'alle ' + hhmm(o.at);
     if (isTel(o)) li.classList.add('tel');
@@ -3739,10 +3799,10 @@ window.PLForno = (function(){
     else if (o.status === 'pronto'){ tmr = '<span class="tocall-b">Da chiamare</span>'; }
     if (o.status === 'ritirato') li.classList.add('gone');
     li.innerHTML = '<div class="o-num">' + labOf(o) + '</div>' +
-      '<div class="o-meta">' + tmr + (o.cliente || o.tel ? '<span class="o-who">' + (o.cliente ? '<b>' + esc(o.cliente) + '</b>' : '') + (o.tel ? '<small>☎ ' + esc(o.tel) + '</small>' : '') + '</span>' : '') + '<span class="badge src-b s-' + srcKind(o) + '">' + SRCLAB[srcKind(o)] + '</span>' +
+      '<div class="o-meta">' + tmr + (o.cliente || o.tel ? '<span class="o-who">' + (o.cliente ? '<b>' + esc(o.cliente) + '</b>' : '') + (o.tel ? '<small>☎ ' + esc(o.tel) + '</small>' : '') + (o.consegna ? '<span class="o-addr">🏠 ' + esc(o.consegna.addr || '') + '</span>' : '') + '</span>' : '') + (o.consegna ? '<span class="badge del">🛵 Consegna +' + eur(o.consegna.fee || 0) + '</span>' : '') + '<span class="badge src-b s-' + srcKind(o) + '">' + SRCLAB[srcKind(o)] + '</span>' +
       (o.disc ? '<span class="badge ig">IG −' + o.disc.pct + '%</span>' : '') +
       (PRINTED[o.id] === true ? '<span class="badge pr-ok">Scontrino stampato</span>' : PRINTED[o.id] === false ? '<span class="badge pr-ko">Stampa NON riuscita</span>' : '') +
-      (o.due ? '<span class="due' + (late ? ' late' : '') + '">' + (late ? 'In ritardo, ritiro ' : 'Ritiro ') + dueLabel(o.due) + '</span>' : '') +
+      (o.due ? '<span class="due' + (late ? ' late' : '') + '">' + (late ? 'In ritardo, ' + (o.consegna ? 'consegna ' : 'ritiro ') : (o.consegna ? 'Consegna ' : 'Ritiro ')) + dueLabel(o.due) + '</span>' : '') +
       (o.note ? '<span class="o-note">Nota: ' + esc(o.note) + '</span>' : '') +
       '<span>' + (o.due ? pizzeOf(o) + ' pizze' : when) + '</span></div>' +
       '<ul class="o-items">' + items + '</ul><div class="o-actions"></div>';
@@ -3814,8 +3874,17 @@ window.PLForno = (function(){
       const q = cQ.replace(/^t/, ''), tel = String(o.tel || '').replace(/\D/g, '');
       return String(o.n) === q || labOf(o).toLowerCase() === cQ || (q.length >= 4 && tel.includes(q));
     }
-    const hay = [labOf(o), o.cliente, o.tel, o.note, srcName(o)].concat((o.items || []).map(i => i.name + ' ' + (i.gusti || []).join(' '))).join(' ').toLowerCase();
+    const hay = [labOf(o), o.cliente, o.tel, o.note, srcName(o), o.consegna ? 'consegna ' + (o.consegna.addr || '') : ''].concat((o.items || []).map(i => i.name + ' ' + (i.gusti || []).join(' '))).join(' ').toLowerCase();
     return cQ.split(/\s+/).every(w => hay.includes(w));
+  }
+  /* v99: aggiorna una lista toccando solo le schede che cambiano (prima si svuotava e si rifaceva tutta) */
+  function syncList(ul, nodes, emptyHtml){
+    if (!nodes.length){ if (emptyHtml ? !(ul.children.length === 1 && ul.firstElementChild.classList.contains('q-empty') && ul.dataset.empty === emptyHtml) : ul.children.length){ ul.innerHTML = emptyHtml; ul.dataset.empty = emptyHtml; } return; }
+    ul.dataset.empty = '';
+    const kids = ul.children;
+    if (kids.length === nodes.length && nodes.every((n, i) => kids[i] === n)) return;
+    for (let i = 0; i < nodes.length; i++){ if (kids[i] !== nodes[i]) ul.insertBefore(nodes[i], kids[i] || null); }
+    while (kids.length > nodes.length) ul.lastElementChild.remove();
   }
   function renderQueue1(){
     const sFound = { prep: 0, fatti: 0 };
@@ -3840,7 +3909,7 @@ window.PLForno = (function(){
     }
     const att = daPagare();
     $('cntAtt').hidden = !att.length; $('cntAtt').textContent = att.length + ' da pagare';
-    $('qAttBox').hidden = !att.length; $('qAtt').innerHTML = ''; att.filter(cMatch).forEach(o => { sFound.prep++; $('qAtt').appendChild(orderCard(o)); });
+    $('qAttBox').hidden = !att.length; { const af = att.filter(cMatch); sFound.prep += af.length; syncList($('qAtt'), af.map(orderCard), ''); }
     $('qsF').textContent = f.length + att.length;
     $('cntFila').textContent = f.length + ' in forno';
     const tP = att.length + pr.length + f.length, tF = p.length;
@@ -3861,11 +3930,10 @@ window.PLForno = (function(){
     if ($('doneBox').open){ if (!goneF.length) $('qDone').innerHTML = '<li class="q-empty">' + (cQ ? 'Nessun consegnato trovato.' : 'Nessun ordine consegnato oggi.') + '</li>'; else goneF.slice(0, 40).forEach(o => { sFound.fatti++; $('qDone').appendChild(orderCard(o)); }); }
     $('cntPronti').textContent = p.length + (p.length === 1 ? ' pronto' : ' pronti');
     [['qFila', f, (state.settings.payFirst !== false ? 'Niente in preparazione. Qui arrivano gli ordini pagati del chiosco e quelli al banco o al telefono.' : 'Niente in preparazione. Gli ordini del chiosco compaiono qui.')], ['qPronti', p, 'Nessun ordine uscito in attesa di ritiro.']].forEach(([id, list, empty]) => {
-      const ul = $(id); ul.innerHTML = '';
+      const ul = $(id);
       const lf = cQ ? list.filter(cMatch) : list;
       sFound[id === 'qPronti' ? 'fatti' : 'prep'] += lf.length;
-      if (!lf.length) ul.innerHTML = '<li class="q-empty">' + (cQ && list.length ? 'Nessun ordine trovato qui.' : empty) + '</li>';
-      else lf.forEach(o => ul.appendChild(orderCard(o)));
+      syncList(ul, lf.map(orderCard), '<li class="q-empty">' + (cQ && list.length ? 'Nessun ordine trovato qui.' : empty) + '</li>');
     });
     try {
       const box = $('cSearchN'); box.parentNode.classList.toggle('on', !!cQ);
@@ -3896,6 +3964,7 @@ window.PLForno = (function(){
     $('setChime').checked = state.settings.chime; $('setVoice').checked = state.settings.voice; $('setRepeat').checked = state.settings.repeat;
     $('setIgOn').checked = state.settings.igOn !== false; set('setIgPct', String(state.settings.igPct || 10)); set('setIgUser', state.settings.igUser || '');
     try { $('setLess').checked = state.settings.lessOn !== false; } catch(e){}
+    try { $('setStats').checked = state.settings.statsOn === true; document.body.classList.toggle('no-stats', state.settings.statsOn !== true); } catch(e){}
     $('setTLogo').checked = state.settings.tLogo !== false; $('setSg').checked = state.settings.sgOn !== false; $('setSl').checked = state.settings.slOn !== false; $('setSgP').value = state.settings.sgP != null ? state.settings.sgP : 2; $('setSlP').value = state.settings.slP != null ? state.settings.slP : 1; $('setIn').checked = state.settings.inOn !== false; $('setInP').value = state.settings.inP != null ? state.settings.inP : 1; $('setBb').checked = state.settings.bbOn !== false; $('setBbP').value = state.settings.bbP != null ? state.settings.bbP : -1;
     try { renderXmSet(); } catch(e){}
     $('setPrint').checked = state.settings.print; $('setKioskFs').checked = state.settings.kioskFs !== false; $('setCfd').checked = state.settings.cfdOn !== false; $('setCopies').value = state.settings.copies || 'entrambi'; $('setKioskPrint').value = state.settings.kioskPrint === 'cassa' ? 'cassa' : 'qui'; $('setPayFirst').checked = state.settings.payFirst !== false; $('setFritti').checked = state.settings.frittiSlip !== false; $('setSgSlip').checked = state.settings.sgSlip !== false; if (document.activeElement !== $('setPin')) $('setPin').value = state.settings.pin || ''; $('setBeep').checked = state.settings.beep; $('setPaper').value = String(state.settings.paper);
@@ -4167,6 +4236,7 @@ window.PLForno = (function(){
   $('setIn').addEventListener('change', e => { state.settings.inOn = e.target.checked; pushSettings(); renderKiosk(true); });
   $('setInP').addEventListener('change', e => { state.settings.inP = Math.max(0, Math.round((parseFloat(String(e.target.value).replace(',', '.')) || 0) * 100) / 100); pushSettings(); });
   $('setSl').addEventListener('change', e => { state.settings.slOn = e.target.checked; pushSettings(); renderKiosk(true); });
+  $('setStats').addEventListener('change', e => { state.settings.statsOn = e.target.checked; document.body.classList.toggle('no-stats', !e.target.checked); markChange('Statistiche ' + (e.target.checked ? 'visibili' : 'sospese')); pushSettings(); if (!e.target.checked && view === 'stats') setView('cassa'); });
   $('setLess').addEventListener('change', e => { state.settings.lessOn = e.target.checked; markChange('Prezzo senza ingredienti ' + (e.target.checked ? 'attivo' : 'spento')); pushSettings(); renderKiosk(true); });
   $('setBb').addEventListener('change', e => { state.settings.bbOn = e.target.checked; pushSettings(); renderKiosk(true); if (view === 'menu') renderVariants(); });
   $('setBbP').addEventListener('change', e => { const v = parseFloat(String(e.target.value).replace(',', '.')); state.settings.bbP = isFinite(v) ? Math.max(-20, Math.min(20, Math.round(v * 100) / 100)) : -1; pushSettings(); renderKiosk(true); if (view === 'menu') renderVariants(); });
@@ -4253,12 +4323,15 @@ window.PLForno = (function(){
       '<div class="t-c t-small">' + d.toLocaleDateString('it-IT') + ' ' + hhmm(d.getTime()) + (prova ? ' – PROVA' : '') + '</div>' +
       '<div class="t-rule"></div><div class="t-c">' + (o.web ? '<b>ORDINE DAL SITO</b><br>' : isTel(o) ? '<b>ORDINE AL TELEFONO</b><br>' : '') + 'Il tuo numero</div><div class="t-c t-num">' + labOf(o) + '</div>' +
       (o.cliente ? '<div class="t-c t-small t-cust-l">Cliente</div><div class="t-c t-cust">' + esc(o.cliente) + '</div>' : '') +
-      (o.due ? '<div class="t-c"><b>Ritiro ' + esc(dueLabel(o.due)) + '</b></div>' : '') +
+      (o.consegna ? '<div class="t-c t-small">Consegna a casa: € ' + (o.consegna.fee || 0).toFixed(2).replace('.', ',') + ' · totale ' + eur(o.total) + '</div>' : '') +
+      (o.consegna ? '<div class="t-del">CONSEGNA A CASA<br>' + esc(o.consegna.addr || '') + (o.tel ? '<br>Tel. ' + esc(o.tel) : '') + '</div>' : '') +
+      (o.due ? '<div class="t-c"><b>' + (o.consegna ? 'Consegna ' : 'Ritiro ') + esc(dueLabel(o.due)) + '</b></div>' : '') +
       '<div class="t-rule"></div><table class="t-items">' + rows + '</table><div class="t-rule"></div>' +
       '<div class="t-c t-small t-nf"><b>QUESTO SCONTRINO NON È FISCALE</b><br>' +
       (o.disc ? 'Sconto Instagram: mostra alla cassa che ci segui<br>' : '') +
+      (o.consegna ? 'Da pagare alla consegna: <b>' + eur(o.total) + '</b><br>Grazie e buon appetito!</div>' :
       (o.src === 'banco' ? 'Ordine al banco' : 'Paga alla cassa') + '<br>' +
-      'Ritira con il numero <b>' + labOf(o) + '</b>:<br>ti chiameremo sullo schermo in sala.<br>Grazie e buon appetito!</div>' +
+      'Ritira con il numero <b>' + labOf(o) + '</b>:<br>ti chiameremo sullo schermo in sala.<br>Grazie e buon appetito!</div>') +
       '</div>';
   }
   /* ingredienti piccoli + modifiche GRANDI di una riga (comanda cucina e foglietto senza glutine) */
@@ -4294,6 +4367,7 @@ window.PLForno = (function(){
     const groups = stagesOf(o).map((g, gi) => '<div class="k-grp">' + (gi + 1) + '. ' + STG[g].label.toUpperCase() + '</div>' +
       o.items.filter(i => (i.g || 'pizze') === g).map(i => '<div class="k-item"><div class="k-l1"><span><b>' + i.q + '×</b> ' + esc(i.name) + '</span><span class="k-pr">' + eur(i.q * i.price) + '</span></div>' + kDetail(i) + '</div>').join('')).join('');
     const tot = (o.disc ? '<div class="k-subt"><span>Subtotale</span><span>' + eur(o.sub) + '</span></div><div class="k-subt"><span>Sconto Instagram ' + o.disc.pct + '%</span><span>- ' + eur(o.disc.amount) + '</span></div>' : '') +
+      (o.consegna ? '<div class="k-subt"><span>Consegna a casa</span><span>+ ' + eur(o.consegna.fee || 0) + '</span></div>' : '') +
       '<div class="k-tot"><span>TOTALE</span><span>' + eur(o.total) + '</span></div>';
     return '<div class="t-copy">' +
       (o.modAt ? '<div class="k-note">ORDINE MODIFICATO alle ' + hhmm(o.modAt) + ': butta la comanda vecchia</div>' : '') +
@@ -4302,7 +4376,8 @@ window.PLForno = (function(){
       '<div class="t-c t-num">' + labOf(o) + '</div>' +
       (o.cliente ? '<div class="t-c t-cust">' + esc(o.cliente) + '</div>' : '') +
       '<div class="t-c t-small">' + srcName(o) + ', ordinato alle ' + hhmm(o.at || Date.now()) + '</div>' +
-      (o.note ? '<div class="k-note">NOTA: ' + esc(o.note).toUpperCase() + '</div>' : '') + (o.due ? '<div class="t-c k-due">RITIRO ' + esc(dueLabel(o.due)).toUpperCase() + '</div>' : '') +
+      (o.consegna ? '<div class="t-del">CONSEGNA A CASA<br>' + esc(o.consegna.addr || '') + (o.tel ? '<br>Tel. ' + esc(o.tel) : '') + '</div>' : '') +
+      (o.note ? '<div class="k-note">NOTA: ' + esc(o.note).toUpperCase() + '</div>' : '') + (o.due ? '<div class="t-c k-due">' + (o.consegna ? 'CONSEGNA ' : 'RITIRO ') + esc(dueLabel(o.due)).toUpperCase() + '</div>' : '') +
       '<div class="t-rule"></div>' + groups + '<div class="t-rule"></div>' + tot +
       '<div class="t-c t-small">Pizze: ' + pizzeOf(o) + ' · totale da battere in cassa</div></div>';
   }
@@ -4555,7 +4630,7 @@ window.PLForno = (function(){
   }
   function renderCart(){
     const count = cartCount();
-    $('kLines').innerHTML = cart.length ? cart.map((l, i) => { const sub = [dietText(l), subText(l)].filter(Boolean).join('; '); return '<li class="k-line"><span class="nm">' + (byId(l.id) ? '<i class="k-lthumb">' + art(byId(l.id), l.gusti) + '</i>' : '') + esc(l.name) + '</span><span class="pr">' + eur(l.q * l.price) + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '<div class="k-step"><button data-ldec="' + i + '" aria-label="Togli">−</button><b>' + l.q + '</b><button class="plus" data-ladd="' + i + '" aria-label="Aggiungi">+</button></div>' + (lineEditable(l) ? '<button class="k-ledit" data-ledit="' + i + '" aria-label="Modifica ' + esc(l.name) + '">✎ Modifica</button>' : '') + '</li>'; }).join('')
+    $('kLines').innerHTML = cart.length ? cart.map((l, i) => { const sub = [dietText(l), subText(l)].filter(Boolean).join('; '), mh = modsHtml(l); return '<li class="k-line"><span class="nm">' + (byId(l.id) ? '<i class="k-lthumb">' + art(byId(l.id), l.gusti) + '</i>' : '') + esc(l.name) + '</span><span class="pr">' + eur(l.q * l.price) + '</span>' + (mh ? '<span class="sub">' + mh + '</span>' : '') + '<div class="k-step"><button data-ldec="' + i + '" aria-label="Togli">−</button><b>' + l.q + '</b><button class="plus" data-ladd="' + i + '" aria-label="Aggiungi">+</button></div>' + (lineEditable(l) ? '<button class="k-ledit" data-ledit="' + i + '" aria-label="Modifica ' + esc(l.name) + '">✎ Modifica</button>' : '') + '</li>'; }).join('')
       : '<li class="k-empty">' + LAMPINO + '<span>Lampino aspetta il tuo ordine.<br>Scegli dal menù.</span></li>';
     const igOn = state.settings.igOn !== false;
     $('kIgTease').hidden = !igOn || !count || kMode !== 'cliente';
@@ -5096,7 +5171,7 @@ window.PLForno = (function(){
       $('kdDietNote').hidden = !notes.length; $('kdDietNote').textContent = notes.join(' ');
     }
     $('kdToltiWrap').hidden = !ingr.length;
-    $('kdTolti').innerHTML = ingr.map(x => { const lv = detail.lv[x] == null ? 1 : detail.lv[x], at = ' data-ing="' + esc(x) + '"'; return '<div class="kd-ing"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-lv="0" aria-pressed="' + (lv === 0) + '">Senza' + (lessOf(x) ? ' −' + eur(lessOf(x)).replace('€ ', '€') : '') + '</button><button' + at + ' data-lv="1" aria-pressed="' + (lv === 1) + '">Normale</button><button' + at + ' data-lv="2" aria-pressed="' + (lv === 2) + '">Doppio +' + eur(extraPrice(x)).replace('€ ', '€') + '</button></div></div>'; }).join('');
+    $('kdTolti').innerHTML = ingr.map(x => { const lv = detail.lv[x] == null ? 1 : detail.lv[x], at = ' data-ing="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-lv="0" aria-pressed="' + (lv === 0) + '">✕ Senza' + (lessOf(x) ? '<em>−' + eur(lessOf(x)).replace('€ ', '€') + '</em>' : '') + '</button><button class="mid"' + at + ' data-lv="1" aria-pressed="' + (lv === 1) + '">✓ Normale</button><button class="dbl"' + at + ' data-lv="2" aria-pressed="' + (lv === 2) + '">＋ Doppio<em>+' + eur(extraPrice(x)).replace('€ ', '€') + '</em></button></div></div>'; }).join('');
     const own = ingr.map(norm);
     const exOwn = (state.extras || []).filter(e => !e.more && !e.off && !own.some(o => o === norm(e.n) || o.includes(norm(e.n)) || norm(e.n).includes(o))).sort((a, b) => String(a.n).localeCompare(String(b.n), 'it', { sensitivity: 'base' }));
     const others = moreIngs(own);
@@ -5131,7 +5206,7 @@ window.PLForno = (function(){
         const oth = moreIngs(own), moreOn = m.more || m.ex.some(x => oth.includes(x.n));
         gw.hidden = false;
         gw.innerHTML = '<div class="kg-h"><b>Ingredienti: ' + esc(gLab(detail.gusti, gi)) + '</b><button type="button" class="kg-ok" data-gclose="1">Fatto</button></div>'
-          + '<div class="kd-ings">' + gi1.map(x => { const lv = m.lv[x] == null ? 1 : m.lv[x], at = ' data-ging="' + esc(x) + '"'; return '<div class="kd-ing"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-glv="0" aria-pressed="' + (lv === 0) + '">Senza</button><button' + at + ' data-glv="1" aria-pressed="' + (lv === 1) + '">Normale</button><button' + at + ' data-glv="2" aria-pressed="' + (lv === 2) + '">Doppio<em>+ ' + pTxt(extraPrice(x)).replace('gratis', '0 €') + '</em></button></div></div>'; }).join('') + '</div>'
+          + '<div class="kd-ings">' + gi1.map(x => { const lv = m.lv[x] == null ? 1 : m.lv[x], at = ' data-ging="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-glv="0" aria-pressed="' + (lv === 0) + '">✕ Senza</button><button class="mid"' + at + ' data-glv="1" aria-pressed="' + (lv === 1) + '">✓ Normale</button><button class="dbl"' + at + ' data-glv="2" aria-pressed="' + (lv === 2) + '">＋ Doppio<em>+ ' + pTxt(extraPrice(x)).replace('gratis', '0 €') + '</em></button></div></div>'; }).join('') + '</div>'
           + '<p class="kd-lab" style="margin-top:6px">Aggiungi a questo gusto</p><div class="kd-chips kd-extra">'
           + exM.map(e => '<button data-gx="' + esc(e.n) + '" aria-pressed="' + m.ex.some(x => x.n === e.n) + '">+ ' + esc(e.n) + '<em>' + pTxt(e.p) + '</em></button>').join('')
           + (oth.length ? '<button class="kd-more" data-gmore="1" aria-expanded="' + moreOn + '">' + (moreOn ? 'Nascondi gli altri ingredienti' : '+ Altri ingredienti (' + oth.length + ')') + '</button>' : '')
@@ -5248,12 +5323,16 @@ window.PLForno = (function(){
     $('kDiscRow').hidden = !amount;
     $('kDiscLab').textContent = 'Sconto Instagram ' + pct + '%';
     $('kDiscVal').textContent = '− ' + eur(amount);
-    $('kSumTot').textContent = eur(sub - amount);
+    const dfee = (kMode !== 'cliente' && $('kDel').checked) ? DEL_FEE() : 0;
+    $('kDelRow').hidden = !dfee; $('kDelVal').textContent = '+ ' + eur(dfee); $('kAddrW').hidden = !(kMode !== 'cliente' && $('kDel').checked);
+    $('kSumTot').textContent = eur(sub - amount + dfee);
     if (kMode === 'banco') cfdPush();
     $('kQr').innerHTML = '';
     if (on && user) ensureQR().then(ok => { if (!ok || !window.qrcode) return; const q = window.qrcode(0, 'M'); q.addData('https://instagram.com/' + user); q.make(); $('kQr').innerHTML = q.createSvgTag(4, 0); });
   }
   $('kIg').addEventListener('change', igRefresh);
+  $('kDel').addEventListener('change', () => { igRefresh(); if ($('kDel').checked) setTimeout(() => { try { if (!$('kAddr').value) $('kAddr').focus(); } catch(e){} }, 50); });
+  $('kcDel').addEventListener('change', () => { $('kcAddrW').hidden = !$('kcDel').checked; if ($('kcDel').checked){ try { if (!$('kcAddr').value && custLast && custLast.consegna && custLast.consegna.addr) $('kcAddr').value = custLast.consegna.addr; } catch(e){} $('kcAddr').focus(); } });
   $('kGo').addEventListener('click', () => {
     if (!cart.length) return;
     if (kMode === 'cliente' && !upsellDone && showUpsell()) return;
@@ -5261,7 +5340,7 @@ window.PLForno = (function(){
   });
   function openConfirm(){
     if (!cart.length) return;
-    $('kSum').innerHTML = cart.map(l => { const sub = [dietText(l), subText(l)].filter(Boolean).join('; '); return '<li><span>' + (l.q > 1 ? l.q + '× ' : '') + esc(l.name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><span>' + eur(l.q * l.price) + '</span></li>'; }).join('');
+    $('kSum').innerHTML = cart.map(l => { const mh = modsHtml(l); return '<li><span>' + (l.q > 1 ? l.q + '× ' : '') + esc(l.name) + (mh ? '<small>' + mh + '</small>' : '') + '</span><span>' + eur(l.q * l.price) + '</span></li>'; }).join('');
     $('kSumTot').textContent = eur(cartTotal());
     const cA = new Set(); cart.forEach(l => lineAll(l).forEach(a => cA.add(a)));
     const cAl = [...cA].sort((a, b) => a - b);
@@ -5272,12 +5351,14 @@ window.PLForno = (function(){
     $('kPrintBanco').checked = printHere() || printerOnline() || state.settings.print;
     $('kPrintInfo').textContent = printHere() ? '(su questo PC)' : printerOnline() ? '(sulla stampante della cassa, in linea)' : '(stampante della cassa NON collegata)';
     $('kPay').hidden = banco;
+    if (!banco){ $('kDel').checked = false; $('kAddr').value = ''; }
     if (!banco){ try { $('kPay').textContent = 'Paghi alla cassa quando ritiri l’ordine. Pronto verso le ' + hhmm(FN.etaNow(fornoBase(), buildItems(cart), menuIdx())) + '.'; } catch(e){ console.warn('orario pronto', e); } }
     $('kWhen').hidden = !banco;
     if (banco){
       const phone = kMode === 'telefono';
       whenMode = phone ? 'later' : 'now';
       $('kName').value = phone ? $('kcName').value : ''; $('kPhone').value = phone ? $('kcTel').value : ''; $('kNote').value = phone ? $('kcNote').value : '';
+      $('kDel').checked = phone && $('kcDel').checked; $('kAddr').value = phone ? $('kcAddr').value : '';
       whenDay = startOfDay(Date.now()); whenT = 0;
       /* orario scelto dalla Linea del forno («Telefonata: quante pizze?») */
       if (presetDue && presetDue > Date.now()){ whenMode = 'later'; whenDay = startOfDay(presetDue); whenT = presetDue; }
@@ -5285,6 +5366,7 @@ window.PLForno = (function(){
       if (eo){
         $('kName').value = (phone ? $('kcName').value : '') || eo.cliente || ''; $('kPhone').value = (phone ? $('kcTel').value : '') || eo.tel || ''; $('kNote').value = (phone ? $('kcNote').value : '') || eo.note || '';
         if (eo.due && eo.due > Date.now()){ whenMode = 'later'; whenDay = startOfDay(eo.due); whenT = eo.due; } else whenMode = 'now';
+        if (eo.consegna && !$('kDel').checked){ $('kDel').checked = true; $('kAddr').value = $('kAddr').value || eo.consegna.addr || ''; }
       }
       fillDays(); drawWhen();
     }
@@ -5305,6 +5387,11 @@ window.PLForno = (function(){
       if (whenMode === 'later' && whenT) extra.due = whenT;
       const nt = $('kNote').value.trim(); if (nt) extra.note = nt;
       if (tl) extra.telN = digits(tl);
+      if ($('kDel').checked){
+        const ad = $('kAddr').value.trim();
+        if (!tl || !ad){ feedback('Consegna a casa: scrivi ' + (!tl && !ad ? 'il telefono e l’indirizzo' : !tl ? 'il telefono' : 'l’indirizzo') + ' del cliente.', 'warn'); try { (!tl ? $('kPhone') : $('kAddr')).focus(); } catch(e){} return; }
+        extra.consegna = { addr: ad, fee: DEL_FEE() };
+      }
     }
     if (state.settings.igOn !== false && $('kIg').checked) extra.disc = { type: 'ig', pct: igCalc(100).pct };
     if (!banco && state.settings.payFirst !== false) extra.status = 'attesa';
@@ -5344,9 +5431,11 @@ window.PLForno = (function(){
     const o = state.orders.find(x => x.id === editId);
     if (!o){ feedback('Ordine non trovato: forse è stato cancellato.', 'warn'); closeBanco(); return; }
     const items = buildItems(cart); items.forEach(enrichItem);
-    const prev = { items: o.items, total: o.total, sub: o.sub || null, disc: o.disc || null, cliente: o.cliente || null, tel: o.tel || null, telN: o.telN || null, note: o.note || null, due: o.due || null, modAt: o.modAt || null, modN: o.modN || null };
+    const prev = { items: o.items, total: o.total, sub: o.sub || null, disc: o.disc || null, cliente: o.cliente || null, tel: o.tel || null, telN: o.telN || null, note: o.note || null, due: o.due || null, modAt: o.modAt || null, modN: o.modN || null, consegna: o.consegna || null };
     const patch = { items, total: items.reduce((t, i) => t + i.q * i.price, 0), sub: null, disc: null, cliente: extra.cliente || null, tel: extra.tel || null, telN: extra.telN || null, note: extra.note || null, due: extra.due || null, modAt: Date.now(), modN: (o.modN || 0) + 1 };
     if (extra.disc){ patch.disc = { type: 'ig', pct: extra.disc.pct }; patch.sub = patch.total; patch.disc.amount = Math.round(patch.sub * patch.disc.pct) / 100; patch.total = Math.round((patch.sub - patch.disc.amount) * 100) / 100; }
+    patch.consegna = extra.consegna || null;
+    if (patch.consegna && patch.consegna.fee) patch.total = Math.round((patch.total + patch.consegna.fee) * 100) / 100;
     offerUndo(o, 'Ordine ' + labOf(o) + ' modificato', prev);
     patchOrder(o.id, patch);
     const upd = Object.assign({}, o, patch);
@@ -5488,6 +5577,7 @@ window.PLForno = (function(){
     /* orario stimato per gli ordini «subito»: serve al cliente e a misurare il ritmo vero della serata */
     if (!order.due){ try { order.eta = FN.etaNow(fornoBase(), items, menuIdx()); } catch(e){} }
     if (order.disc){ order.sub = order.total; order.disc.amount = Math.round(order.sub * order.disc.pct) / 100; order.total = Math.round((order.sub - order.disc.amount) * 100) / 100; }
+    if (order.consegna && order.consegna.fee) order.total = Math.round((order.total + order.consegna.fee) * 100) / 100;   /* v99: consegna a casa */
     send({ type: 'order:new', order });
     return order;
   }
@@ -5497,7 +5587,7 @@ window.PLForno = (function(){
     $('kWelcome').hidden = true; $('kMenu').hidden = false; renderKiosk(true);
     const phone = kMode === 'telefono';
     $('kCust').hidden = !phone; $('kMenu').classList.toggle('phone', phone); $('kSearch').hidden = false;
-    ['kcTel', 'kcName', 'kcNote'].forEach(id => { $(id).value = ''; }); $('kcKnown').innerHTML = ''; custLast = null;
+    ['kcTel', 'kcName', 'kcNote', 'kcAddr'].forEach(id => { $(id).value = ''; }); $('kcKnown').innerHTML = ''; custLast = null; $('kcDel').checked = false; $('kcAddrW').hidden = true;
     /* v71: il cursore si mette da solo solo con mouse e tastiera; col dito si tocca il campo quando serve */
     if ((window.__plPtr || 'mouse') === 'mouse') setTimeout(() => { (phone ? $('kcTel') : $('kSearch')).focus(); }, 60);
     if (kMode === 'banco') cfdPush();
@@ -6822,7 +6912,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 98;
+  const APPVER = 99;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -7645,7 +7735,7 @@ window.PLForno = (function(){
     put('flTot', c.tot); put('flNext', c.next); put('flHints', c.hints);
     try {
       const L = inFila().slice(0, 30);
-      put('flOrders', L.length ? '<p class="flo-h">In preparazione adesso · ' + L.length + '</p>' + L.map(o => '<div class="fl-o s-' + srcKind(o) + '"><b>' + esc(labOf(o)) + '</b><span>' + (o.cliente ? '<i>' + esc(o.cliente) + '</i>' : '') + SRCLAB[srcKind(o)] + ' · ' + pizzeOf(o) + (pizzeOf(o) === 1 ? ' pizza' : ' pizze') + (o.due ? ' · ritiro ' + hhmm(o.due) : '') + '</span></div>').join('') : '');
+      put('flOrders', L.length ? '<p class="flo-h">In preparazione adesso · ' + L.length + '</p>' + L.map(o => '<div class="fl-o s-' + srcKind(o) + '"><b>' + esc(labOf(o)) + '</b><span>' + (o.cliente ? '<i>' + esc(o.cliente) + '</i>' : '') + (o.consegna ? '<em class="fl-del">🛵 Consegna</em> ' : '') + SRCLAB[srcKind(o)] + ' · ' + pizzeOf(o) + (pizzeOf(o) === 1 ? ' pizza' : ' pizze') + (o.due ? ' · ritiro ' + hhmm(o.due) : '') + '</span></div>').join('') : '');
     } catch(e){}
     const strip = $('flStrip'), keep = strip.scrollLeft;
     put('flStrip', c.strip);
