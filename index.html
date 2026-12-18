@@ -1798,7 +1798,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 100</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 101</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -4486,7 +4486,7 @@ window.PLForno = (function(){
      all'ora di preparazione (15–20 minuti prima del ritiro). Subito esce solo lo scontrino del cliente.
      «Ristampa» stampa sempre tutto. */
   /* v100: nuova impostazione, accesa di base (la vecchia era stata spenta): la comanda dei prenotati esce all'ora giusta */
-  function kLaterOn(){ return state.settings.kitchenLater2 !== false; }
+  function kLaterOn(){ return state.settings.kitchenLater2 === true; }   /* v101: spenta di base, ogni ordine stampa subito tutto come prima */
   function kdGet(){ try { return JSON.parse(localStorage.getItem('pl-kdefer') || '{}') || {}; } catch(e){ return {}; } }
   function kdSet(m){ try { localStorage.setItem('pl-kdefer', JSON.stringify(m)); } catch(e){} }
   const kitchenAt = o => o.due - leadMin() * 60000;
@@ -6960,7 +6960,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 100;
+  const APPVER = 101;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -8145,7 +8145,7 @@ window.PLForno = (function(){
       statoInviato.set(id, 'accettato');
       rispondi(id, { stato: 'accettato', num: labOf(o), due, orderId: o.id, totale: o.total });
       blip(true, 'web');
-      try { if (!window.PL_SERVER && printHere() && !(state.settings.copies === 'cliente')){ if (kLaterOn() && Date.now() < kitchenAt(o) - 60000){ const m = kdGet(); m[o.id] = Date.now(); kdSet(m); } else printBrowserNow(o, false, 'cucina'); } } catch(e){ console.warn('comanda sito', e); }
+      try { if (!window.PL_SERVER && printHere()) printBrowserNow(o, false); } catch(e){ console.warn('stampa ordine sito', e); }   /* v101: anche l'ordine dal sito stampa subito, in automatico */
       feedback('Nuovo ordine dal SITO: ' + labOf(o) + ' · ' + nome + ' · ritiro ' + dueLabel(due) + '.', 'ok');
       try { toast('Ordine dal sito ' + labOf(o), nome + ' · ritiro ' + dueLabel(due) + ' · ' + eur(o.total) + ' da pagare al ritiro.'); } catch(e){}
     }
