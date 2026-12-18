@@ -405,6 +405,49 @@ html.vkb-on body{padding-bottom:var(--vkb-h,300px)}
 .badge.tel{background:#FFF1C2;color:#7A5200}
 .order.tel{border-left:8px solid #FFC21A}
 .order.tel .o-num{color:#C98A00}
+/* v100: icone a linee al posto delle emoji; pulsanti con icona + testo, almeno 44 px */
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.i-menu::before,.i-receipt::before,.i-phone::before,.i-monitor::before,.i-x::before,.i-shuffle::before,.i-rotate::before,.i-search::before{content:"";display:inline-block;width:1.15em;height:1.15em;flex:none;margin-right:8px;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.i-menu{--ic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQgNmgxNk00IDEyaDE2TTQgMThoMTYiLz48L3N2Zz4=")}
+.i-receipt{--ic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTQgMnYyMGwyLTEgMiAxIDItMSAyIDEgMi0xIDIgMSAyLTEgMiAxVjJsLTIgMS0yLTEtMiAxLTItMS0yIDEtMi0xLTIgMVoiLz48cGF0aCBkPSJNMTQgOEg4TTE2IDEySDhNMTMgMTZIOCIvPjwvc3ZnPg==")}
+.i-phone{--ic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIyIDE2LjkydjNhMiAyIDAgMCAxLTIuMTggMiAxOS43OSAxOS43OSAwIDAgMS04LjYzLTMuMDcgMTkuNSAxOS41IDAgMCAxLTYtNiAxOS43OSAxOS43OSAwIDAgMS0zLjA3LTguNjdBMiAyIDAgMCAxIDQuMTEgMmgzYTIgMiAwIDAgMSAyIDEuNzIgMTIuODQgMTIuODQgMCAwIDAgLjcgMi44MSAyIDIgMCAwIDEtLjQ1IDIuMTFMOC4wOSA5LjkxYTE2IDE2IDAgMCAwIDYgNmwxLjI3LTEuMjdhMiAyIDAgMCAxIDIuMTEtLjQ1IDEyLjg0IDEyLjg0IDAgMCAwIDIuODEuN0EyIDIgMCAwIDEgMjIgMTYuOTJ6Ii8+PC9zdmc+")}
+.i-monitor{--ic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjE0IiB4PSIyIiB5PSIzIiByeD0iMiIvPjxwYXRoIGQ9Ik04IDIxaDhNMTIgMTd2NCIvPjwvc3ZnPg==")}
+.i-x{--ic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE4IDYgNiAxOE02IDZsMTIgMTIiLz48L3N2Zz4=")}
+.i-shuffle{--ic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIgMThoMS40YzEuMyAwIDIuNS0uNiAzLjMtMS43bDYuMS04LjZjLjctMS4xIDItMS43IDMuMy0xLjdIMjJNMTggMmw0IDQtNCA0TTIgNmgxLjljMS41IDAgMi45LjkgMy42IDIuMk0yMiAxOGgtNS45Yy0xLjMgMC0yLjYtLjctMy4zLTEuOGwtLjUtLjhNMTggMTRsNCA0LTQgNCIvPjwvc3ZnPg==")}
+.i-rotate{--ic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDEgMS05LTljMi41MiAwIDQuOTMgMSA2Ljc0IDIuNzRMMjEgOCIvPjxwYXRoIGQ9Ik0yMSAzdjVoLTUiLz48L3N2Zz4=")}
+.i-search{--ic:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTEiIGN5PSIxMSIgcj0iOCIvPjxwYXRoIGQ9Im0yMSAyMS00LjMtNC4zIi8+PC9zdmc+")}
+
+.btn-new,.btn-side{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 18px;border-radius:10px;font-size:15px;font-weight:800;letter-spacing:.01em;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.btn-new:hover,.btn-side:hover{filter:brightness(1.06)}
+.btn-new:active,.btn-side:active{transform:translateY(1px)}
+.o-actions button,.o-actions a.wa{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px}
+.o-actions button:not(.go):not(.done),.o-actions a.wa{min-height:44px;padding:6px 14px;font-size:14px;font-weight:700;background:var(--surface);border:1.5px solid var(--line);color:var(--ink,#1A1414)}
+.o-actions a.wa{background:#1FA855!important;border-color:#1FA855!important;color:#fff!important}
+.o-actions .go,.o-actions .done{font-size:17px;font-weight:800;letter-spacing:.01em}
+.o-actions .ic{width:1.1em;height:1.1em}
+.badge.src-b,.badge.del{display:inline-flex;align-items:center;gap:5px;border-radius:6px;letter-spacing:.02em}
+.badge .ic{width:1em;height:1em;stroke-width:2.4}
+.o-who small .ic,.o-addr .ic{width:.95em;height:.95em;margin-right:3px;stroke-width:2.4}
+.mi .ic{width:.9em;height:.9em;stroke-width:2.8;margin-right:3px;vertical-align:-.12em}
+.c-search{position:relative}
+.c-search .cs-ic{position:absolute;left:14px;top:14px;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.c-search #cSearch{padding-left:44px}
+.kd-tri button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.kd-tri button .kt{display:inline-flex;align-items:center;gap:6px}
+.kd-tri .ic{width:1em;height:1em;stroke-width:2.8}
+.k-delchk .ic,.kc-delchk .ic{width:1.2em;height:1.2em;color:#5FD3DB}
+.fl-ic .ic{width:16px;height:16px}
+.fl-leg-ic .ic,.fd-meters .ic,.fl-hint .ic{width:1em;height:1em;vertical-align:-.15em;margin-right:3px}
+.fd-new button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.k-badge .ic,.wn-tag .ic,.tag.nov .ic{width:.95em;height:.95em}
+.me-create .ic,#meCreatePizza .ic,#meCreateFry .ic{width:1.1em;height:1.1em;margin-right:6px}
+.del-later{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#8A5A00;background:#FFF4D6;border-radius:6px;padding:2px 8px;font-size:13px}
+.del-later .ic{width:1em;height:1em}
+.fl-add .ic,.fl-del .ic{width:1em;height:1em;margin-right:4px;vertical-align:-.15em}
+.side-close button{display:inline-flex;align-items:center}
+
 /* v99: modifiche degli ingredienti più grandi e chiare (cassa e chiosco) */
 .mi{display:inline-block;font-size:14px;font-weight:800;line-height:1.25;border-radius:7px;padding:1px 7px;margin:3px 4px 0 0;vertical-align:baseline}
 .mi-no{background:#FDE4E4;color:#A61B1B}
@@ -1749,13 +1792,13 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <span class="pill hot" id="cntFila">0 in forno</span>
         <span class="pill ok" id="cntPronti">0 pronti</span>
         <span class="pill" id="cntPren">0 prenotati</span>
-        <button class="btn-side" id="sideBtn" type="button" aria-expanded="false">☰ Chiama e impostazioni</button>
-        <button class="btn-new" id="newOrderBtn">+ Ordine al banco</button>
-        <button class="btn-new alt" id="phoneOrderBtn">+ Ordine al telefono</button>
-        <button class="btn-new touch" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
-        <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch">✕ Chiudi chiosco</button>
+        <button class="btn-side i-menu" id="sideBtn" type="button" aria-expanded="false">Chiama e impostazioni</button>
+        <button class="btn-new i-receipt" id="newOrderBtn">Ordine al banco</button>
+        <button class="btn-new alt i-phone" id="phoneOrderBtn">Ordine al telefono</button>
+        <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
+        <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 99</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 100</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -1769,7 +1812,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
       <div class="seg q-seg" id="qSeg"><button data-qf="forno" aria-pressed="true">In forno <b id="qsF">0</b></button><button data-qf="pronti" aria-pressed="false">Pronti <b id="qsP">0</b></button><button data-qf="pren" aria-pressed="false">Prenotati <b id="qsR">0</b></button></div>
       <div class="cq-tabs" id="cqTabs" role="tablist"><button data-cq="prep" aria-pressed="true">In preparazione · forno <b id="tqP">0</b></button><button data-cq="fatti" aria-pressed="false">Fatti <b id="tqF">0</b></button></div>
       <div class="cq-tools"><button class="ghost" id="restartNum" type="button">Ricomincia i numeri da 1</button><button class="ghost" id="bkResume" type="button" hidden>Riattiva salvataggio</button><span id="restartInfo"></span></div>
-      <div class="c-search" id="cSearchBox"><input id="cSearch" type="search" placeholder="🔍 Cerca ordine: nome, numero, telefono o pizza" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Cerca un ordine"><button class="ghost" id="cSearchX" type="button" hidden>✕ Pulisci</button><span class="cs-n" id="cSearchN" aria-live="polite"></span><span class="c-legend"><span><i class="l-chi"></i>Chiosco</span><span><i class="l-ban"></i>Banco</span><span><i class="l-tel"></i>Telefono</span><span><i class="l-web"></i>Sito</span></span></div>
+      <div class="c-search" id="cSearchBox"><svg class="ic cs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="cSearch" type="search" placeholder="Cerca ordine: nome, numero, telefono, via o pizza" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Cerca un ordine"><button class="ghost i-x" id="cSearchX" type="button" hidden>Pulisci</button><span class="cs-n" id="cSearchN" aria-live="polite"></span><span class="c-legend"><span><i class="l-chi"></i>Chiosco</span><span><i class="l-ban"></i>Banco</span><span><i class="l-tel"></i>Telefono</span><span><i class="l-web"></i>Sito</span></span></div>
       <div class="board" id="board">
         <section class="col col-in">
           <h3 class="col-h"><span class="dot dot-in"></span>Entrati <b id="cIn">0</b><small>da pagare e prenotati</small></h3>
@@ -1793,7 +1836,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
     <div class="t-bar" id="tBar"><button class="t-new tel" id="tPhone">+ Ordine al telefono</button><button class="t-new" id="tBanco">+ Al banco</button></div>
 
     <aside class="cassa-side" id="cassaSide">
-      <div class="side-close"><span>Chiamata e impostazioni</span><button type="button" id="sideClose">✕ Chiudi</button></div>
+      <div class="side-close"><span>Chiamata e impostazioni</span><button type="button" id="sideClose" class="i-x">Chiudi</button></div>
       <details open>
         <summary>Chiamata manuale</summary>
         <div class="settings">
@@ -1869,7 +1912,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
       </details>
 
       <details>
-        <summary>🎄 Chiosco di Natale</summary>
+        <summary>Chiosco di Natale</summary>
         <div class="settings">
           <p class="note">Scegli uno o più temi. Se ne scegli più di uno, il chiosco li alterna. Nessuna spunta = chiosco normale.</p>
           <div class="xm-pick" id="xmPick"></div>
@@ -1910,7 +1953,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
           </label>
           <label class="check"><input type="checkbox" id="setBeep"> Suono in cassa per ogni nuovo ordine</label>
           <div class="row" style="gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="field" style="flex:1;min-width:200px">Volume dell’avviso su questo dispositivo<select id="setBeepVol"><option value="1">Normale</option><option value="2">Alto</option><option value="3">Molto alto</option></select></label><button class="ghost" id="beepTest" style="padding:0 14px;height:44px">Prova il suono</button></div>
-          <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px" id="beepKinds"><span class="note" style="margin:0;align-self:center">Prova i suoni dei nuovi ordini:</span><button class="ghost" type="button" data-bk="chiosco">🖥 Chiosco</button><button class="ghost" type="button" data-bk="banco">🧾 Banco</button><button class="ghost" type="button" data-bk="tel">☎ Telefono</button><button class="ghost" type="button" data-bk="web">🌐 Sito</button></div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px" id="beepKinds"><span class="note" style="margin:0;align-self:center">Prova i suoni dei nuovi ordini:</span><button type="button" data-bk="chiosco" class="ghost ib"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Chiosco</button><button type="button" data-bk="banco" class="ghost ib"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8M16 12H8M13 16H8"/></svg>Banco</button><button type="button" data-bk="tel" class="ghost ib"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Telefono</button><button type="button" data-bk="web" class="ghost ib"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>Sito</button></div>
           <p class="note">Si sente anche sulla Linea del forno. Alza anche il volume di Windows e delle casse.</p>
           <label class="check"><input type="checkbox" id="setIgOn"> Sconto a chi segue la pagina Instagram</label>
           <div class="row"><label class="field">Sconto in %<input type="text" id="setIgPct" inputmode="numeric" maxlength="2" autocomplete="off"></label><label class="field">Profilo Instagram, senza @<input type="text" id="setIgUser" maxlength="40" autocomplete="off" placeholder="es. pizzalampoterni"></label></div>
@@ -2025,7 +2068,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
           <span class="ks-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </span>
         <span class="k-promo" id="kPromo" hidden></span>
-        <span class="wl-nov" id="wlNov" hidden><span class="wn-art" id="wnArt"></span><span class="wn-txt"><b class="wn-tag">★ Novità</b><b class="wn-name" id="wnName"></b><small id="wnIng"></small><em id="wnPrice"></em></span></span>
+        <span class="wl-nov" id="wlNov" hidden><span class="wn-art" id="wnArt"></span><span class="wn-txt"><b class="wn-tag"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Novità</b><b class="wn-name" id="wnName"></b><small id="wnIng"></small><em id="wnPrice"></em></span></span>
       </button>
 
       <div class="k-screen k-menu" id="kMenu" hidden>
@@ -2040,7 +2083,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
           <label>Telefono<input type="tel" id="kcTel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="333 1234567"></label>
           <label>Nome<input type="text" id="kcName" maxlength="40" autocomplete="off" placeholder="Rossi"></label>
           <label class="wide">Note per la cucina<input type="text" id="kcNote" maxlength="80" autocomplete="off" placeholder="Es. ben cotta, tagliata a spicchi"></label>
-          <label class="kc-delchk wide"><input type="checkbox" id="kcDel"> 🛵 Consegna a casa <b>+ € 3,00</b></label>
+          <label class="kc-delchk wide"><input type="checkbox" id="kcDel"> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Consegna a casa <b>+ € 3,00</b></label>
           <label class="wide" id="kcAddrW" hidden>Indirizzo di consegna (via, numero, citofono)<input type="text" id="kcAddr" maxlength="90" autocomplete="off" placeholder="Via Mentana 32, citofono Rossi"></label>
           <div class="k-known" id="kcKnown"></div>
         </div>
@@ -2082,7 +2125,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
               <p class="kd-lab">1. Scegli la misura</p>
               <div class="kd-bksz" id="kdBkSz"></div>
               <p class="kd-lab" id="kdBkLab" style="margin-top:8px">2. Riempi il cestino</p>
-              <div class="kd-bkmix"><button id="kdBkMix" type="button">🎲 Un po’ di tutto</button><button id="kdBkClr" type="button">Svuota</button></div>
+              <div class="kd-bkmix"><button id="kdBkMix" type="button" class="i-shuffle">Un po’ di tutto</button><button id="kdBkClr" type="button">Svuota</button></div>
               <div class="kd-bklist" id="kdBkList"></div>
               <p class="kd-lab" style="margin-top:8px">3. Aggiungi</p>
               <div class="kd-chips kd-extra" id="kdBkPlus"></div>
@@ -2127,7 +2170,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
           <ul class="k-sum" id="kSum"></ul>
           <label class="k-ig" id="kIgWrap" hidden><input type="checkbox" id="kIg"><span class="k-igtxt" id="kIgTxt"></span><span class="k-qr" id="kQr"></span></label>
           <div class="k-row2 k-disc" id="kDiscRow" hidden><span id="kDiscLab"></span><b id="kDiscVal"></b></div>
-          <div class="k-row2 k-disc" id="kDelRow" hidden><span>🛵 Consegna a casa</span><b id="kDelVal"></b></div>
+          <div class="k-row2 k-disc" id="kDelRow" hidden><span>Consegna a casa</span><b id="kDelVal"></b></div>
           <div class="k-row2"><span>Totale</span><b id="kSumTot">€ 0,00</b></div>
           <p class="k-alg-sum" id="kSumAlg"></p>
           <p class="k-pay" id="kPay">Paghi alla cassa quando ritiri l’ordine.</p>
@@ -2135,7 +2178,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
             <div class="k-fields"><label>Nome cliente<input type="text" id="kName" maxlength="40" autocomplete="off"></label><label>Telefono<input type="tel" id="kPhone" maxlength="20" autocomplete="off"></label></div>
             <div class="k-seg" id="kWhenSeg"><button data-when="now" aria-pressed="true">Il prima possibile</button><button data-when="later" aria-pressed="false">Scegli data e ora</button></div>
             <label class="k-note-f">Note per la cucina<input type="text" id="kNote" maxlength="80" autocomplete="off"></label>
-            <div class="k-del" id="kDelBox"><label class="k-delchk"><input type="checkbox" id="kDel"> 🛵 Consegna a casa <b id="kDelFee">+ € 3,00</b></label><label class="k-note-f" id="kAddrW" hidden>Indirizzo di consegna (via, numero, citofono)<input type="text" id="kAddr" maxlength="90" autocomplete="off"></label></div>
+            <div class="k-del" id="kDelBox"><label class="k-delchk"><input type="checkbox" id="kDel"> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg> Consegna a casa <b id="kDelFee">+ € 3,00</b></label><label class="k-note-f" id="kAddrW" hidden>Indirizzo di consegna (via, numero, citofono)<input type="text" id="kAddr" maxlength="90" autocomplete="off"></label></div>
             <div id="kWhenPick" hidden><div class="k-days" id="kDays"></div><div class="k-times" id="kTimes"></div></div>
             <p class="k-pay" id="kLoad"></p>
           </div>
@@ -2216,9 +2259,9 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
   <!-- MENU -->
   <section class="menued" aria-label="Gestione menu">
     <div class="me-wrap">
-      <div class="st-head"><h2>Menu</h2><button class="ghost" id="regBtn" style="padding:0 14px">Registro allergeni da stampare</button><button class="ghost" id="meAdd" style="padding:0 14px">+ Aggiungi prodotto</button><button class="ghost" id="meCreatePizza" style="padding:0 14px">🍕 Nuova pizza nel menu</button><button class="ghost" id="meCreateFry" style="padding:0 14px">🍟 Nuovo fritto</button><button class="btn-new alt me-create" id="meCreate">✨ Crea una novità</button></div>
+      <div class="st-head"><h2>Menu</h2><button class="ghost" id="regBtn" style="padding:0 14px">Registro allergeni da stampare</button><button class="ghost" id="meAdd" style="padding:0 14px">+ Aggiungi prodotto</button><button class="ghost" id="meCreatePizza" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 11h.01M11 15h.01M16 16h.01M2 16l20 6-6-20A20 20 0 0 0 2 16"/><path d="M5.71 17.11a17.04 17.04 0 0 1 11.4-11.4"/></svg>Nuova pizza nel menu</button><button class="ghost" id="meCreateFry" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.86 6.78l-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>Nuovo fritto</button><button class="btn-new alt me-create" id="meCreate"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12zM19 3v4M17 5h4"/></svg>Crea una novità</button></div>
       <div class="me-search"><input type="search" id="meSearch" placeholder="Cerca nel menu: nome o ingrediente (es. salsiccia)…" autocomplete="off" aria-label="Cerca nel menu"></div>
-      <p class="note">Le modifiche compaiono subito sul chiosco. Fritti, bevande, pizze famiglia e al metro hanno prezzi di esempio, segnati «da verificare»: correggili con «Modifica». Per una pizza nuova: «🍕 Nuova pizza nel menu» (va nella categoria che scegli) oppure «✨ Crea una novità» (in evidenza sul chiosco).</p>
+      <p class="note">Le modifiche compaiono subito sul chiosco. Fritti, bevande, pizze famiglia e al metro hanno prezzi di esempio, segnati «da verificare»: correggili con «Modifica». Per una pizza nuova: «Nuova pizza nel menu» (va nella categoria che scegli) oppure «Crea una novità» (in evidenza sul chiosco).</p>
       <div class="chips" id="meCats"></div>
       <ul class="me-list" id="meList"></ul>
       <div class="card"><h3>Varianti delle pizze</h3><p class="note" style="margin-bottom:10px">Pizza baby, impasto senza glutine, impasto integrale e mozzarella senza lattosio: il cliente le sceglie toccando la pizza, al chiosco e al banco. Il prezzo è quanto si aggiunge alla pizza (per la baby, con il meno, quanto si toglie).</p><div class="mv-list" id="mvList"></div></div>
@@ -2241,7 +2284,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
       </div>
       <div class="fl-hints" id="flHints"></div>
       <div class="fl-board">
-        <div class="fl-legend"><span><i class="c-tel"></i>Telefono</span><span><i class="c-ban"></i>Banco</span><span><i class="c-chi"></i>Chiosco</span><span><i class="c-web"></i>Sito</span><span><i class="c-mar"></i>Margine imprevisti</span><span><i class="c-ov"></i>Forno</span><span><i class="c-met"></i>Forno intero (metro)</span><span><i class="c-fry"></i>Friggitrice</span><span class="fl-leg-ic">🫓 squadra · 🔥 forno · 🍟 fritti = cosa riempie la fascia</span></div>
+        <div class="fl-legend"><span><i class="c-tel"></i>Telefono</span><span><i class="c-ban"></i>Banco</span><span><i class="c-chi"></i>Chiosco</span><span><i class="c-web"></i>Sito</span><span><i class="c-mar"></i>Margine imprevisti</span><span><i class="c-ov"></i>Forno</span><span><i class="c-met"></i>Forno intero (metro)</span><span><i class="c-fry"></i>Friggitrice</span><span class="fl-leg-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>squadra · <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>forno · <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.86 6.78l-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>fritti = cosa riempie la fascia</span></div>
         <div class="fl-strip" id="flStrip" role="list"></div>
         <div class="fl-orders" id="flOrders" aria-live="polite"></div>
       </div>
@@ -2351,7 +2394,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <div class="row3x"><label class="field">Lavoro (come quante tonde)<input type="text" id="meU" inputmode="decimal" maxlength="4" autocomplete="off"></label><label class="field">Posti nel forno<select id="meFp"><option value="">Come gli altri</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="tutto">Tutto il forno</option></select></label><label class="field">Minuti di cottura<input type="text" id="meFm" inputmode="decimal" maxlength="4" autocomplete="off"></label></div>
       </div>
       <div class="me-bk" id="meBk" hidden>
-        <label class="check"><input type="checkbox" id="meBkOn"> <span><b>🧺 Cestino da comporre</b> <span class="note">(il cliente sceglie la misura e i fritti)</span></span></label>
+        <label class="check"><input type="checkbox" id="meBkOn"> <span><b>Cestino da comporre</b> <span class="note">(il cliente sceglie la misura e i fritti)</span></span></label>
         <div id="meBkBox" hidden>
           <p class="me-build-h">Misure del cestino <span class="note">(nome, pezzi, prezzo)</span></p>
           <div id="meBkSz"></div>
@@ -2372,12 +2415,12 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <p class="note" style="margin:0 0 8px">Trascina la foto con il dito (o il mouse) e usa lo zoom. Dentro il cerchio c’è quello che si vede sul chiosco.</p>
         <div class="mc-box" id="mcBox"><canvas id="mcCv" width="600" height="600"></canvas><div class="mc-ring"></div></div>
         <label class="field">Zoom<input type="range" id="mcZoom" min="1" max="4" step="0.01" value="1"></label>
-        <div class="mc-btns"><button type="button" class="ghost" id="mcRot">↻ Ruota</button><button type="button" class="ghost" id="mcCancel">Annulla</button><button type="button" class="call" id="mcOk">Usa questa inquadratura</button></div>
+        <div class="mc-btns"><button type="button" class="ghost i-rotate" id="mcRot">Ruota</button><button type="button" class="ghost" id="mcCancel">Annulla</button><button type="button" class="call" id="mcOk">Usa questa inquadratura</button></div>
       </div>
       <div class="media-row"><span>Foto</span><label class="ghost filebtn">Carica foto<input type="file" id="mePhoto" accept="image/*" hidden></label><button class="linkbtn" id="meNoPhoto">Usa il disegno</button></div>
       <p class="note" id="mePhotoMsg">Senza foto il chiosco mostra un disegno fatto con gli ingredienti.</p>
       <div class="field"><span style="font-size:14px;font-weight:600">Allergeni <span class="note">(controlla le schede dei fornitori)</span></span><div class="me-alg" id="meAlg"></div></div>
-      <label class="check me-novita"><input type="checkbox" id="meNew"> <span><b>★ Novità</b><small>In evidenza sul chiosco (prima categoria, scheda dorata, vetrina all’ingresso) e presentata da Lampino sulla TV</small></span></label>
+      <label class="check me-novita"><input type="checkbox" id="meNew"> <span><b>Novità</b><small>In evidenza sul chiosco (prima categoria, scheda dorata, vetrina all’ingresso) e presentata da Lampino sulla TV</small></span></label>
       <label class="check" id="meFixRow"><input type="checkbox" id="meFix"> <span><b>Senza modifiche</b><small>Al chiosco il cliente non può aggiungere, togliere o raddoppiare ingredienti (es. pizza olio, schiacciata). Alla cassa si può sempre.</small></span></label>
       <label class="check"><input type="checkbox" id="meOn"> Disponibile</label>
     </div>
@@ -3478,7 +3521,7 @@ window.PLForno = (function(){
       if (isBkLine(i)){ const t = subText(i); if (t) out.push('<span class="mi mi-g">' + esc(t) + '</span>'); return out.join(''); }
       const mg = modsByGusto(i, false), P = mg.plain;
       if (i.gusti && i.gusti.length) out.push('<span class="mi mi-g">' + esc(i.gusti.join(', ')) + '</span>');
-      if (P.tolti.length) out.push('<span class="mi mi-no">✕ senza ' + esc(P.tolti.join(', ')) + '</span>');
+      if (P.tolti.length) out.push('<span class="mi mi-no">' + ic('x') + 'senza ' + esc(P.tolti.join(', ')) + '</span>');
       if (P.doppi.length) out.push('<span class="mi mi-x2">×2 doppio ' + esc(P.doppi.join(', ')) + '</span>');
       if (P.extra.length) out.push('<span class="mi mi-add">+ ' + esc(P.extra.map(e => e.n).join(', ')) + '</span>');
       mg.groups.forEach(g => out.push('<span class="mi mi-g">' + esc(g) + '</span>'));
@@ -3527,9 +3570,12 @@ window.PLForno = (function(){
   const isTel = o => !!o && o.src === 'telefono';
   const labOf = o => (isTel(o) ? 'T' : '') + o.n;
   /* v97: da dove arriva l'ordine (il sito resta un ordine «telefono» per i numeri T, ma si riconosce da o.web) */
+  /* v100: icone a linee (niente emoji) */
+  const ICP = {"monitor": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/>", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/><path d=\"M14 8H8M16 12H8M13 16H8\"/>", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20\"/>", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "checks": "<path d=\"M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16\"/>", "plus": "<path d=\"M5 12h14M12 5v14\"/>", "pencil": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "rotate": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>", "shuffle": "<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4\"/>", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "fryer": "<path d=\"M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.86 6.78l-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\"/>", "star": "<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>", "pizza": "<path d=\"M15 11h.01M11 15h.01M16 16h.01M2 16l20 6-6-20A20 20 0 0 0 2 16\"/><path d=\"M5.71 17.11a17.04 17.04 0 0 1 11.4-11.4\"/>", "basket": "<path d=\"m15 11-1 9M19 11l-4-7M2 11h20M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4M4.5 15.5h15M5 11l4-7M9 11l1 9\"/>", "printer": "<path d=\"M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect width=\"12\" height=\"8\" x=\"6\" y=\"14\"/>", "play": "<path d=\"M6 3l14 9-14 9V3z\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "undo": "<path d=\"M3 7v6h6M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13\"/>", "tag": "<path d=\"M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1\"/>", "message": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "snow": "<path d=\"M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4\"/>", "sparkles": "<path d=\"M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12zM19 3v4M17 5h4\"/>"};
+  const ic = (k, cls) => '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICP[k] || '') + '</svg>';
   function srcKind(o){ return !o ? 'chiosco' : o.web ? 'web' : o.src === 'telefono' ? 'tel' : o.src === 'banco' ? 'banco' : 'chiosco'; }
   function srcName(o){ return ({ web: 'Sito', tel: 'Telefono', banco: 'Banco', chiosco: 'Chiosco' })[srcKind(o)]; }
-  const SRCLAB = { web: '🌐 Sito', tel: '☎ Telefono', banco: '🧾 Banco', chiosco: '🖥 Chiosco' };
+  const SRCLAB = { web: ic('globe') + 'Sito', tel: ic('phone') + 'Telefono', banco: ic('receipt') + 'Banco', chiosco: ic('monitor') + 'Chiosco' };
   function waLink(o){
     let ph = String(o.tel || '').replace(/\D/g, '');
     if (!ph) return '';
@@ -3537,10 +3583,10 @@ window.PLForno = (function(){
     const saluto = new Date().getHours() < 14 ? 'Buongiorno' : 'Buonasera';
     const cosa = pizzeOf(o) > 0 ? (pizzeOf(o) === 1 ? 'la tua pizza sarà pronta' : 'le tue pizze saranno pronte') : 'il tuo ordine sarà pronto';
     const quando = o.due ? dueLabel(o.due) : 'verso le ' + hhmm((o.at || Date.now()) + leadMin() * 60000);
-    const txt = saluto + (o.cliente ? ' ' + o.cliente : '') + ', grazie per aver ordinato da Pizza Lampo! 🍕\n' +
+    const txt = saluto + (o.cliente ? ' ' + o.cliente : '') + ', grazie per aver ordinato da Pizza Lampo!\n' +
       'Il tuo numero d’ordine è ' + labOf(o) + ' e ' + cosa + ' ' + quando + '.\n' +
       'Quando arrivi, guarda lo schermo in sala: ti chiameremo con il tuo numero.\n' +
-      'Ti aspettiamo, a presto! ⚡';
+      'Ti aspettiamo, a presto!';
     return 'https://wa.me/' + ph + '?text=' + encodeURIComponent(txt);
   }
   const pronti = () => state.orders.filter(o => o.status === 'pronto' && live(o)).sort((a, b) => (!a.calledAt !== !b.calledAt) ? (a.calledAt ? 1 : -1) : !a.calledAt ? (a.readyAt || a.at) - (b.readyAt || b.at) : (b.calledAt || 0) - (a.calledAt || 0));
@@ -3799,16 +3845,17 @@ window.PLForno = (function(){
     else if (o.status === 'pronto'){ tmr = '<span class="tocall-b">Da chiamare</span>'; }
     if (o.status === 'ritirato') li.classList.add('gone');
     li.innerHTML = '<div class="o-num">' + labOf(o) + '</div>' +
-      '<div class="o-meta">' + tmr + (o.cliente || o.tel ? '<span class="o-who">' + (o.cliente ? '<b>' + esc(o.cliente) + '</b>' : '') + (o.tel ? '<small>☎ ' + esc(o.tel) + '</small>' : '') + (o.consegna ? '<span class="o-addr">🏠 ' + esc(o.consegna.addr || '') + '</span>' : '') + '</span>' : '') + (o.consegna ? '<span class="badge del">🛵 Consegna +' + eur(o.consegna.fee || 0) + '</span>' : '') + '<span class="badge src-b s-' + srcKind(o) + '">' + SRCLAB[srcKind(o)] + '</span>' +
+      '<div class="o-meta">' + tmr + (o.cliente || o.tel ? '<span class="o-who">' + (o.cliente ? '<b>' + esc(o.cliente) + '</b>' : '') + (o.tel ? '<small>' + ic('phone') + esc(o.tel) + '</small>' : '') + (o.consegna ? '<span class="o-addr">' + ic('pin') + esc(o.consegna.addr || '') + '</span>' : '') + '</span>' : '') + (o.consegna ? '<span class="badge del">' + ic('truck') + 'Consegna +' + eur(o.consegna.fee || 0) + '</span>' : '') + '<span class="badge src-b s-' + srcKind(o) + '">' + SRCLAB[srcKind(o)] + '</span>' +
       (o.disc ? '<span class="badge ig">IG −' + o.disc.pct + '%</span>' : '') +
       (PRINTED[o.id] === true ? '<span class="badge pr-ok">Scontrino stampato</span>' : PRINTED[o.id] === false ? '<span class="badge pr-ko">Stampa NON riuscita</span>' : '') +
-      (o.due ? '<span class="due' + (late ? ' late' : '') + '">' + (late ? 'In ritardo, ' + (o.consegna ? 'consegna ' : 'ritiro ') : (o.consegna ? 'Consegna ' : 'Ritiro ')) + dueLabel(o.due) + '</span>' : '') +
+      (booked && kLaterOn() && o.due && !o.started && Date.now() < o.due - leadMin() * 60000 ? '<span class="del-later">' + ic('clock') + 'Comanda in cucina alle ' + hhmm(o.due - leadMin() * 60000) + '</span>' : '') + (o.due ? '<span class="due' + (late ? ' late' : '') + '">' + (late ? 'In ritardo, ' + (o.consegna ? 'consegna ' : 'ritiro ') : (o.consegna ? 'Consegna ' : 'Ritiro ')) + dueLabel(o.due) + '</span>' : '') +
       (o.note ? '<span class="o-note">Nota: ' + esc(o.note) + '</span>' : '') +
       '<span>' + (o.due ? pizzeOf(o) + ' pizze' : when) + '</span></div>' +
       '<ul class="o-items">' + items + '</ul><div class="o-actions"></div>';
     const act = li.querySelector('.o-actions');
     const waBtn = (kind, label) => { const h = waLink(o); if (!h) return; const a = document.createElement('a'); a.className = 'wa'; a.target = '_blank'; a.rel = 'noopener'; a.href = h; a.textContent = label; act.appendChild(a); };
-    const btn = (label, cls, fn) => { const b = document.createElement('button'); b.textContent = label; if (cls) b.className = cls; b.addEventListener('click', fn); act.appendChild(b); };
+    const BIC = [['Metti in forno', 'flame'], ['Inizia ora', 'play'], ['Pronto', 'check'], ['Chiama', 'megaphone'], ['Richiama', 'megaphone'], ['Consegnato', 'checks'], ['Rimetti', 'undo'], ['Modifica', 'pencil'], ['Ristampa', 'printer'], ['Annulla', 'x'], ['Togli sconto', 'tag']];
+    const btn = (label, cls, fn) => { const b = document.createElement('button'); const k = BIC.find(x => label.indexOf(x[0]) === 0); b.innerHTML = (k ? ic(k[1]) : '') + '<span>' + esc(label) + '</span>'; if (cls) b.className = cls; b.addEventListener('click', fn); act.appendChild(b); };
     if (o.status === 'ritirato'){
       btn('Rimetti nei pronti', '', () => { patchOrder(o.id, { status: 'pronto', doneAt: null }); feedback('Ordine ' + labOf(o) + ' rimesso tra i pronti da ritirare.', 'ok'); });
       return li;
@@ -4229,8 +4276,8 @@ window.PLForno = (function(){
   $('setVoiceName').addEventListener('change', e => { state.settings.voiceName = e.target.value; pushSettings(); });
   $('setPaper').addEventListener('change', e => { state.settings.paper = parseInt(e.target.value, 10); pushSettings(); });
   $('setCopies').addEventListener('change', e => { state.settings.copies = e.target.value; pushSettings(); });
-  $('setKLater').checked = state.settings.kitchenLater !== false;
-  $('setKLater').addEventListener('change', e => { state.settings.kitchenLater = e.target.checked; pushSettings(); });
+  $('setKLater').checked = kLaterOn();
+  $('setKLater').addEventListener('change', e => { state.settings.kitchenLater2 = e.target.checked; pushSettings(); });
   $('setTLogo').addEventListener('change', e => { state.settings.tLogo = e.target.checked; pushSettings(); });
   $('setSg').addEventListener('change', e => { state.settings.sgOn = e.target.checked; pushSettings(); renderKiosk(true); });
   $('setIn').addEventListener('change', e => { state.settings.inOn = e.target.checked; pushSettings(); renderKiosk(true); });
@@ -4438,7 +4485,8 @@ window.PLForno = (function(){
   /* v75: per gli ordini prenotati la comanda della cucina (e i foglietti fritti / senza glutine) esce da sola
      all'ora di preparazione (15–20 minuti prima del ritiro). Subito esce solo lo scontrino del cliente.
      «Ristampa» stampa sempre tutto. */
-  const kLaterOn = () => state.settings.kitchenLater !== false;
+  /* v100: nuova impostazione, accesa di base (la vecchia era stata spenta): la comanda dei prenotati esce all'ora giusta */
+  function kLaterOn(){ return state.settings.kitchenLater2 !== false; }
   function kdGet(){ try { return JSON.parse(localStorage.getItem('pl-kdefer') || '{}') || {}; } catch(e){ return {}; } }
   function kdSet(m){ try { localStorage.setItem('pl-kdefer', JSON.stringify(m)); } catch(e){} }
   const kitchenAt = o => o.due - leadMin() * 60000;
@@ -4586,7 +4634,7 @@ window.PLForno = (function(){
       const wide = kindOf(it) === 'formato' && it.shape === 'metro' && !it.img;
       const act = it.off ? '' : isQuick(it) ? ' data-qadd="' + it.id + '"' : ' data-open="' + it.id + '"';
       return '<div class="k-card' + (it.off ? ' off' : '') + (it.novita ? ' nov' : '') + (inCart(it) ? ' in' : '') + '" data-card="' + it.id + '"' + act + '>' +
-        (it.novita ? '<span class="k-badge">★ Novità</span>' : '') +
+        (it.novita ? '<span class="k-badge">' + ic('star', 'fill') + ' Novità</span>' : '') +
         '<div class="k-art ' + (wide ? 'wide ' : '') + motionOf(it) + '">' + art(it) + '</div>' +
         '<span class="k-qty"></span><h3>' + esc(it.name) + '</h3><p>' + esc(it.ing || '') + '</p>' + (it.all && it.all.length ? '<div class="k-alg" title="Allergeni: ' + algNames(it.all) + '">' + algBadges(it.all) + '</div>' : '') + '<div class="k-foot">' + footHtml(it) + '</div></div>';
     }).join('');
@@ -4630,7 +4678,7 @@ window.PLForno = (function(){
   }
   function renderCart(){
     const count = cartCount();
-    $('kLines').innerHTML = cart.length ? cart.map((l, i) => { const sub = [dietText(l), subText(l)].filter(Boolean).join('; '), mh = modsHtml(l); return '<li class="k-line"><span class="nm">' + (byId(l.id) ? '<i class="k-lthumb">' + art(byId(l.id), l.gusti) + '</i>' : '') + esc(l.name) + '</span><span class="pr">' + eur(l.q * l.price) + '</span>' + (mh ? '<span class="sub">' + mh + '</span>' : '') + '<div class="k-step"><button data-ldec="' + i + '" aria-label="Togli">−</button><b>' + l.q + '</b><button class="plus" data-ladd="' + i + '" aria-label="Aggiungi">+</button></div>' + (lineEditable(l) ? '<button class="k-ledit" data-ledit="' + i + '" aria-label="Modifica ' + esc(l.name) + '">✎ Modifica</button>' : '') + '</li>'; }).join('')
+    $('kLines').innerHTML = cart.length ? cart.map((l, i) => { const sub = [dietText(l), subText(l)].filter(Boolean).join('; '), mh = modsHtml(l); return '<li class="k-line"><span class="nm">' + (byId(l.id) ? '<i class="k-lthumb">' + art(byId(l.id), l.gusti) + '</i>' : '') + esc(l.name) + '</span><span class="pr">' + eur(l.q * l.price) + '</span>' + (mh ? '<span class="sub">' + mh + '</span>' : '') + '<div class="k-step"><button data-ldec="' + i + '" aria-label="Togli">−</button><b>' + l.q + '</b><button class="plus" data-ladd="' + i + '" aria-label="Aggiungi">+</button></div>' + (lineEditable(l) ? '<button class="k-ledit" data-ledit="' + i + '" aria-label="Modifica ' + esc(l.name) + '">' + ic('pencil') + ' Modifica</button>' : '') + '</li>'; }).join('')
       : '<li class="k-empty">' + LAMPINO + '<span>Lampino aspetta il tuo ordine.<br>Scegli dal menù.</span></li>';
     const igOn = state.settings.igOn !== false;
     $('kIgTease').hidden = !igOn || !count || kMode !== 'cliente';
@@ -4720,7 +4768,7 @@ window.PLForno = (function(){
     const tag = W.querySelector('.wl-tag'), sm = W.querySelector('.ks-t small');
     if (XM_TXT.tag == null) XM_TXT.tag = tag.textContent;
     if (sm && XM_TXT.small == null) XM_TXT.small = sm.textContent;
-    tag.textContent = '❄ Buon Natale da Pizza Lampo ❄';
+    tag.textContent = 'Buon Natale da Pizza Lampo';
     const tc = { oro: '#FFD54A', bianco: '#B71C1C', baita: '#FFE7A3' }[v]; if (tc) tag.style.color = tc;
     if (sm) sm.textContent = 'Tocca lo schermo per ordinare: buone feste!';
     if (v === 'notte'){ let s = ''; for (let i = 0; i < 60; i++) s += '<circle class="xm-st t' + (i % 3) + '" cx="' + ((i * 397) % 1080) + '" cy="' + ((i * 613) % 1500) + '" r="' + (0.8 + (i % 4) * 0.6).toFixed(1) + '" fill="#fff"/>'; add('<svg class="xm-stars" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true">' + s + '</svg>'); }
@@ -4877,7 +4925,7 @@ window.PLForno = (function(){
     const open = (kioskWin && !kioskWin.closed) || (Date.now() - kwHereAt < 7000);
     try { $('kioskCloseBtn').hidden = !open; } catch(e){}
     b.classList.toggle('on', !!open);
-    b.textContent = open ? 'Chiosco aperto sul touch ✓' : 'Apri chiosco sul touch';
+    b.textContent = open ? 'Chiosco aperto sul touch' : 'Apri chiosco sul touch';
     const n = $('kioskTouchNote'); if (!n) return;
     if (!('getScreenDetails' in window)) n.textContent = 'Questo browser non dice quali schermi ci sono: usa Google Chrome aggiornato sul PC. Il chiosco proverà ad aprirsi a destra di questo schermo.';
     else if (scr && scr.screens.length < 2) n.textContent = 'Vedo un solo schermo: controlla che il touch sia acceso e collegato, e che in Windows sia su «Estendi questi schermi» (Impostazioni → Sistema → Schermo).';
@@ -5171,7 +5219,7 @@ window.PLForno = (function(){
       $('kdDietNote').hidden = !notes.length; $('kdDietNote').textContent = notes.join(' ');
     }
     $('kdToltiWrap').hidden = !ingr.length;
-    $('kdTolti').innerHTML = ingr.map(x => { const lv = detail.lv[x] == null ? 1 : detail.lv[x], at = ' data-ing="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-lv="0" aria-pressed="' + (lv === 0) + '">✕ Senza' + (lessOf(x) ? '<em>−' + eur(lessOf(x)).replace('€ ', '€') + '</em>' : '') + '</button><button class="mid"' + at + ' data-lv="1" aria-pressed="' + (lv === 1) + '">✓ Normale</button><button class="dbl"' + at + ' data-lv="2" aria-pressed="' + (lv === 2) + '">＋ Doppio<em>+' + eur(extraPrice(x)).replace('€ ', '€') + '</em></button></div></div>'; }).join('');
+    $('kdTolti').innerHTML = ingr.map(x => { const lv = detail.lv[x] == null ? 1 : detail.lv[x], at = ' data-ing="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-lv="0" aria-pressed="' + (lv === 0) + '"><span class="kt">' + ic('x') + 'Senza</span>' + (lessOf(x) ? '<em>−' + eur(lessOf(x)).replace('€ ', '€') + '</em>' : '') + '</button><button class="mid"' + at + ' data-lv="1" aria-pressed="' + (lv === 1) + '"><span class="kt">' + ic('check') + 'Normale</span></button><button class="dbl"' + at + ' data-lv="2" aria-pressed="' + (lv === 2) + '"><span class="kt">' + ic('plus') + 'Doppio</span><em>+' + eur(extraPrice(x)).replace('€ ', '€') + '</em></button></div></div>'; }).join('');
     const own = ingr.map(norm);
     const exOwn = (state.extras || []).filter(e => !e.more && !e.off && !own.some(o => o === norm(e.n) || o.includes(norm(e.n)) || norm(e.n).includes(o))).sort((a, b) => String(a.n).localeCompare(String(b.n), 'it', { sensitivity: 'base' }));
     const others = moreIngs(own);
@@ -5194,7 +5242,7 @@ window.PLForno = (function(){
         gIngs(g).forEach(x => { if (m.lv[x] === 0) ch.push('senza ' + x); else if (m.lv[x] === 2) ch.push('doppio ' + x); });
         m.ex.forEach(e => ch.push('+ ' + e.n));
         slots += '<div class="kd-slot full' + (detail.gEdit === i ? ' on' : '') + '"><span class="ks-n"><b>' + esc(g) + '</b><small>' + (ch.length ? esc(ch.join(', ')) : 'Ingredienti normali') + '</small></span>'
-          + '<span class="ks-b">' + (fixedHere(byName(g)) ? '' : '<button type="button" data-gedit="' + i + '" aria-expanded="' + (detail.gEdit === i) + '">✎ Ingredienti</button>') + '<button type="button" class="x" data-slot="' + i + '" aria-label="Togli ' + esc(g) + '">✕</button></span></div>';
+          + '<span class="ks-b">' + (fixedHere(byName(g)) ? '' : '<button type="button" data-gedit="' + i + '" aria-expanded="' + (detail.gEdit === i) + '">' + ic('pencil') + ' Ingredienti</button>') + '<button type="button" class="x" data-slot="' + i + '" aria-label="Togli ' + esc(g) + '">' + ic('x') + '</button></span></div>';
       }
       $('kdSlots').innerHTML = slots;
       /* pannello ingredienti del gusto scelto: togli, raddoppia, aggiungi (come nelle pizze normali) */
@@ -5206,7 +5254,7 @@ window.PLForno = (function(){
         const oth = moreIngs(own), moreOn = m.more || m.ex.some(x => oth.includes(x.n));
         gw.hidden = false;
         gw.innerHTML = '<div class="kg-h"><b>Ingredienti: ' + esc(gLab(detail.gusti, gi)) + '</b><button type="button" class="kg-ok" data-gclose="1">Fatto</button></div>'
-          + '<div class="kd-ings">' + gi1.map(x => { const lv = m.lv[x] == null ? 1 : m.lv[x], at = ' data-ging="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-glv="0" aria-pressed="' + (lv === 0) + '">✕ Senza</button><button class="mid"' + at + ' data-glv="1" aria-pressed="' + (lv === 1) + '">✓ Normale</button><button class="dbl"' + at + ' data-glv="2" aria-pressed="' + (lv === 2) + '">＋ Doppio<em>+ ' + pTxt(extraPrice(x)).replace('gratis', '0 €') + '</em></button></div></div>'; }).join('') + '</div>'
+          + '<div class="kd-ings">' + gi1.map(x => { const lv = m.lv[x] == null ? 1 : m.lv[x], at = ' data-ging="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-glv="0" aria-pressed="' + (lv === 0) + '"><span class="kt">' + ic('x') + 'Senza</span></button><button class="mid"' + at + ' data-glv="1" aria-pressed="' + (lv === 1) + '"><span class="kt">' + ic('check') + 'Normale</span></button><button class="dbl"' + at + ' data-glv="2" aria-pressed="' + (lv === 2) + '"><span class="kt">' + ic('plus') + 'Doppio</span><em>+ ' + pTxt(extraPrice(x)).replace('gratis', '0 €') + '</em></button></div></div>'; }).join('') + '</div>'
           + '<p class="kd-lab" style="margin-top:6px">Aggiungi a questo gusto</p><div class="kd-chips kd-extra">'
           + exM.map(e => '<button data-gx="' + esc(e.n) + '" aria-pressed="' + m.ex.some(x => x.n === e.n) + '">+ ' + esc(e.n) + '<em>' + pTxt(e.p) + '</em></button>').join('')
           + (oth.length ? '<button class="kd-more" data-gmore="1" aria-expanded="' + moreOn + '">' + (moreOn ? 'Nascondi gli altri ingredienti' : '+ Altri ingredienti (' + oth.length + ')') + '</button>' : '')
@@ -5296,7 +5344,7 @@ window.PLForno = (function(){
     const on = b.getAttribute('aria-pressed') !== 'true';
     if (on) addLine(it, 1, it.price);
     else { const l = quickLine(it); if (l){ l.q--; if (l.q <= 0) cart.splice(cart.indexOf(l), 1); } }
-    b.setAttribute('aria-pressed', String(on)); b.querySelector('small').textContent = on ? 'Aggiunto ✓' : 'Tocca per aggiungere';
+    b.setAttribute('aria-pressed', String(on)); b.querySelector('small').textContent = on ? 'Aggiunto' : 'Tocca per aggiungere';
     const added = $('kUpGrid').querySelectorAll('[aria-pressed="true"]').length;
     $('kUpGo').textContent = added ? 'Aggiungi e continua' : 'Continua';
     renderKiosk(false);
@@ -5950,7 +5998,7 @@ window.PLForno = (function(){
     $('meCats').innerHTML = [['tutti', 'Tutti']].concat(CATS.filter(c => !c.virtual).map(c => [c.id, c.label])).map(([id, l]) => '<button data-mf="' + id + '" aria-pressed="' + (id === meFilter) + '">' + l + '</button>').join('');
     const q = meNorm($('meSearch').value);
     const list = state.menu.filter(m => q ? meNorm(m.name + ' ' + (m.ing || '') + ' ' + catLabel(m.cat)).includes(q) : (meFilter === 'tutti' || m.cat === meFilter));
-    $('meList').innerHTML = list.map(m => '<li class="me-row' + (m.off ? ' off' : '') + '"><span class="me-art">' + art(m) + '</span><div class="me-info"><b>' + esc(m.name) + '</b>' + (m.novita ? '<span class="tag nov">★ Novità</span>' : '') + (m.ex ? '<span class="tag warn">Prezzo da verificare</span>' : '') + (m.fuori ? '<span class="tag warn">Fuori listino: nascosto</span>' : '') + (m.allEx ? '<span class="tag warn">Allergeni da verificare</span>' : (m.all && m.all.length ? ' ' + algBadges(m.all) : '')) + '<small>' + esc(catLabel(m.cat)) + (m.ing ? ': ' + esc(m.ing) : '') + '</small></div><span class="me-price">' + (m.mode === 'massimo' ? (m.price ? '+ ' + eur(m.price) : 'Gusto più caro') : eur(m.price)) + '</span><label class="sw"><input type="checkbox" data-avail="' + m.id + '"' + (m.off ? '' : ' checked') + '> Disponibile</label><button class="ghost" data-edit="' + m.id + '">Modifica</button></li>').join('') || (q ? '<li class="q-empty">Nessun prodotto trovato con «' + esc($('meSearch').value.trim()) + '».</li>' : '<li class="q-empty">Nessun prodotto in questa categoria.</li>');
+    $('meList').innerHTML = list.map(m => '<li class="me-row' + (m.off ? ' off' : '') + '"><span class="me-art">' + art(m) + '</span><div class="me-info"><b>' + esc(m.name) + '</b>' + (m.novita ? '<span class="tag nov">' + ic('star', 'fill') + ' Novità</span>' : '') + (m.ex ? '<span class="tag warn">Prezzo da verificare</span>' : '') + (m.fuori ? '<span class="tag warn">Fuori listino: nascosto</span>' : '') + (m.allEx ? '<span class="tag warn">Allergeni da verificare</span>' : (m.all && m.all.length ? ' ' + algBadges(m.all) : '')) + '<small>' + esc(catLabel(m.cat)) + (m.ing ? ': ' + esc(m.ing) : '') + '</small></div><span class="me-price">' + (m.mode === 'massimo' ? (m.price ? '+ ' + eur(m.price) : 'Gusto più caro') : eur(m.price)) + '</span><label class="sw"><input type="checkbox" data-avail="' + m.id + '"' + (m.off ? '' : ' checked') + '> Disponibile</label><button class="ghost" data-edit="' + m.id + '">Modifica</button></li>').join('') || (q ? '<li class="q-empty">Nessun prodotto trovato con «' + esc($('meSearch').value.trim()) + '».</li>' : '<li class="q-empty">Nessun prodotto in questa categoria.</li>');
   }
   function menuChanged(){ syncExtras(); markChange('Menu aggiornato'); artCache.clear(); try { flIdx = null; } catch(e){} demoCache = null; pushSettings(); renderMenuEd(); renderKiosk(true); decorWelcome(); }
   $('meCats').addEventListener('click', e => { const b = e.target.closest('[data-mf]'); if (b){ meFilter = b.dataset.mf; renderMenuEd(); } });
@@ -6122,21 +6170,21 @@ window.PLForno = (function(){
     const cat = CATS.some(c => c.id === meFilter && c.kind === 'pizza') ? meFilter : 'rosse';
     Object.assign(meDraft, { cat, novita: false, ing: cat === 'bianche' ? 'Fiordilatte' : 'Pomodoro, fiordilatte' });
     meDraft.all = deriveAll(meDraft);
-    $('meTitle').textContent = '🍕 Nuova pizza nel menu';
+    $('meTitle').textContent = 'Nuova pizza nel menu';
     meFill(); $('meName').focus();
   });
   $('meCreateFry').addEventListener('click', () => {
     openMe(null);
     Object.assign(meDraft, { cat: 'fritti', ing: '', novita: false });
     meDraft.all = deriveAll(meDraft);
-    $('meTitle').textContent = '🍟 Nuovo fritto';
+    $('meTitle').textContent = 'Nuovo fritto';
     meFill(); $('meIng').placeholder = 'Es. 8 pezzi · mozzarella, panatura'; $('meName').focus();
   });
   $('meCreate').addEventListener('click', () => {
     openMe(null);
     Object.assign(meDraft, { cat: 'speciali', novita: true, ing: 'Pomodoro, fiordilatte' });
     meDraft.all = deriveAll(meDraft);
-    $('meTitle').textContent = '✨ Crea una novità';
+    $('meTitle').textContent = 'Crea una novità';
     meFill(); $('meName').focus();
   });
   function mePreview(){ const d = meDraft; artCache.clear(); $('mePrev').className = 'me-prev ' + (kindOf(d) === 'formato' && d.shape === 'metro' && !d.img ? 'wide' : kindOf(d) === 'pizza' && !d.img ? 'big' : ''); $('mePrev').innerHTML = art(Object.assign({}, d, { id: 'preview' })); $('meNoPhoto').hidden = !d.img; }
@@ -6513,7 +6561,7 @@ window.PLForno = (function(){
           const m = novs[(lamp.novI = (lamp.novI || 0) + 1) % novs.length];
           const txt = (m.ing ? 'Con ' + m.ing.charAt(0).toLowerCase() + m.ing.slice(1).replace(/\.$/, '') + '. ' : '') + 'Costa ' + priceLabel(m).replace(/<[^>]+>/g, '') + ': ordinala al chiosco o chiedila alla cassa!';
           lamp.showing = true;
-          lampSchedule(lampShowStart([m.name, txt], 0, { tag: '★ Novità!', num: 'Appena arrivata nel menu di ' + (state.name || 'Pizza Lampo'), art: art(m) }));
+          lampSchedule(lampShowStart([m.name, txt], 0, { tag: 'Novità!', num: 'Appena arrivata nel menu di ' + (state.name || 'Pizza Lampo'), art: art(m) }));
           return;
         }
       }
@@ -6912,7 +6960,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 99;
+  const APPVER = 100;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -7672,7 +7720,7 @@ window.PLForno = (function(){
     const r1 = n => Math.round(n * 10) / 10;
     return '<h3>Pizze della serata</h3><div class="fl-nums"><div><b>' + prev + '</b><span>previste</span></div><div><b>' + nOut + '</b><span>uscite</span></div><div><b>' + nIn + '</b><span>nel forno</span></div><div><b>' + nTodo + '</b><span>da fare</span></div></div>' +
       '<div class="fl-prog" role="img" aria-label="' + nOut + ' uscite e ' + nIn + ' nel forno su ' + prev + ' previste"><i class="p-out" style="width:' + Math.min(100, nOut / all * 100) + '%"></i><i class="p-in" style="width:' + Math.min(100, nIn / all * 100) + '%"></i></div>' +
-      '<span class="fl-small">' + (avg ? 'Media degli ultimi ' + new Date().toLocaleDateString('it-IT', { weekday: 'long' }) + ': ' + avg + ' pizze. ' : '') + '🍟 Fritti: ' + String(r1(fOut)).replace('.', ',') + ' porzioni uscite, ' + String(r1(fTodo)).replace('.', ',') + ' da fare.</span>';
+      '<span class="fl-small">' + (avg ? 'Media degli ultimi ' + new Date().toLocaleDateString('it-IT', { weekday: 'long' }) + ': ' + avg + ' pizze. ' : '') + 'Fritti: ' + String(r1(fOut)).replace('.', ',') + ' porzioni uscite, ' + String(r1(fTodo)).replace('.', ',') + ' da fare.</span>';
   }
   function nextHtml(b){
     const one = FN.suggestSlots(b, 1, 'tonda').find(x => x.tone === 'verde'), five = FN.suggestSlots(b, 5, 'tonda').find(x => x.tone === 'verde'), met = FN.suggestSlots(b, 1, 'metro').find(x => x.tone === 'verde');
@@ -7686,7 +7734,7 @@ window.PLForno = (function(){
     b.slots.forEach((s, k) => {
       if (k < b.cur) return;
       const st = FN.slotState(s, cfg, b.now);
-      if (st.st === 'troppo') out.push('<div class="fl-hint bad">⚠️ Fascia ' + hhmm(s.t0) + '–' + hhmm(s.t1) + ' sforata di +' + st.over + (st.by === 'forno' ? ' (🔥 forno)' : st.by === 'friggitrice' ? ' (🍟 fritti)' : '') + '. <button type="button" data-fk="' + k + '">Vedi e sposta</button></div>');
+      if (st.st === 'troppo') out.push('<div class="fl-hint bad">' + ic('alert') + 'Fascia ' + hhmm(s.t0) + '–' + hhmm(s.t1) + ' sforata di +' + st.over + (st.by === 'forno' ? ' (forno)' : st.by === 'friggitrice' ? ' (fritti)' : '') + '. <button type="button" data-fk="' + k + '">Vedi e sposta</button></div>');
     });
     /* metro vicine: tutte di fila */
     for (let k = b.cur; k < b.slots.length; k++){
@@ -7695,7 +7743,7 @@ window.PLForno = (function(){
       const n = grp.reduce((t, x) => t + b.slots[x].metros.length, 0);
       if (n >= 2){
         const bl = FN.metroBlocks(b.slots[grp[0]]), tot = grp.reduce((t, x) => t + b.slots[x].metros.reduce((a, m) => a + m.fm, 0), 0);
-        out.push('<div class="fl-hint ov">🔥 ' + n + ' pizze al metro tra le ' + hhmm(b.slots[grp[0]].t0) + ' e le ' + hhmm(b.slots[grp[grp.length - 1]].t1) + ': mettile di fila alle ' + hhmm(bl[0] ? bl[0].a : b.slots[grp[0]].t0) + ', il forno è occupato ' + Math.round(tot) + ' min. <button type="button" data-fk="' + grp[0] + '">Vedi</button></div>');
+        out.push('<div class="fl-hint ov">' + ic('flame') + n + ' pizze al metro tra le ' + hhmm(b.slots[grp[0]].t0) + ' e le ' + hhmm(b.slots[grp[grp.length - 1]].t1) + ': mettile di fila alle ' + hhmm(bl[0] ? bl[0].a : b.slots[grp[0]].t0) + ', il forno è occupato ' + Math.round(tot) + ' min. <button type="button" data-fk="' + grp[0] + '">Vedi</button></div>');
       }
       k = Math.max(k, j);
     }
@@ -7703,7 +7751,7 @@ window.PLForno = (function(){
   }
   $('flHints').addEventListener('click', e => { const b = e.target.closest('[data-fk]'); if (b) openFl(+b.dataset.fk); });
   const WORD = { libera: 'LIBERI', margine: 'MARGINE', piena: 'PIENO', troppo: 'TROPPO', passata: 'PASSATA' };
-  const BYIC = { squadra: '🫓', forno: '🔥', friggitrice: '🍟' };
+  const BYIC = { squadra: ic('users'), forno: ic('flame'), friggitrice: ic('fryer') };
   const BYTX = { squadra: 'la squadra', forno: 'il forno', friggitrice: 'la friggitrice' };
   function colHtml(s, k, b){
     const st = FN.slotState(s, b.cfg, b.now), cap = s.capW || 1, pc = v => Math.max(0, Math.min(100, v / cap * 100));
@@ -7721,8 +7769,8 @@ window.PLForno = (function(){
         '<span class="fl-free"><b>' + big + '</b><small>' + WORD[st.st] + '</small></span></span>' +
       '<span class="fl-bar ov' + (st.po >= 1 ? ' full' : '') + '" title="Forno ' + Math.round(ovA) + '%"><i class="a" style="width:' + ovA + '%"></i><i class="m" style="width:' + ovM + '%"></i></span>' +
       '<span class="fl-bar fr' + (st.pf >= 1 ? ' full' : '') + '" title="Fritti ' + Math.round(frA) + '%"><i class="a" style="width:' + frA + '%"></i></span>' +
-      '<span class="fl-mt' + (st.metroOk || st.past ? '' : ' no') + '">' + (st.past ? 'fatta' : 'metro: ' + (st.metroOk ? 'sì' : 'no') + ' · 🍟 ' + st.fryFree) + '</span>' +
-      (!st.past && s.t1 > b.now + 60000 ? '<span class="fl-add">＋ Ordine</span>' : '') + '</button>';
+      '<span class="fl-mt' + (st.metroOk || st.past ? '' : ' no') + '">' + (st.past ? 'fatta' : 'metro: ' + (st.metroOk ? 'sì' : 'no') + ' · fritti ' + st.fryFree) + '</span>' +
+      (!st.past && s.t1 > b.now + 60000 ? '<span class="fl-add">' + ic('plus') + 'Ordine</span>' : '') + '</button>';
   }
   let flScrolled = 0;
   function drawFornoMain(b, d){
@@ -7735,7 +7783,7 @@ window.PLForno = (function(){
     put('flTot', c.tot); put('flNext', c.next); put('flHints', c.hints);
     try {
       const L = inFila().slice(0, 30);
-      put('flOrders', L.length ? '<p class="flo-h">In preparazione adesso · ' + L.length + '</p>' + L.map(o => '<div class="fl-o s-' + srcKind(o) + '"><b>' + esc(labOf(o)) + '</b><span>' + (o.cliente ? '<i>' + esc(o.cliente) + '</i>' : '') + (o.consegna ? '<em class="fl-del">🛵 Consegna</em> ' : '') + SRCLAB[srcKind(o)] + ' · ' + pizzeOf(o) + (pizzeOf(o) === 1 ? ' pizza' : ' pizze') + (o.due ? ' · ritiro ' + hhmm(o.due) : '') + '</span></div>').join('') : '');
+      put('flOrders', L.length ? '<p class="flo-h">In preparazione adesso · ' + L.length + '</p>' + L.map(o => '<div class="fl-o s-' + srcKind(o) + '"><b>' + esc(labOf(o)) + '</b><span>' + (o.cliente ? '<i>' + esc(o.cliente) + '</i>' : '') + (o.consegna ? '<em class="fl-del">' + ic('truck') + 'Consegna</em> ' : '') + SRCLAB[srcKind(o)] + ' · ' + pizzeOf(o) + (pizzeOf(o) === 1 ? ' pizza' : ' pizze') + (o.due ? ' · ritiro ' + hhmm(o.due) : '') + '</span></div>').join('') : '');
     } catch(e){}
     const strip = $('flStrip'), keep = strip.scrollLeft;
     put('flStrip', c.strip);
@@ -7861,12 +7909,12 @@ window.PLForno = (function(){
         : '<div class="fd-move">Fascia sforata di +' + st.over + ': nessun ordine prenotato si può spostare senza riempire un’altra fascia. Segna il ritardo (+5) o metti la modalità piena.</div>';
     }
     $('fdBody').innerHTML =
-      '<div class="fd-meters"><div><b>' + Math.round(s.w * 10) / 10 + ' / ' + s.capW + '</b><span>🫓 squadra (pizze tonde)</span></div><div><b>' + Math.round(s.o / (s.capO || 1) * 100) + '%</b><span>🔥 forno (' + b.cfg.posti + ' posti)</span></div><div><b>' + Math.round(s.f * 10) / 10 + ' / ' + Math.round(s.capF) + '</b><span>🍟 friggitrice (porzioni)</span></div></div>' +
+      '<div class="fd-meters"><div><b>' + Math.round(s.w * 10) / 10 + ' / ' + s.capW + '</b><span>' + ic('users') + 'squadra (pizze tonde)</span></div><div><b>' + Math.round(s.o / (s.capO || 1) * 100) + '%</b><span>' + ic('flame') + 'forno (' + b.cfg.posti + ' posti)</span></div><div><b>' + Math.round(s.f * 10) / 10 + ' / ' + Math.round(s.capF) + '</b><span>' + ic('fryer') + 'friggitrice (porzioni)</span></div></div>' +
       '<p class="fs-h">Il forno in questi ' + sl + ' minuti (' + hhmm(s.t0) + '–' + hhmm(s.t1) + ')</p>' +
       '<div class="fd-oven" role="img" aria-label="Forno occupato al ' + Math.round(s.o / (s.capO || 1) * 100) + ' per cento"><i class="fill" style="width:' + fillW + '%"></i>' +
         blocks.map(x => '<i style="left:' + ((x.a - s.t0) / (sl * 60000) * 100) + '%;width:' + ((x.b - x.a) / (sl * 60000) * 100) + '%">METRO</i>').join('') + '</div>' +
       (blocks.length ? '<p class="note" style="margin:0">' + blocks.map(x => 'Forno occupato dal metro ' + hhmm(x.a) + '–' + hhmm(x.b) + (x.o ? ' (' + esc(labOf(x.o)) + ')' : '')).join(' · ') + ': in quei minuti non caricare tonde.</p>' : '') +
-      (!st.past && s.t1 > Date.now() + 60000 ? '<div class="fd-new"><button type="button" data-fdnew="telefono" data-pt="' + s.t1 + '">☎ Ordine al telefono per le ' + hhmm(s.t1) + '</button><button type="button" class="alt" data-fdnew="banco" data-pt="' + s.t1 + '">🧾 Ordine al banco per le ' + hhmm(s.t1) + '</button></div>' : '') +
+      (!st.past && s.t1 > Date.now() + 60000 ? '<div class="fd-new"><button type="button" data-fdnew="telefono" data-pt="' + s.t1 + '">' + ic('phone') + 'Ordine al telefono per le ' + hhmm(s.t1) + '</button><button type="button" class="alt" data-fdnew="banco" data-pt="' + s.t1 + '">' + ic('receipt') + 'Ordine al banco per le ' + hhmm(s.t1) + '</button></div>' : '') +
       '<p class="fs-h">Ordini dentro</p><div class="fd-pills">' + pills + '</div>' + move;
   }
   /* v87: dalla fascia si apre l'ordine già con il ritiro a quell'ora */
@@ -8097,6 +8145,7 @@ window.PLForno = (function(){
       statoInviato.set(id, 'accettato');
       rispondi(id, { stato: 'accettato', num: labOf(o), due, orderId: o.id, totale: o.total });
       blip(true, 'web');
+      try { if (!window.PL_SERVER && printHere() && !(state.settings.copies === 'cliente')){ if (kLaterOn() && Date.now() < kitchenAt(o) - 60000){ const m = kdGet(); m[o.id] = Date.now(); kdSet(m); } else printBrowserNow(o, false, 'cucina'); } } catch(e){ console.warn('comanda sito', e); }
       feedback('Nuovo ordine dal SITO: ' + labOf(o) + ' · ' + nome + ' · ritiro ' + dueLabel(due) + '.', 'ok');
       try { toast('Ordine dal sito ' + labOf(o), nome + ' · ritiro ' + dueLabel(due) + ' · ' + eur(o.total) + ' da pagare al ritiro.'); } catch(e){}
     }
