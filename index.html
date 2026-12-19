@@ -554,7 +554,7 @@ html.lite .lx-emb i:nth-child(n+11){display:none}
 .mi-g{background:#F1ECE2;color:#4A3F33}
 .mi-dt{background:#FFF1C9;color:#7A5300}
 .o-items{font-size:17px}
-body.no-stats [data-go="stats"],body.no-stats [data-boot-go="stats"]{display:none!important}
+body.no-stats [data-go="stats"],body.no-stats [data-boot-go="stats"],body.no-stats #closeDet,body.no-stats #qStats,body.no-stats .st-opt{display:none!important}
 .o-items li>.o-nm{font-weight:800}
 .order.gone .o-items .mi{font-size:12px}
 .kiosk .mi-no{background:rgba(255,92,92,.2);color:#FFB0A8}
@@ -1896,7 +1896,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 104</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 105</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -2028,7 +2028,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
             <p class="note" id="srvMsg">Tutti i dispositivi stampano qui, senza finestre di conferma.</p>
           </div>
           <label class="check" hidden><input type="checkbox" id="setPrint"> Il chiosco stampa lo scontrino sulla sua stampante</label>
-          <label class="check"><input type="checkbox" id="setStats"> Mostra le <b>Statistiche</b> (per ora sospese: i conti del giorno restano salvati)</label>
+          <label class="check st-opt"><input type="checkbox" id="setStats"> Mostra le <b>Statistiche</b> (per ora sospese: i conti del giorno restano salvati)</label>
           <label class="check"><input type="checkbox" id="setPayFirst"> Gli ordini del chiosco vanno in forno <b>solo dopo il pagamento in cassa</b></label>
           <label class="field">Dove esce lo scontrino degli ordini del chiosco
             <select id="setKioskPrint"><option value="qui">Sul chiosco: il cliente lo prende e lo porta alla cassa</option><option value="cassa">Sulla stampante della cassa</option></select>
@@ -2525,7 +2525,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
       <div class="media-row"><span>Foto</span><label class="ghost filebtn">Carica foto<input type="file" id="mePhoto" accept="image/*" hidden></label><button class="linkbtn" id="meNoPhoto">Usa il disegno</button></div>
       <p class="note" id="mePhotoMsg">Senza foto il chiosco mostra un disegno fatto con gli ingredienti.</p>
       <div class="field"><span style="font-size:14px;font-weight:600">Allergeni <span class="note">(controlla le schede dei fornitori)</span></span><div class="me-alg" id="meAlg"></div></div>
-      <label class="check me-novita"><input type="checkbox" id="meNew"> <span><b>Novità</b><small>In evidenza con il fulmine nelle Speciali Lampo, nella vetrina all’ingresso e presentata da Lampino sulla TV</small></span></label>
+      <label class="check me-novita"><input type="checkbox" id="meNew"> <span><b>Novità</b><small>In evidenza con il fulmine nelle Speciali Lampo e presentata da Lampino sulla TV</small></span></label>
       <label class="check" id="meFixRow"><input type="checkbox" id="meFix"> <span><b>Senza modifiche</b><small>Al chiosco il cliente non può aggiungere, togliere o raddoppiare ingredienti (es. pizza olio, schiacciata). Alla cassa si può sempre.</small></span></label>
       <label class="check"><input type="checkbox" id="meOn"> Disponibile</label>
     </div>
@@ -3332,6 +3332,7 @@ window.PLForno = (function(){
   /* ---------- Stato ---------- */
   /* niente più ordini di esempio: si parte vuoti, solo dati veri */
   const STATS_REV = 1;
+  const STATS_ON = false;   /* v105: statistiche, riepilogo e chiusura cassa tolti per ora: niente calcoli né salvataggi */
   const defaults = {
     current: null, currentPizze: [], updated: 0,
     lastN: 0, orders: [], history: [],
@@ -3343,6 +3344,7 @@ window.PLForno = (function(){
   const clone = o => JSON.parse(JSON.stringify(o));
   function merge(s){ return Object.assign(clone(defaults), s, { settings: Object.assign({}, defaults.settings, s.settings) }); }
   let state = load();
+  if (!STATS_ON) state.stats = {};
   let listinoDone = false;
   (function(){
     const lim = Date.now() - 30 * 86400000;
@@ -3878,8 +3880,8 @@ window.PLForno = (function(){
   }
   function setView(v){
     if (!VIEWS.includes(v)) v = window.innerWidth < 700 ? 'cassa' : 'entrambe';
-    if (v === 'stats' && state.settings.statsOn !== true) v = 'cassa';   /* v99: statistiche sospese */
-    try { document.body.classList.toggle('no-stats', state.settings.statsOn !== true); } catch(e){}
+    if (v === 'stats' && (!STATS_ON || state.settings.statsOn !== true)) v = 'cassa';   /* v99: statistiche sospese */
+    try { document.body.classList.toggle('no-stats', !STATS_ON || state.settings.statsOn !== true); } catch(e){}
     if (v !== view || firstView) playNav(v);
     if (kMode !== 'cliente') closeBanco();
     view = v; main.dataset.view = v; document.body.dataset.pv = v;
@@ -4101,7 +4103,7 @@ window.PLForno = (function(){
   }
   function renderCassa(){
     renderQueue();
-    if ($('closeDet').open) renderClose();
+    if (STATS_ON && $('closeDet').open) renderClose();
     const t = target();
     $('entry').textContent = entry || String(suggested());
     $('display').classList.toggle('suggest', !entry);
@@ -4116,7 +4118,7 @@ window.PLForno = (function(){
     $('setChime').checked = state.settings.chime; $('setVoice').checked = state.settings.voice; $('setRepeat').checked = state.settings.repeat;
     $('setIgOn').checked = state.settings.igOn !== false; set('setIgPct', String(state.settings.igPct || 10)); set('setIgUser', state.settings.igUser || '');
     try { $('setLess').checked = state.settings.lessOn !== false; } catch(e){}
-    try { $('setStats').checked = state.settings.statsOn === true; document.body.classList.toggle('no-stats', state.settings.statsOn !== true); } catch(e){}
+    try { $('setStats').checked = STATS_ON && state.settings.statsOn === true; document.body.classList.toggle('no-stats', !STATS_ON || state.settings.statsOn !== true); } catch(e){}
     $('setTLogo').checked = state.settings.tLogo !== false; $('setSg').checked = state.settings.sgOn !== false; $('setSl').checked = state.settings.slOn !== false; $('setSgP').value = state.settings.sgP != null ? state.settings.sgP : 2; $('setSlP').value = state.settings.slP != null ? state.settings.slP : 1; $('setIn').checked = state.settings.inOn !== false; $('setInP').value = state.settings.inP != null ? state.settings.inP : 1; $('setBb').checked = state.settings.bbOn !== false; $('setBbP').value = state.settings.bbP != null ? state.settings.bbP : -1;
     try { renderXmSet(); } catch(e){}
     $('setPrint').checked = state.settings.print; $('setKioskFs').checked = state.settings.kioskFs !== false; $('setCfd').checked = state.settings.cfdOn !== false; $('setCopies').value = state.settings.copies || 'entrambi'; $('setKioskPrint').value = state.settings.kioskPrint === 'cassa' ? 'cassa' : 'qui'; $('setPayFirst').checked = state.settings.payFirst !== false; $('setFritti').checked = state.settings.frittiSlip !== false; $('setSgSlip').checked = state.settings.sgSlip !== false; if (document.activeElement !== $('setPin')) $('setPin').value = state.settings.pin || ''; $('setBeep').checked = state.settings.beep; $('setPaper').value = String(state.settings.paper);
@@ -4262,7 +4264,7 @@ window.PLForno = (function(){
   $('payGo').addEventListener('click', () => payByNumber(null));
   ['cFondo', 'cContati'].forEach(id => $(id).addEventListener('input', saveClose));
   $('cPrint').addEventListener('click', printClose);
-  $('closeDet').addEventListener('toggle', () => { if ($('closeDet').open) renderClose(); });
+  $('closeDet').addEventListener('toggle', () => { if (STATS_ON && $('closeDet').open) renderClose(); });
   $('payNum').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); payByNumber(null); } });
   /* Inserimento dallo scontrino del chiosco */
   let slipStream = null, slipTimer = null;
@@ -4974,6 +4976,7 @@ window.PLForno = (function(){
   function novShowcase(){
     clearInterval(novT);
     const list = novList(), box = $('wlNov');
+    box.hidden = true; return;   /* v105: niente vetrina novità all'ingresso (le novità sono nelle Speciali Lampo col fulmine) */
     box.hidden = !list.length;
     if (!list.length) return;
     const show = () => {
@@ -5975,6 +5978,7 @@ window.PLForno = (function(){
     });
   }
   function addStats(o, sign){
+    if (!STATS_ON) return;
     if (!o || !o.items || isDemo(o) || cloud.on || o.status === 'attesa' || (state.statsFrom && o.at < state.statsFrom)) return;
     const k = dayKey(o.at);
     state.stats[k] = state.stats[k] || emptyDay();
@@ -5991,7 +5995,7 @@ window.PLForno = (function(){
   /* azzera le statistiche: da adesso contano solo i nuovi ordini (ordini e chiusura cassa non cambiano) */
   function resetStats(){
     state.stats = {}; state.statsFrom = Date.now(); state.statsRev = STATS_REV; state.demoOff = true;
-    if (cloud.on) state.stats[dayKey(Date.now())] = buildToday();
+    if (STATS_ON && cloud.on) state.stats[dayKey(Date.now())] = buildToday();
   }
   /* una volta sola, all'aggiornamento: via i dati di esempio e statistiche a zero */
   function maybeResetStats(){
@@ -7172,7 +7176,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 104;
+  const APPVER = 105;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -7335,7 +7339,7 @@ window.PLForno = (function(){
     return d;
   }
   function writeDayLater(){
-    if (!cassaOn) return;
+    if (!STATS_ON || !cassaOn) return;
     clearTimeout(cloud.dayT);
     cloud.dayT = setTimeout(() => {
       const k = dayKey(Date.now()), day = state.stats[k];
@@ -7372,8 +7376,8 @@ window.PLForno = (function(){
         }
       });
     }
-    state.stats[dayKey(Date.now())] = buildToday();
-    writeDayLater(); save(); renderAll();
+    if (STATS_ON){ state.stats[dayKey(Date.now())] = buildToday(); writeDayLater(); }
+    save(); renderAll();
   }
   let pollBusy = false;
   async function pollOrders(){
@@ -7423,7 +7427,7 @@ window.PLForno = (function(){
       state.settings = Object.assign({}, state.settings, d.settings || {});
       /* primo dispositivo aggiornato: porta a tutti l'azzeramento delle statistiche */
       if (!hadStats && state.statsRev >= STATS_REV) writeDoc('pl/core', { coreAt: Date.now(), statsFrom: state.statsFrom || Date.now(), statsRev: state.statsRev }, 'update');
-      if (cloud.todayList) state.stats[dayKey(Date.now())] = buildToday();
+      if (STATS_ON && cloud.todayList) state.stats[dayKey(Date.now())] = buildToday();
       save(); renderAll();
     }, cloudError);
     subscribe(() => db.doc('pl/spesa'), s => {
@@ -7489,7 +7493,7 @@ window.PLForno = (function(){
     subscribe(() => db.doc('pl/printed'), s => { if (!s.exists) return; const m = plain(s.data()); if (m && m.at > cloud.boot) listeners.forEach(fn => fn(m)); }, cloudError);
     subscribe(() => db.collection('devs'), snap => { snap.docs.forEach(d => { const x = plain(d.data()); if (!x || !x.at) return; devSeen[d.id] = { role: x.role || 'tv', at: x.at, printer: !!x.printer }; if (x.role === 'tv' || x.role === 'entrambe') tvSeen[d.id] = x.at; }); }, cloudError);
     const from = new Date(); from.setDate(from.getDate() - 35);
-    subscribe(() => db.collection('days').where('key', '>=', dayKey(from)), snap => {
+    if (STATS_ON) subscribe(() => db.collection('days').where('key', '>=', dayKey(from)), snap => {
       const today = dayKey(Date.now());
       snap.docs.forEach(d => { const x = plain(d.data()); if (x && x.key && x.day && x.key !== today) state.stats[x.key] = x.day; });
       if (view === 'stats') renderStats();
@@ -7547,7 +7551,7 @@ window.PLForno = (function(){
     renderQueue();
   }
   setInterval(checkBookings, 15000);
-  setInterval(() => { if ((cassaOn || view === 'telefono') && !document.hidden){ renderQueue(); if ($('closeDet').open) renderClose(); } }, 30000);
+  setInterval(() => { if ((cassaOn || view === 'telefono') && !document.hidden){ renderQueue(); if (STATS_ON && $('closeDet').open) renderClose(); } }, 30000);
   setTimeout(checkBookings, 2500);
 
 
