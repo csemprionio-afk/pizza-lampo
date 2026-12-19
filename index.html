@@ -415,8 +415,6 @@ html.vkb-on body{padding-bottom:var(--vkb-h,300px)}
 .lx-emb{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .lx-emb i{position:absolute;bottom:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#FFC24A;box-shadow:0 0 8px 2px rgba(255,140,40,.75);opacity:0;animation:spUp var(--d) linear var(--w) infinite;will-change:transform,opacity}
 @keyframes spUp{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}70%{opacity:.6}100%{transform:translate3d(var(--dx),-78vh,0);opacity:0}}
-html.lite .lx-emb i:nth-child(n+11){display:none}
-@media (prefers-reduced-motion:reduce){.lx-emb i{animation:none;opacity:.5;bottom:var(--y)}}
 .lx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .lx-tag{display:inline-block;padding:6px 12px;border-radius:8px;background:#FFD23F;color:#1A0B07;font:900 14px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase}
 .lx-head h2{margin:10px 0 0;font:900 clamp(40px,4.4vw,66px)/1 var(--display,var(--ui));text-transform:uppercase;letter-spacing:.01em;background:linear-gradient(180deg,#FFE29A,#FF8A2A 60%,#E2431A);-webkit-background-clip:background;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1852,6 +1850,47 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
    Cassa: il PC disegna solo gli ordini che si vedono. Aspetto e funzioni uguali. */
 #kGrid .k-card{content-visibility:visible}
 .cassa-main .order{content-visibility:auto;contain-intrinsic-size:auto 300px}
+
+/* v106: Speciali Lampo con fuoco, fumo e brace che salgono (anche in modalità leggera: solo movimento e trasparenza, lo fa la scheda video) */
+.lx-fire{position:absolute;left:-6%;right:-6%;bottom:0;height:30%;pointer-events:none}
+.lx-fire b{position:absolute;bottom:-38%;width:36%;height:118%;border-radius:50% 50% 42% 42%/62% 62% 38% 38%;background:radial-gradient(50% 58% at 50% 78%,rgba(255,226,120,.9),rgba(255,140,30,.62) 34%,rgba(214,52,10,.3) 60%,rgba(120,20,6,0) 76%);transform-origin:50% 100%;opacity:.85;animation:lxFl 2.1s ease-in-out infinite alternate;will-change:transform,opacity}
+.lx-fire b:nth-child(1){left:-4%;animation-duration:2.4s}
+.lx-fire b:nth-child(2){left:18%;height:132%;animation-duration:1.8s;animation-delay:-.7s}
+.lx-fire b:nth-child(3){left:40%;height:142%;animation-duration:2.2s;animation-delay:-1.3s}
+.lx-fire b:nth-child(4){left:62%;height:128%;animation-duration:1.9s;animation-delay:-.4s}
+.lx-fire b:nth-child(5){left:82%;animation-duration:2.6s;animation-delay:-1.8s}
+@keyframes lxFl{0%{transform:translate3d(0,0,0) scale(1,1);opacity:.72}45%{transform:translate3d(0,-4%,0) scale(1.07,1.2);opacity:1}100%{transform:translate3d(0,3%,0) scale(.95,.9);opacity:.8}}
+.lx-smk s{position:absolute;bottom:8%;left:var(--x);width:36vh;height:36vh;margin-left:-18vh;border-radius:50%;background:radial-gradient(closest-side,rgba(205,188,178,.2),rgba(170,150,140,.09) 55%,rgba(170,150,140,0));opacity:0;animation:lxSm var(--d) linear var(--w) infinite;will-change:transform,opacity}
+@keyframes lxSm{0%{transform:translate3d(0,0,0) scale(.55);opacity:0}18%{opacity:.85}70%{opacity:.45}100%{transform:translate3d(var(--dx),-72vh,0) scale(1.9);opacity:0}}
+.lx-emb i{background:#FFC84F;box-shadow:0 0 10px 3px rgba(255,140,40,.8)}
+html.lite .lx-emb i{animation:spUp var(--d) linear var(--w) infinite!important}
+html.lite .lx-fire b{animation-name:lxFl!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important;animation-direction:alternate!important}
+html.lite .lx-fire b:nth-child(1){animation-duration:2.4s!important;animation-delay:0s!important}
+html.lite .lx-fire b:nth-child(2){animation-duration:1.8s!important;animation-delay:-.7s!important}
+html.lite .lx-fire b:nth-child(3){animation-duration:2.2s!important;animation-delay:-1.3s!important}
+html.lite .lx-fire b:nth-child(4){animation-duration:1.9s!important;animation-delay:-.4s!important}
+html.lite .lx-fire b:nth-child(5){animation-duration:2.6s!important;animation-delay:-1.8s!important}
+html.lite .lx-smk s{animation:lxSm var(--d) linear var(--w) infinite!important}
+html.lite .lx-swap{animation:spIn .22s ease-out!important}
+/* v106: cambio di categoria morbido (una sola dissolvenza leggera, anche in modalità leggera) */
+@keyframes kSw{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+#kMain.k-sw{animation:kSw .2s ease-out}
+html.lite #kMain.k-sw{animation:kSw .2s ease-out!important}
+/* v106: scheda della pizza: pizza ben inquadrata e scritte degli ingredienti più grandi */
+.k-detail .kd-art{width:100%;max-width:min(360px,100%);margin:6px auto 0;justify-self:center}
+.k-detail .kd-info>p{font-size:23px;line-height:1.35}
+.k-detail .kd-lab{font-size:17px!important}
+.k-detail .kd-ing{padding:10px 0}
+.k-detail .kd-ing>span{font-size:25px}
+.k-detail .kd-tri button{font-size:19px;min-height:62px;min-width:92px;padding:0 12px}
+.k-detail .kd-tri button em{font-size:15px}
+.k-detail .kd-tri button.mid[aria-pressed="true"]{color:#151112;font-weight:800}
+.k-detail .kd-tri button.mid:not([aria-pressed="true"]){color:#F1E9E2}
+.k-detail .kd-extra button{font-size:21px;min-height:66px}
+.k-detail .kd-extra button em{font-size:19px}
+.k-detail .kd-foot .k-go{min-width:0}
+@media (min-width:1200px){.k-detail:not(.fmt){width:min(1280px,100%);grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:34px}.k-detail:not(.fmt) .kd-art{max-width:min(400px,100%);margin-top:30px}}
+@media (max-width:1100px){.k-detail .kd-tri button{min-width:84px;font-size:17px}.k-detail .kd-ing>span{font-size:22px}.k-detail .kd-extra button{font-size:19px}}
 </style>
 </head>
 <body>
@@ -1896,7 +1935,7 @@ main[data-view="cassa"] .cassa.side-open .btn-side{background:var(--ink);color:v
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 105</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 106</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -4715,7 +4754,7 @@ window.PLForno = (function(){
   let kQuery = '';
   /* le schede fuori dallo schermo non animano (meno lavoro per il PC del chiosco) */
   const cardIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('far', !e.isIntersecting)), { rootMargin: '150px' }) : null;
-  function renderGrid(){ renderGrid0(); $('kGrid').classList.toggle('novgrid', kCat === 'novita' && !kQuery.trim()); if (cardIO){ cardIO.disconnect(); $('kGrid').querySelectorAll('.k-card').forEach(c => cardIO.observe(c)); } }
+  function renderGrid(){ renderGrid0(); gridPrewarm(); $('kGrid').classList.toggle('novgrid', kCat === 'novita' && !kQuery.trim()); if (cardIO){ cardIO.disconnect(); $('kGrid').querySelectorAll('.k-card').forEach(c => cardIO.observe(c)); } }
   /* v69: impronta del menu, per non ridisegnare la stessa griglia */
   const gridMenuSig = () => state.menu.map(m => m.id + ':' + m.price + ':' + (m.off ? 1 : 0) + (m.fuori ? 1 : 0) + (m.novita ? 1 : 0) + ':' + (m.img ? String(m.img).length : 0) + ':' + m.name + ':' + (m.ing || '').length + ':' + (m.all || []).join('')).join(',') + '|' + Object.keys(DIET).filter(k => DIET[k].on()).join('');
   let gridSig = ''; const gridKeep = new Map();
@@ -4740,7 +4779,11 @@ window.PLForno = (function(){
     const list = q ? shown.filter(m => m.name.toLowerCase().includes(q)).concat(shown.filter(m => !m.name.toLowerCase().includes(q) && (m.ing || '').toLowerCase().includes(q))) : catItems(kCat);
     if (q && !list.length){ $('kGrid').innerHTML = '<p class="k-pay">Nessun prodotto trovato.</p>'; return; }
     if (spOn && list.length){ try { spBuild(list); return; } catch(e){ console.warn('speciali', e); $('kMain').classList.remove('lx-area'); $('kMenu').classList.remove('lx-on'); } }
-    $('kGrid').innerHTML = list.map(it => {
+    $('kGrid').innerHTML = cardsHtml(list);
+    renderFeet();
+  }
+  function cardsHtml(list){
+    return list.map(it => {
       const wide = kindOf(it) === 'formato' && it.shape === 'metro' && !it.img;
       const act = it.off ? '' : isQuick(it) ? ' data-qadd="' + it.id + '"' : ' data-open="' + it.id + '"';
       return '<div class="k-card' + (it.off ? ' off' : '') + (it.novita ? ' nov' : '') + (inCart(it) ? ' in' : '') + '" data-card="' + it.id + '"' + act + '>' +
@@ -4748,14 +4791,31 @@ window.PLForno = (function(){
         '<div class="k-art ' + (wide ? 'wide ' : '') + motionOf(it) + '">' + art(it) + '</div>' +
         '<span class="k-qty"></span><h3>' + esc(it.name) + '</h3><p>' + esc(it.ing || '') + '</p>' + (it.all && it.all.length ? '<div class="k-alg" title="Allergeni: ' + algNames(it.all) + '">' + algBadges(it.all) + '</div>' : '') + '<div class="k-foot">' + footHtml(it) + '</div></div>';
     }).join('');
-    renderFeet();
+  }
+  /* v106: le griglie delle altre categorie si preparano quando il chiosco è fermo, così il primo cambio è immediato */
+  let gpT = 0;
+  function gridPrewarm(){
+    clearTimeout(gpT);
+    gpT = setTimeout(function step(){
+      try {
+        if (document.hidden || !$('kDetail').hidden || kQuery.trim()) return;
+        const ms = gridMenuSig();
+        const c = visibleCats().find(c => !(c.id === 'speciali' && kMode === 'cliente') && c.id !== kCat && !gridKeep.has(c.id + '||' + ms + '|' + artGen));
+        if (!c || gridKeep.size > 18) return;
+        const list = catItems(c.id); if (!list.length) return;
+        const box = document.createElement('div'); box.innerHTML = cardsHtml(list);
+        gridKeep.set(c.id + '||' + ms + '|' + artGen, [...box.children]);
+        gpT = setTimeout(step, 350);
+      } catch(e){}
+    }, 900);
   }
   /* v103: Speciali Lampo, una pizza grande alla volta (si scorre di lato o si tocca in basso) */
   let spIdx = 0, spIds = [];
   const SP_L = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>', SP_R = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
   function spBuild(list){
     spIds = list.map(it => it.id); if (spIdx >= spIds.length) spIdx = 0;
-    let emb = ''; for (let i = 0; i < 18; i++){ const x = (i * 53 + 7) % 100, sz = 3 + (i * 7) % 5, d = 6 + (i * 5) % 6, w = -((i * 37) % 90) / 10, dx = ((i * 29) % 60) - 30, y = (i * 41) % 70; emb += '<i style="--x:' + x + '%;--s:' + sz + 'px;--d:' + d + 's;--w:' + w + 's;--dx:' + dx + 'px;--y:' + y + '%"></i>'; }
+    let emb = '<span class="lx-fire"><b></b><b></b><b></b><b></b><b></b></span><span class="lx-smk">' + [[8, 15, 0, 40], [34, 18, -6, -30], [60, 16, -11, 30], [84, 19, -3, -40]].map(a => '<s style="--x:' + a[0] + '%;--d:' + a[1] + 's;--w:' + a[2] + 's;--dx:' + a[3] + 'px"></s>').join('') + '</span>';
+    for (let i = 0; i < 22; i++){ const x = (i * 53 + 7) % 100, sz = 3 + (i * 7) % 6, d = 5 + (i * 5) % 6, w = -((i * 37) % 90) / 10, dx = ((i * 29) % 60) - 30, y = (i * 41) % 70; emb += '<i style="--x:' + x + '%;--s:' + sz + 'px;--d:' + d + 's;--w:' + w + 's;--dx:' + dx + 'px;--y:' + y + '%"></i>'; }
     const ds = $('kDietStrip');
     $('kGrid').innerHTML = '<div class="lx"><div class="lx-emb" aria-hidden="true">' + emb + '</div>' +
       '<div class="lx-head"><div><span class="lx-tag">Dal forno a legna</span><h2>Speciali Lampo</h2></div>' + (!ds.hidden && ds.innerHTML ? '<p class="lx-diet">' + ds.innerHTML + '</p>' : '') + '</div>' +
@@ -4994,7 +5054,7 @@ window.PLForno = (function(){
     const t = e.target.closest('[data-cat],[data-open],[data-qadd],[data-qdec],[data-ladd],[data-ldec],[data-ledit]');
     if (!t) return;
     const d = t.dataset;
-    if (d.cat){ kCat = d.cat; kQuery = ''; $('kSearch').value = ''; renderKiosk(true); $('kMain').scrollTop = 0; return; }
+    if (d.cat){ const same = d.cat === kCat; kCat = d.cat; kQuery = ''; $('kSearch').value = ''; renderKiosk(true); const KM = $('kMain'); KM.scrollTop = 0; if (!same){ KM.classList.remove('k-sw'); void KM.offsetWidth; KM.classList.add('k-sw'); } gridPrewarm(); return; }
     if (d.qdec){ const l = quickLine(byId(d.qdec)); if (l){ l.q--; if (l.q <= 0) cart.splice(cart.indexOf(l), 1); } }
     else if (d.qadd && isBk(byId(d.qadd))){ openDetail(byId(d.qadd)); return; }
     else if (d.qadd){ const it = byId(d.qadd); if (it && !it.off){ const card = t.closest('[data-card]'); flyToCart(card && card.querySelector('.k-art')); addLine(it, 1, it.price); pulseCart(); } }
@@ -7176,7 +7236,7 @@ window.PLForno = (function(){
     else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
     else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
   }
-  const APPVER = 105;
+  const APPVER = 106;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
