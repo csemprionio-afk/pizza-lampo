@@ -1891,6 +1891,52 @@ html.lite #kMain.k-sw{animation:kSw .2s ease-out!important}
 .k-detail .kd-foot .k-go{min-width:0}
 @media (min-width:1200px){.k-detail:not(.fmt){width:min(1280px,100%);grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:34px}.k-detail:not(.fmt) .kd-art{max-width:min(400px,100%);margin-top:30px}}
 @media (max-width:1100px){.k-detail .kd-tri button{min-width:84px;font-size:17px}.k-detail .kd-ing>span{font-size:22px}.k-detail .kd-extra button{font-size:19px}}
+
+/* v107: Orari di ritiro in cassa */
+#board[hidden],#tBoard[hidden],#tbDet[hidden]{display:none!important}
+.tb{margin:4px 0 6px}
+.tb-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+.tb-h{margin:0;font:900 18px/1.1 var(--ui);text-transform:uppercase;letter-spacing:.04em}
+.tb-hint{font-size:14px;color:var(--muted)}
+.tb-cols{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 10px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tb-col{flex:0 0 212px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;padding:12px 12px 10px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:150px;contain:layout paint}
+.tb-col.tb-all{flex-basis:132px;justify-content:center;align-items:center;text-align:center}
+.tb-col[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 22%,transparent)}
+.tb-col.tb-all[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tb-col.now{border-color:#E3262B}
+.tb-col.late{border-color:#C62828;background:color-mix(in srgb,#C62828 7%,var(--surface))}
+.tb-t{font:900 30px/1 var(--display,var(--ui));letter-spacing:-.01em}
+.tb-all .tb-t{font-size:24px}
+.tb-tag{align-self:flex-start;font:800 12px/1 var(--ui);text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:999px;background:var(--line);color:var(--ink)}
+.tb-tag.now{background:#E3262B;color:#fff}
+.tb-tag.late{background:#C62828;color:#fff}
+.tb-tag.sub{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.tb-n{font-weight:800;font-size:15px}
+.tb-l{font-size:12.5px;color:var(--muted);line-height:1.25}
+.tb-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--line);gap:2px}
+.tb-bar i{display:block;height:100%}
+.sg-pren{background:#9AA0A6}.sg-work{background:#E3262B}.sg-ready{background:#1F8A4C}.sg-att{background:#E0A100}
+.tb-rs{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.tb-r{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;font-size:14px;padding:3px 6px 3px 8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent);border-left:4px solid #9AA0A6}
+.tb-r b{font-weight:900}
+.tb-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-r em{font-style:normal;font-weight:800;font-size:12.5px;color:var(--muted)}
+.tb-r em::after{content:" pz"}
+.tb-r.st-work{border-left-color:#E3262B}.tb-r.st-ready{border-left-color:#1F8A4C}.tb-r.st-att{border-left-color:#E0A100}
+.tb-more{font-size:13px;font-weight:800;color:var(--muted);padding-left:8px}
+.tb-det{margin:2px 0 10px;padding:14px;border-radius:18px;border:2px solid var(--ink);background:var(--surface)}
+.tb-dh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.tb-dh h3{margin:0;font:900 30px/1.05 var(--display,var(--ui))}
+.tb-dh p{margin:4px 0 0;font-size:16px;color:var(--muted)}
+.tb-da{display:flex;gap:10px;flex-wrap:wrap}
+.tb-da button{min-height:52px;padding:0 20px;border-radius:12px;font-weight:900;font-size:17px}
+.tb-da .tb-start{background:#E3262B;border:2px solid #E3262B;color:#fff}
+.tb-da .tb-back{background:var(--surface);border:2px solid var(--line);color:var(--ink)}
+.tb-q{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));align-items:start;gap:10px}
+.pren-grid .q-dayh{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--line);font-weight:900;font-size:16px;list-style:none}
+.pren-grid .q-dayh:first-child{margin-top:0}
+main[data-cq="fatti"]:not([data-view="telefono"]) .tb,main[data-cq="fatti"]:not([data-view="telefono"]) .tb-det{display:none}
+@media (max-width:700px){.tb-col{flex-basis:180px}.tb-q{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1935,7 +1981,7 @@ html.lite #kMain.k-sw{animation:kSw .2s ease-out!important}
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 106</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 107</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -1950,6 +1996,14 @@ html.lite #kMain.k-sw{animation:kSw .2s ease-out!important}
       <div class="cq-tabs" id="cqTabs" role="tablist"><button data-cq="prep" aria-pressed="true">In preparazione · forno <b id="tqP">0</b></button><button data-cq="fatti" aria-pressed="false">Fatti <b id="tqF">0</b></button></div>
       <div class="cq-tools"><button class="ghost" id="restartNum" type="button">Ricomincia i numeri da 1</button><button class="ghost" id="bkResume" type="button" hidden>Riattiva salvataggio</button><span id="restartInfo"></span></div>
       <div class="c-search" id="cSearchBox"><svg class="ic cs-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="cSearch" type="search" placeholder="Cerca ordine: nome, numero, telefono, via o pizza" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Cerca un ordine"><button class="ghost i-x" id="cSearchX" type="button" hidden>Pulisci</button><span class="cs-n" id="cSearchN" aria-live="polite"></span><span class="c-legend"><span><i class="l-chi"></i>Chiosco</span><span><i class="l-ban"></i>Banco</span><span><i class="l-tel"></i>Telefono</span><span><i class="l-web"></i>Sito</span></span></div>
+      <section class="tb" id="tBoard" aria-label="Ordini per orario di ritiro">
+        <div class="tb-top"><h3 class="tb-h">Orari di ritiro</h3><span class="tb-hint">Tocca un orario: vedi i clienti di quell’ora e li inizi da lì</span></div>
+        <div class="tb-cols" id="tbCols"></div>
+      </section>
+      <section class="tb-det" id="tbDet" hidden>
+        <div class="tb-dh"><div class="tb-dtx"><h3 id="tbDT"></h3><p id="tbDS"></p></div><div class="tb-da"><button class="go tb-start" id="tbStart" type="button" hidden></button><button class="ghost tb-back" id="tbBack" type="button">Tutti gli orari</button></div></div>
+        <ul class="queue tb-q" id="tbQ"></ul>
+      </section>
       <div class="board" id="board">
         <section class="col col-in">
           <h3 class="col-h"><span class="dot dot-in"></span>Entrati <b id="cIn">0</b><small>da pagare e prenotati</small></h3>
@@ -2868,20 +2922,23 @@ window.PLForno = (function(){
     applyDelay(slots, cur, delay, cfg);
     const eta = {}, conflicts = [], placed = {};
     const mark = (o, k, s) => { (placed[o.id] = placed[o.id] || []).push(k); };
-    /* 1) già usciti */
-    today.filter(o => (o.status === 'pronto' || o.status === 'ritirato') && o.readyAt && inDay(o.readyAt)).forEach(o => {
+    /* v107: chi ha un orario di ritiro oggi resta nella fascia del ritiro anche se in cassa è stato iniziato, è pronto o consegnato */
+    const hasDue = o => !!(o.due && inDay(o.due));
+    /* 1) già usciti (solo quelli senza orario di ritiro): nella fascia in cui sono usciti */
+    today.filter(o => (o.status === 'pronto' || o.status === 'ritirato') && o.readyAt && inDay(o.readyAt) && !hasDue(o)).forEach(o => {
       const k = Math.min(slots.length - 1, Math.max(0, slotAt(slots, o.readyAt)));
       unitsOf(o, idx, cfg, false).forEach(u => put(slots[k], u, o)); mark(o, k); eta[o.id] = o.readyAt;
     });
     const todo = today.filter(o => o.status === 'fila' || o.status === 'attesa');
-    const booked = todo.filter(o => o.due && inDay(o.due) && slotAt(slots, o.due) >= cur).sort((a, b) => a.due - b.due);
+    const booked = today.filter(o => hasDue(o) && (o.status === 'fila' || o.status === 'attesa' || o.status === 'pronto' || o.status === 'ritirato')).sort((a, b) => a.due - b.due);
     const later = todo.filter(o => o.due && o.due > day + 86400000);
     const now1 = todo.filter(o => !booked.includes(o) && !later.includes(o) && !(o.due && o.due <= day)).sort((a, b) => (a.paidAt || a.at || 0) - (b.paidAt || b.at || 0));
     /* 2) prenotati: all'indietro */
     booked.forEach(o => {
-      const k0 = Math.min(slots.length - 1, slotAt(slots, o.due));
+      const k0 = Math.min(slots.length - 1, Math.max(0, slotAt(slots, o.due)));
       let last = k0;
-      unitsOf(o, idx, cfg, true).forEach(u => {
+      if (k0 < cur){ unitsOf(o, idx, cfg, false).forEach(u => { put(slots[k0], u, o); mark(o, k0); }); eta[o.id] = o.due; return; }   /* fascia del ritiro già passata: resta lì */
+      unitsOf(o, idx, cfg, false).forEach(u => {
         let k = k0; while (k >= cur && !fits(slots[k], u, lim(slots[k], cfg))) k--;
         if (k < cur){ k = k0; if (!conflicts.some(c => c.o === o)) conflicts.push({ o, k: k0 }); }
         put(slots[k], u, o); mark(o, k);
@@ -4070,6 +4127,88 @@ window.PLForno = (function(){
     const hay = [labOf(o), o.cliente, o.tel, o.note, srcName(o), o.consegna ? 'consegna ' + (o.consegna.addr || '') : ''].concat((o.items || []).map(i => i.name + ' ' + (i.gusti || []).join(' '))).join(' ').toLowerCase();
     return cQ.split(/\s+/).every(w => hay.includes(w));
   }
+
+  /* ===== v107: «Orari di ritiro» in cassa: una colonna per ogni orario usato, dentro i clienti di quell'ora ===== */
+  let tbSel = '', tbSig = '';
+  const TB_ST = { att: 'Da pagare', pren: 'Da iniziare', work: 'In preparazione', ready: 'Pronto' };
+  function tbState(o, L){ return o.status === 'attesa' ? 'att' : o.status === 'pronto' ? 'ready' : isActive(o, L) ? 'work' : 'pren'; }
+  function tbGroups(){
+    const L = leadMin(), now = Date.now(), d0 = startOfDay(now), d1 = d0 + 86400000, G = new Map();
+    const add = (k, o) => { let g = G.get(k); if (!g){ g = { k, list: [], t: 0 }; G.set(k, g); } g.list.push(o); };
+    state.orders.forEach(o => {
+      if (!o || !live(o)) return;
+      if (!(o.status === 'fila' || o.status === 'pronto' || (o.status === 'attesa' && o.due))) return;
+      if (!o.due) add('subito', o);
+      else if (o.due >= d1) add('altri', o);
+      else add('h' + hhmm(o.due), o);
+    });
+    const out = [...G.values()];
+    out.forEach(g => {
+      g.list.sort((a, b) => (a.due || a.paidAt || a.at) - (b.due || b.paidAt || b.at) || a.n - b.n);
+      g.t = g.k === 'subito' ? -1 : g.k === 'altri' ? 9e15 : Math.min(...g.list.map(o => o.due));
+      g.pz = g.list.reduce((t, o) => t + pizzeOf(o), 0);
+      g.c = { att: 0, pren: 0, work: 0, ready: 0 }; g.list.forEach(o => { g.c[tbState(o, L)]++; });
+      g.late = g.k !== 'subito' && g.k !== 'altri' && g.t < now && g.list.some(o => o.status !== 'pronto');
+      g.nowS = g.k !== 'subito' && g.k !== 'altri' && !g.late && g.t - now <= 20 * 60000;
+    });
+    return out.sort((a, b) => a.t - b.t);
+  }
+  function tbTitle(g){ return g.k === 'subito' ? 'Subito' : g.k === 'altri' ? 'Altri giorni' : g.k.slice(1); }
+  function renderTB(){
+    const box = $('tbCols'); if (!box) return;
+    const L = leadMin(), groups = tbGroups(), now = Date.now();
+    const shown = cQ ? groups.map(g => Object.assign({}, g, { list: g.list.filter(cMatch) })).filter(g => g.list.length) : groups;
+    if (tbSel && !groups.some(g => g.k === tbSel)) tbSel = '';
+    const tot = groups.reduce((t, g) => t + g.list.length, 0);
+    $('tBoard').hidden = !groups.length;
+    const sig = tbSel + '#' + cQ + '#' + Math.floor(now / 60000) + '#' + shown.map(g => g.k + ':' + g.list.map(o => o.id + o.status + (isActive(o, L) ? 1 : 0) + (o.cliente || '') + pizzeOf(o)).join(',')).join('|');
+    if (sig !== tbSig){
+      tbSig = sig;
+      const allBtn = '<button type="button" class="tb-col tb-all" data-tb="" aria-pressed="' + (!tbSel) + '"><span class="tb-t">Tutti</span><span class="tb-n">' + tot + (tot === 1 ? ' ordine' : ' ordini') + '</span><span class="tb-l">tutti gli orari insieme</span></button>';
+      box.innerHTML = allBtn + shown.map(g => {
+        const rows = g.list.slice(0, 6).map(o => { const st = tbState(o, L); return '<li class="tb-r st-' + st + ' src-' + srcKind(o) + '"><b>' + labOf(o) + '</b><span>' + esc(o.cliente || srcName(o)) + '</span><em>' + pizzeOf(o) + '</em></li>'; }).join('');
+        const more = g.list.length > 6 ? '<li class="tb-more">+ altri ' + (g.list.length - 6) + '</li>' : '';
+        const tag = g.late ? '<span class="tb-tag late">In ritardo</span>' : g.nowS ? '<span class="tb-tag now">Adesso</span>' : g.k === 'subito' ? '<span class="tb-tag sub">Senza orario</span>' : g.k === 'altri' ? '<span class="tb-tag sub">Prenotati</span>' : '<span class="tb-tag">tra ' + Math.max(0, Math.round((g.t - now) / 60000)) + ' min</span>';
+        const seg = ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => '<i class="sg-' + k + '" style="flex:' + g.c[k] + '"></i>').join('');
+        const lab = ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + TB_ST[k].toLowerCase()).join(' · ');
+        return '<button type="button" class="tb-col' + (g.late ? ' late' : '') + (g.nowS ? ' now' : '') + '" data-tb="' + g.k + '" aria-pressed="' + (tbSel === g.k) + '" aria-label="' + esc(tbTitle(g) + ': ' + g.list.length + ' clienti, ' + g.pz + ' pizze. ' + lab) + '">' +
+          '<span class="tb-t">' + tbTitle(g) + '</span>' + tag +
+          '<span class="tb-n">' + g.list.length + (g.list.length === 1 ? ' cliente' : ' clienti') + ' · ' + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + '</span>' +
+          '<span class="tb-bar">' + seg + '</span><span class="tb-l">' + lab + '</span>' +
+          '<ul class="tb-rs">' + rows + more + '</ul></button>';
+      }).join('');
+      const sel = box.querySelector('[aria-pressed="true"]:not(.tb-all)');
+      if (sel && renderTB.scrollTo !== tbSel){ renderTB.scrollTo = tbSel; const l = sel.offsetLeft - 12; if (l < box.scrollLeft || l + sel.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = l; }
+    }
+    /* dettaglio dell'orario scelto */
+    const det = $('tbDet'), g = tbSel ? groups.find(x => x.k === tbSel) : null;
+    det.hidden = !g; $('board').hidden = !!g;
+    if (!g) return;
+    const lf = cQ ? g.list.filter(cMatch) : g.list;
+    const order = { work: 0, pren: 1, att: 2, ready: 3 };
+    lf.sort((a, b) => order[tbState(a, L)] - order[tbState(b, L)] || (a.due || a.at) - (b.due || b.at));
+    $('tbDT').textContent = g.k === 'subito' ? 'Ordini senza orario di ritiro' : g.k === 'altri' ? 'Prenotati per i prossimi giorni' : 'Ritiro alle ' + tbTitle(g);
+    $('tbDS').textContent = g.list.length + (g.list.length === 1 ? ' cliente · ' : ' clienti · ') + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + ' — ' + ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + TB_ST[k].toLowerCase()).join(', ');
+    const toStart = g.k !== 'altri' ? g.list.filter(o => tbState(o, L) === 'pren') : [];
+    const sb = $('tbStart'); sb.hidden = !toStart.length; sb.textContent = 'Inizia tutti (' + toStart.length + ')'; sb.dataset.ids = toStart.map(o => o.id).join(',');
+    syncList($('tbQ'), lf.map(orderCard), '<li class="q-empty">Nessun ordine trovato in questo orario.</li>');
+  }
+  $('tbCols').addEventListener('click', e => {
+    const b = e.target.closest('[data-tb]'); if (!b) return;
+    const k = b.dataset.tb; tbSel = (k && tbSel !== k) ? k : ''; tbSig = '';
+    renderQueue();
+    if (tbSel) try { $('tBoard').scrollIntoView({ block: 'nearest' }); } catch(err){}
+  });
+  $('tbBack').addEventListener('click', () => { tbSel = ''; tbSig = ''; renderQueue(); });
+  $('tbStart').addEventListener('click', () => {
+    const ids = ($('tbStart').dataset.ids || '').split(',').filter(Boolean); if (!ids.length) return;
+    askConfirm('Iniziare adesso ' + ids.length + (ids.length === 1 ? ' ordine' : ' ordini') + ' di questo orario?').then(ok => {
+      if (!ok) return;
+      ids.forEach(id => { const o = state.orders.find(x => x.id === id); if (o && o.status === 'fila' && !o.started) patchOrder(id, { started: true }); });
+      setTimeout(kitchenDue, 300);
+      feedback(ids.length + (ids.length === 1 ? ' ordine iniziato.' : ' ordini iniziati.'), 'ok');
+    });
+  });
   /* v99: aggiorna una lista toccando solo le schede che cambiano (prima si svuotava e si rifaceva tutta) */
   function syncList(ul, nodes, emptyHtml){
     if (!nodes.length){ if (emptyHtml ? !(ul.children.length === 1 && ul.firstElementChild.classList.contains('q-empty') && ul.dataset.empty === emptyHtml) : ul.children.length){ ul.innerHTML = emptyHtml; ul.dataset.empty = emptyHtml; } return; }
@@ -4079,6 +4218,7 @@ window.PLForno = (function(){
     for (let i = 0; i < nodes.length; i++){ if (kids[i] !== nodes[i]) ul.insertBefore(nodes[i], kids[i] || null); }
     while (kids.length > nodes.length) ul.lastElementChild.remove();
   }
+  const prenH = new Map();
   function renderQueue1(){
     const sFound = { prep: 0, fatti: 0 };
     renderLive();
@@ -4087,18 +4227,28 @@ window.PLForno = (function(){
     $('qsF').textContent = inFila().length; $('qsP').textContent = pronti().length; $('qsR').textContent = prenotati().length;
     const f = inFila(), p = pronti(), pr = prenotati();
     $('cntPren').textContent = pr.length + (pr.length === 1 ? ' prenotato' : ' prenotati');
-    const box = $('qPren'); box.innerHTML = '';
+    const box = $('qPren');
     const attN = daPagare().length;
     document.querySelector('.col-in .q-title.qg-pren').hidden = !pr.length && view !== 'telefono';
-    if (!pr.length) box.innerHTML = view === 'telefono' ? '<p class="q-empty" style="margin:0">Nessun ordine programmato. Con «Ordine al telefono» o «Ordine al banco» puoi scegliere giorno e ora di ritiro.</p>' : '<p class="q-empty sm" style="margin:0">' + (attN ? 'Nessun ordine prenotato.' : 'Nessun ordine da pagare o prenotato. I nuovi ordini del chiosco compaiono qui.') + '</p>';
+    if (!pr.length){ const eh = view === 'telefono' ? '<p class="q-empty" style="margin:0">Nessun ordine programmato. Con «Ordine al telefono» o «Ordine al banco» puoi scegliere giorno e ora di ritiro.</p>' : '<p class="q-empty sm" style="margin:0">' + (attN ? 'Nessun ordine prenotato.' : 'Nessun ordine da pagare o prenotato. I nuovi ordini del chiosco compaiono qui.') + '</p>'; if (box.dataset.eh !== eh || box.querySelector('#qPrenL')){ box.innerHTML = eh; box.dataset.eh = eh; } }
     else {
-      let last = '', ul = null;
-      pr.filter(cMatch).forEach(o => {
-        sFound.prep++;
-        const dl = dayLabel(o.due);
-        if (dl !== last){ last = dl; const h = document.createElement('p'); h.className = 'q-day'; const n = pr.filter(x => dayLabel(x.due) === dl); h.textContent = dl + ': ' + n.length + (n.length === 1 ? ' ordine, ' : ' ordini, ') + n.reduce((t, x) => t + pizzeOf(x), 0) + ' pizze'; box.appendChild(h); ul = document.createElement('ul'); ul.className = 'queue'; box.appendChild(ul); }
-        ul.appendChild(orderCard(o));
+      /* v107: raggruppati per giorno e orario di ritiro; si aggiornano solo le schede che cambiano (niente lag) */
+      let L = $('qPrenL');
+      if (!L || L.parentNode !== box){ box.innerHTML = ''; box.dataset.eh = ''; L = document.createElement('ul'); L.className = 'queue pren-grid'; L.id = 'qPrenL'; box.appendChild(L); }
+      const groups = new Map();
+      pr.forEach(o => { const k = dayLabel(o.due) + '|' + hhmm(o.due); let g = groups.get(k); if (!g){ g = []; groups.set(k, g); } g.push(o); });
+      const nodes = [];
+      if (prenH.size > 300) prenH.clear();
+      groups.forEach((list, k) => {
+        const lf = list.filter(cMatch); if (!lf.length) return;
+        sFound.prep += lf.length;
+        const p2 = k.split('|'), pz = list.reduce((t, x) => t + pizzeOf(x), 0);
+        const txt = (p2[0] === 'Oggi' ? 'Ritiro alle ' + p2[1] : p2[0] + ' · ritiro alle ' + p2[1]) + ' · ' + list.length + (list.length === 1 ? ' ordine · ' : ' ordini · ') + pz + (pz === 1 ? ' pizza' : ' pizze');
+        let h = prenH.get(k); if (!h){ h = document.createElement('li'); h.className = 'q-dayh'; prenH.set(k, h); }
+        if (h.textContent !== txt) h.textContent = txt;
+        nodes.push(h); lf.forEach(o => nodes.push(orderCard(o)));
       });
+      syncList(L, nodes, '<li class="q-empty">Nessun prenotato trovato.</li>');
     }
     const att = daPagare();
     $('cntAtt').hidden = !att.length; $('cntAtt').textContent = att.length + ' da pagare';
@@ -4138,6 +4288,7 @@ window.PLForno = (function(){
     } catch(e){}
     const today = new Date().toDateString();
     const valid = state.orders.filter(o => o.status !== 'annullato' && o.status !== 'attesa' && new Date(o.at).toDateString() === today);
+    try { renderTB(); } catch(e){ console.warn('orari', e); }
     $('qStats').textContent = 'Oggi ' + valid.length + (valid.length === 1 ? ' ordine' : ' ordini') + ', ' + valid.reduce((t, o) => t + pizzeOf(o), 0) + ' pizze';
   }
   function renderCassa(){
@@ -4495,11 +4646,11 @@ window.PLForno = (function(){
   setInterval(() => {
     const t = Date.now(), n = Object.values(tvSeen).filter(x => t - x < (cloud.on ? 70000 : 7000)).length;
     $('led').classList.toggle('on', n > 0);
-    $('linkText').textContent = n === 0 ? 'Nessuna TV collegata' : n === 1 ? '1 TV collegata' : n + ' TV collegate';
+    { const v = n === 0 ? 'Nessuna TV collegata' : n === 1 ? '1 TV collegata' : n + ' TV collegate'; if ($('linkText').textContent !== v) $('linkText').textContent = v; }
     const lim = cloud.on ? 70000 : 7000, cnt = { cassa: 0, chiosco: 0, tv: 0 };
     Object.values(devSeen).forEach(d => { if (t - d.at > lim) return; if (d.role === 'chiosco') cnt.chiosco++; else if (d.role === 'tv') cnt.tv++; else { cnt.cassa++; if (d.role === 'entrambe') cnt.tv++; } });
     const pr = window.PL_SERVER ? (window.PL_SRV_PRINTER ? 'pronta sul PC server' : 'da scegliere in Scontrino e chiosco') : printHere() ? 'su questo PC' : printerOnline() ? 'in linea' : 'non collegata';
-    $('devText').textContent = 'In linea: cassa e gestione ' + cnt.cassa + ', chiosco ' + cnt.chiosco + ', TV ' + cnt.tv + '. Stampante: ' + pr;
+    { const v = 'In linea: cassa e gestione ' + cnt.cassa + ', chiosco ' + cnt.chiosco + ', TV ' + cnt.tv + '. Stampante: ' + pr; if ($('devText').textContent !== v) $('devText').textContent = v; }
     $('devText').classList.toggle('on', cnt.chiosco > 0 && cnt.tv > 0);
   }, 1000);
 
@@ -7225,18 +7376,21 @@ window.PLForno = (function(){
   const coreOf = () => ({ numFrom: state.numFrom || 0, updated: state.updated || Date.now(), name: state.name, slogan: state.slogan, settings: state.settings, current: state.current, currentPizze: state.currentPizze || [], history: (state.history || []).slice(0, 30), coreAt: Date.now(), lastChange: state.lastChange || null, lastN: state.lastN || 0, lastT: state.lastT || 0, currentTel: !!state.currentTel, currentId: state.currentId || null, demoOff: !!state.demoOff, resetAt: state.resetAt || 0, extras: state.extras || [], ingLib: state.ingLib || [], statsFrom: state.statsFrom || 0, statsRev: state.statsRev || 0 });
   function syncBadge(){
     const el = $('syncText'); if (!el) return;
-    el.className = 'sync' + (cloud.on ? (cloud.err ? ' err' : ' on') : '');
+    let cls = '', txt = '';
+    cls = 'sync' + (cloud.on ? (cloud.err ? ' err' : ' on') : '');
     if (window.PL_CLOUD === 'firebase' && window.PL_FB_LIVE && cloud.okAt) cloud.okAt = Math.max(cloud.okAt, window.PL_FB_LIVE_AT || 0, Date.now());
     const stale = cloud.on && cloud.okAt && Date.now() - cloud.okAt > 60000;
-    if (stale) el.className = 'sync err';
-    el.textContent = cloud.on ? (cloud.err ? 'Collegamento: ' + cloud.err : stale ? 'Ordini non aggiornati da ' + Math.round((Date.now() - cloud.okAt) / 60000) + ' min: controlla internet' : (window.PL_SERVER ? 'Collegato al server della pizzeria' : window.PL_CLOUD === 'firebase' ? 'Collegato via internet (Firebase)' : 'Collegato via internet') + (cloud.okAt ? ' · ordini aggiornati alle ' + fmtSafe(TSF, cloud.okAt) : '')) : 'Collegamento: solo questo browser';
+    if (stale) cls = 'sync err';
+    txt = cloud.on ? (cloud.err ? 'Collegamento: ' + cloud.err : stale ? 'Ordini non aggiornati da ' + Math.round((Date.now() - cloud.okAt) / 60000) + ' min: controlla internet' : (window.PL_SERVER ? 'Collegato al server della pizzeria' : window.PL_CLOUD === 'firebase' ? 'Collegato via internet (Firebase)' : 'Collegato via internet') + (cloud.okAt ? ' · ordini aggiornati alle ' + fmtSafe(HHF, cloud.okAt) : '')) : 'Collegamento: solo questo browser';
     /* stato del salvataggio sempre visibile */
     const nOut = cloud.on ? outCount() : 0;
-    if (saveErr){ el.className = 'sync err'; el.textContent += ' · NON SALVATO: ' + saveErr; }
-    else if (nOut){ el.className = 'sync err'; el.textContent += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
-    else if (saveOkAt) el.textContent += ' · tutto salvato alle ' + fmtSafe(TSF, saveOkAt);
+    if (saveErr){ cls = 'sync err'; txt += ' · NON SALVATO: ' + saveErr; }
+    else if (nOut){ cls = 'sync err'; txt += ' · ' + nOut + (nOut === 1 ? ' modifica in attesa' : ' modifiche in attesa') + ' di salvataggio (riprovo da solo)'; }
+    else if (saveOkAt) txt += ' · tutto salvato alle ' + fmtSafe(HHF, saveOkAt);
+    if (el.className !== cls) el.className = cls;
+    if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 106;
+  const APPVER = 107;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
