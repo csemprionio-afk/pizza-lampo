@@ -1981,7 +1981,7 @@ main[data-cq="fatti"]:not([data-view="telefono"]) .tb,main[data-cq="fatti"]:not(
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 107</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 108</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -3843,9 +3843,46 @@ window.PLForno = (function(){
         if (d) IDB.set('fbimg:' + ref, d).catch(() => {});
       }
       fbImg.set(ref, d ? URL.createObjectURL(dataToBlob(d)) : '');
-      fbRefresh();
+      if (!fbBatch) fbRefresh();
     } catch(e){ console.warn('foto', e); setTimeout(() => fbWait.delete(ref), 20000); }
   }
+  /* v108: tutte le foto delle pizze si preparano in anticipo, a gruppi, appena si apre il programma:
+     un solo ridisegno alla fine (prima ogni foto ridisegnava il chiosco mentre il cliente scorreva) */
+  let fbBatch = false;
+  const phWarm = new Map();
+  function fbPreload(){
+    try {
+      if (fbBatch || !state || !Array.isArray(state.menu)) return;
+      const pv = (document.body && document.body.dataset.pv) || '';
+      if (pv && !/^(chiosco|cassa|telefono|entrambe|menu)$/.test(pv)) return;   /* la TV e il forno non mostrano le foto */
+      const refs = [...new Set(state.menu.map(m => m && !m.fuori && typeof m.img === 'string' && m.img.startsWith('fb:') ? m.img : '').filter(r => r && !fbImg.has(r) && !fbWait.has(r)))];
+      if (!refs.length){ warmPhotos(); return; }
+      fbBatch = true;
+      let i = 0;
+      const run = async () => { while (i < refs.length){ const r = refs[i++]; try { await fbLoad(r); } catch(e){} } };
+      Promise.all([run(), run(), run()]).then(() => { fbBatch = false; fbRefresh(); setTimeout(warmPhotos, 800); }, () => { fbBatch = false; fbRefresh(); });
+    } catch(e){ fbBatch = false; }
+  }
+  /* le foto delle Speciali Lampo restano già pronte da mostrare (le altre le prepara il browser quando servono) */
+  function warmPhotos(){
+    try {
+      const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2000 }) : f => setTimeout(f, 60);
+      const list = state.menu.filter(it => it && !it.fuori && typeof it.img === 'string' && fbImg.get(it.img));
+      let j = 0;
+      const step = dl => { try {
+        do {
+          const it = list[j++]; if (!it) return;
+          const u = fbImg.get(it.img); if (!u || phWarm.has(u)) continue;
+          const im = new Image(); im.decoding = 'async'; im.src = u;
+          if (im.decode) im.decode().catch(() => {});
+          phWarm.set(u, it.cat === 'speciali' ? im : null);
+        } while (dl && dl.timeRemaining && dl.timeRemaining() > 8);
+        if (j < list.length) idle(step);
+      } catch(e){} };
+      idle(step);
+    } catch(e){}
+  }
+  [1200, 6000, 20000, 60000].forEach(t => setTimeout(fbPreload, t));
   function photoUrl(img){
     const s = String(img || '');
     if (!s || s.startsWith('idb:')) return '';
@@ -5829,8 +5866,7 @@ window.PLForno = (function(){
     cart = []; $('kConfirm').hidden = true; renderKiosk(false);
     if (banco && isTel(o)){
       const h = o.tel ? waLink(o) : '';
-      let opened = null;
-      if (h){ try { opened = window.open(h, '_blank', 'noopener'); } catch(e){} }
+      const opened = null;   /* v108: WhatsApp NON si apre da solo: il messaggio lo manda il titolare con il pulsante, quando vuole */
       const who = (o.cliente ? o.cliente + ', ' : '') + (o.due ? 'ritiro ' + dueLabel(o.due) : 'appena pronto') + '. ';
       if (!h) toast('Ordine ' + labOf(o) + ' registrato', who + 'Nessun telefono: comunica il numero ' + labOf(o) + ' a voce.');
       else toast('Ordine ' + labOf(o) + ' registrato', who + (opened !== null ? 'WhatsApp si è aperto con il messaggio già scritto: premi Invia.' : 'Tocca il pulsante: si apre WhatsApp con il messaggio già scritto, poi premi Invia.'), { href: h, label: opened !== null ? 'Riapri WhatsApp' : 'Invia conferma su WhatsApp' });
@@ -7390,7 +7426,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 107;
+  const APPVER = 108;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -7661,6 +7697,7 @@ window.PLForno = (function(){
       if (maybeMenuAdds()) setTimeout(() => { try { menuChanged(); feedback('Aggiunto al menu: ' + menuAddNames.join(', ') + '.', 'ok'); } catch(e){} }, 400);
       artCache.clear(); demoCache = null; save();
       renderKiosk(true); decorWelcome();
+      setTimeout(fbPreload, 1500);
       if (view === 'menu' && !meDraft) renderMenuEd();
       if (view === 'stats') renderStats();
     }, cloudError);
