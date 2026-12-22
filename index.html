@@ -2077,7 +2077,7 @@ body.ca-on #caAtt #qAttBox{margin:0}
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 110</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 111</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -4320,7 +4320,7 @@ window.PLForno = (function(){
         const lab = ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + TB_ST[k].toLowerCase()).join(' · ');
         return '<button type="button" class="tb-col' + (g.late ? ' late' : '') + (g.nowS ? ' now' : '') + '" data-tb="' + g.k + '" aria-pressed="' + (tbSel === g.k) + '" aria-label="' + esc(tbTitle(g) + ': ' + g.list.length + ' clienti, ' + g.pz + ' pizze. ' + lab) + '">' +
           '<span class="tb-t">' + tbTitle(g) + '</span>' + tag +
-          '<span class="tb-n">' + g.list.length + (g.list.length === 1 ? ' cliente' : ' clienti') + ' · ' + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + '</span><span class="tb-eu">Totale ' + eur(g.eu) + '</span>' +
+          '<span class="tb-n">' + g.list.length + (g.list.length === 1 ? ' cliente' : ' clienti') + ' · ' + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + '</span>' +
           '<span class="tb-bar">' + seg + '</span><span class="tb-l">' + lab + '</span>' +
           '<ul class="tb-rs">' + rows + more + '</ul></button>';
       }).join('');
@@ -4335,7 +4335,7 @@ window.PLForno = (function(){
     const order = { work: 0, pren: 1, att: 2, ready: 3 };
     lf.sort((a, b) => order[tbState(a, L)] - order[tbState(b, L)] || (a.due || a.at) - (b.due || b.at));
     $('tbDT').textContent = g.k === 'subito' ? 'Ordini senza orario di ritiro' : g.k === 'altri' ? 'Prenotati per i prossimi giorni' : 'Ritiro alle ' + tbTitle(g);
-    $('tbDS').textContent = g.list.length + (g.list.length === 1 ? ' cliente · ' : ' clienti · ') + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + ' · totale ' + eur(g.eu) + ' — ' + ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + TB_ST[k].toLowerCase()).join(', ');
+    $('tbDS').textContent = g.list.length + (g.list.length === 1 ? ' cliente · ' : ' clienti · ') + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + ' — ' + ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + TB_ST[k].toLowerCase()).join(', ');
     const toStart = g.k !== 'altri' ? g.list.filter(o => tbState(o, L) === 'pren') : [];
     const sb = $('tbStart'); sb.hidden = !toStart.length; sb.textContent = 'Inizia tutti (' + toStart.length + ')'; sb.dataset.ids = toStart.map(o => o.id).join(',');
     syncList($('tbQ'), lf.map(orderCard), '<li class="q-empty">Nessun ordine trovato in questo orario.</li>');
@@ -4450,7 +4450,7 @@ window.PLForno = (function(){
         const bar = ['pren', 'work', 'ready', 'att'].filter(k => c[k]).map(k => '<i class="b-' + k + '" style="flex:' + c[k] + '"></i>').join('');
         const tag = g.k === 'pagare' ? '<em class="pay">chiosco</em>' : g.late ? '<em class="late">in ritardo</em>' : g.nowS ? '<em class="now">adesso</em>' : g.k === 'subito' ? '<em>senza orario</em>' : g.k === 'altri' ? '<em>prossimi giorni</em>' : '';
         return '<button type="button" class="sl' + (g.k === 'pagare' ? ' is-pay' : '') + (g.late ? ' is-late' : '') + (g.nowS ? ' is-now' : '') + (webN ? ' is-web' : '') + '" data-csl="' + g.k + '" aria-pressed="' + (caSel === g.k) + '"><span class="sl-t' + (g.k === 'subito' || g.k === 'altri' || g.k === 'pagare' ? ' w' : '') + '">' + (g.k === 'pagare' ? 'Da pagare' : g.k === 'subito' ? 'Subito' : g.k === 'altri' ? 'Altri giorni' : g.k.slice(1)) + tag + '</span>' +
-          '<span class="sl-m"><b>' + g.lf.length + (g.lf.length === 1 ? ' cliente' : ' clienti') + '</b> · ' + pz + (pz === 1 ? ' pizza' : ' pizze') + '</span><span class="sl-m"><b>' + eur(eu) + '</b></span><span class="sl-bar">' + bar + '</span></button>';
+          '<span class="sl-m"><b>' + g.lf.length + (g.lf.length === 1 ? ' cliente' : ' clienti') + '</b> · ' + pz + (pz === 1 ? ' pizza' : ' pizze') + '</span><span class="sl-bar">' + bar + '</span></button>';
       }).join('');
     if ($('caSl').dataset.h !== slHtml){ $('caSl').innerHTML = slHtml; $('caSl').dataset.h = slHtml; }
     /* centro: gli ordini */
@@ -4462,19 +4462,19 @@ window.PLForno = (function(){
       sortL(sel.lf).forEach(o => nodes.push(caTicket(o, L)));
       $('caT').textContent = sel.k === 'pagare' ? 'Da pagare alla cassa' : sel.k === 'subito' ? 'Ordini senza orario' : sel.k === 'altri' ? 'Prossimi giorni' : 'Ritiro alle ' + sel.k.slice(1);
       const pz = sel.lf.reduce((t, o) => t + pizzeOf(o), 0), eu = sel.lf.reduce((t, o) => t + (Number(o.total) || 0), 0);
-      $('caM').textContent = sel.lf.length + (sel.lf.length === 1 ? ' cliente · ' : ' clienti · ') + pz + (pz === 1 ? ' pizza · ' : ' pizze · ') + 'totale ' + eur(eu);
+      $('caM').textContent = sel.lf.length + (sel.lf.length === 1 ? ' cliente · ' : ' clienti · ') + pz + (pz === 1 ? ' pizza' : ' pizze');
     } else {
       if (caHead.size > 200) caHead.clear();
       vis.filter(g => g.lf.length).forEach(g => {
         const pz = g.lf.reduce((t, o) => t + pizzeOf(o), 0), eu = g.lf.reduce((t, o) => t + (Number(o.total) || 0), 0);
-        const txt = (g.k === 'pagare' ? 'Da pagare: ordini del chiosco' : g.k === 'subito' ? 'Subito, senza orario' : g.k === 'altri' ? 'Prossimi giorni' : 'Ritiro alle ' + g.k.slice(1)) + '|' + g.lf.length + (g.lf.length === 1 ? ' cliente · ' : ' clienti · ') + pz + (pz === 1 ? ' pizza · ' : ' pizze · ') + eur(eu) + '|' + (g.k === 'pagare' ? 'g-pay' : g.late ? 'g-late' : g.nowS ? 'g-now' : '');
+        const txt = (g.k === 'pagare' ? 'Da pagare: ordini del chiosco' : g.k === 'subito' ? 'Subito, senza orario' : g.k === 'altri' ? 'Prossimi giorni' : 'Ritiro alle ' + g.k.slice(1)) + '|' + g.lf.length + (g.lf.length === 1 ? ' cliente · ' : ' clienti · ') + pz + (pz === 1 ? ' pizza' : ' pizze') + '|' + (g.k === 'pagare' ? 'g-pay' : g.late ? 'g-late' : g.nowS ? 'g-now' : '');
         let h = caHead.get(g.k); if (!h){ h = document.createElement('li'); h.className = 'tk-gh'; h.dataset.csl = g.k; caHead.set(g.k, h); }
         if (h.dataset.t !== txt){ const p = txt.split('|'); h.dataset.t = txt; h.className = 'tk-gh' + (p[2] ? ' ' + p[2] : ''); h.innerHTML = '<b>' + p[0] + '</b><span>' + p[1] + '</span>'; }
         nodes.push(h); sortL(g.lf).forEach(o => nodes.push(caTicket(o, L)));
       });
       const all = vis.reduce((t, g) => t + g.lf.length, 0), pz = vis.reduce((t, g) => t + g.lf.reduce((a, o) => a + pizzeOf(o), 0), 0), eu = vis.reduce((t, g) => t + g.lf.reduce((a, o) => a + (Number(o.total) || 0), 0), 0);
       $('caT').textContent = caSt ? CA_ST[caSt] === 'Pronto' ? 'Ordini pronti' : 'Ordini: ' + CA_ST[caSt].toLowerCase() : 'Tutti gli ordini';
-      $('caM').textContent = all + (all === 1 ? ' ordine · ' : ' ordini · ') + pz + (pz === 1 ? ' pizza · ' : ' pizze · ') + 'totale ' + eur(eu);
+      $('caM').textContent = all + (all === 1 ? ' ordine · ' : ' ordini · ') + pz + (pz === 1 ? ' pizza' : ' pizze');
     }
     const toStart = sel && sel.k !== 'altri' ? sel.lf.filter(o => tbState(o, L) === 'pren') : [];
     const sb = $('caStart'); sb.hidden = !toStart.length; sb.textContent = 'Inizia tutti (' + toStart.length + ')'; sb.dataset.ids = toStart.map(o => o.id).join(',');
@@ -4536,7 +4536,7 @@ window.PLForno = (function(){
         const lf = list.filter(cMatch); if (!lf.length) return;
         sFound.prep += lf.length;
         const p2 = k.split('|'), pz = list.reduce((t, x) => t + pizzeOf(x), 0), eu = list.reduce((t, x) => t + (Number(x.total) || 0), 0);
-        const txt = (p2[0] === 'Oggi' ? 'Ritiro alle ' + p2[1] : p2[0] + ' · ritiro alle ' + p2[1]) + ' · ' + list.length + (list.length === 1 ? ' ordine · ' : ' ordini · ') + pz + (pz === 1 ? ' pizza' : ' pizze') + ' · ' + eur(eu);
+        const txt = (p2[0] === 'Oggi' ? 'Ritiro alle ' + p2[1] : p2[0] + ' · ritiro alle ' + p2[1]) + ' · ' + list.length + (list.length === 1 ? ' ordine · ' : ' ordini · ') + pz + (pz === 1 ? ' pizza' : ' pizze');
         let h = prenH.get(k); if (!h){ h = document.createElement('li'); h.className = 'q-dayh'; prenH.set(k, h); }
         if (h.textContent !== txt) h.textContent = txt;
         nodes.push(h); lf.forEach(o => nodes.push(orderCard(o)));
@@ -7683,7 +7683,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 110;
+  const APPVER = 111;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
