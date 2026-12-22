@@ -1937,6 +1937,13 @@ html.lite #kMain.k-sw{animation:kSw .2s ease-out!important}
 .pren-grid .q-dayh:first-child{margin-top:0}
 main[data-cq="fatti"]:not([data-view="telefono"]) .tb,main[data-cq="fatti"]:not([data-view="telefono"]) .tb-det{display:none}
 @media (max-width:700px){.tb-col{flex-basis:180px}.tb-q{grid-template-columns:1fr}}
+
+/* v109: prezzo accanto al nome nelle colonne degli orari */
+.tb-col{flex-basis:250px}
+.tb-r{grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px}
+.tb-r i{font-style:normal;font-weight:900;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb-eu{font-weight:900;font-size:16px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.tb-col{flex-basis:220px}}
 </style>
 </head>
 <body>
@@ -1981,7 +1988,7 @@ main[data-cq="fatti"]:not([data-view="telefono"]) .tb,main[data-cq="fatti"]:not(
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 108</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 109</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -4184,6 +4191,7 @@ window.PLForno = (function(){
       g.list.sort((a, b) => (a.due || a.paidAt || a.at) - (b.due || b.paidAt || b.at) || a.n - b.n);
       g.t = g.k === 'subito' ? -1 : g.k === 'altri' ? 9e15 : Math.min(...g.list.map(o => o.due));
       g.pz = g.list.reduce((t, o) => t + pizzeOf(o), 0);
+      g.eu = g.list.reduce((t, o) => t + (Number(o.total) || 0), 0);
       g.c = { att: 0, pren: 0, work: 0, ready: 0 }; g.list.forEach(o => { g.c[tbState(o, L)]++; });
       g.late = g.k !== 'subito' && g.k !== 'altri' && g.t < now && g.list.some(o => o.status !== 'pronto');
       g.nowS = g.k !== 'subito' && g.k !== 'altri' && !g.late && g.t - now <= 20 * 60000;
@@ -4198,19 +4206,19 @@ window.PLForno = (function(){
     if (tbSel && !groups.some(g => g.k === tbSel)) tbSel = '';
     const tot = groups.reduce((t, g) => t + g.list.length, 0);
     $('tBoard').hidden = !groups.length;
-    const sig = tbSel + '#' + cQ + '#' + Math.floor(now / 60000) + '#' + shown.map(g => g.k + ':' + g.list.map(o => o.id + o.status + (isActive(o, L) ? 1 : 0) + (o.cliente || '') + pizzeOf(o)).join(',')).join('|');
+    const sig = tbSel + '#' + cQ + '#' + Math.floor(now / 60000) + '#' + shown.map(g => g.k + ':' + g.list.map(o => o.id + o.status + (isActive(o, L) ? 1 : 0) + (o.cliente || '') + pizzeOf(o) + '/' + o.total).join(',')).join('|');
     if (sig !== tbSig){
       tbSig = sig;
       const allBtn = '<button type="button" class="tb-col tb-all" data-tb="" aria-pressed="' + (!tbSel) + '"><span class="tb-t">Tutti</span><span class="tb-n">' + tot + (tot === 1 ? ' ordine' : ' ordini') + '</span><span class="tb-l">tutti gli orari insieme</span></button>';
       box.innerHTML = allBtn + shown.map(g => {
-        const rows = g.list.slice(0, 6).map(o => { const st = tbState(o, L); return '<li class="tb-r st-' + st + ' src-' + srcKind(o) + '"><b>' + labOf(o) + '</b><span>' + esc(o.cliente || srcName(o)) + '</span><em>' + pizzeOf(o) + '</em></li>'; }).join('');
+        const rows = g.list.slice(0, 6).map(o => { const st = tbState(o, L); return '<li class="tb-r st-' + st + ' src-' + srcKind(o) + '"><b>' + labOf(o) + '</b><span>' + esc(o.cliente || srcName(o)) + '</span><em>' + pizzeOf(o) + '</em><i>' + eur(o.total) + '</i></li>'; }).join('');
         const more = g.list.length > 6 ? '<li class="tb-more">+ altri ' + (g.list.length - 6) + '</li>' : '';
         const tag = g.late ? '<span class="tb-tag late">In ritardo</span>' : g.nowS ? '<span class="tb-tag now">Adesso</span>' : g.k === 'subito' ? '<span class="tb-tag sub">Senza orario</span>' : g.k === 'altri' ? '<span class="tb-tag sub">Prenotati</span>' : '<span class="tb-tag">tra ' + Math.max(0, Math.round((g.t - now) / 60000)) + ' min</span>';
         const seg = ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => '<i class="sg-' + k + '" style="flex:' + g.c[k] + '"></i>').join('');
         const lab = ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + TB_ST[k].toLowerCase()).join(' · ');
         return '<button type="button" class="tb-col' + (g.late ? ' late' : '') + (g.nowS ? ' now' : '') + '" data-tb="' + g.k + '" aria-pressed="' + (tbSel === g.k) + '" aria-label="' + esc(tbTitle(g) + ': ' + g.list.length + ' clienti, ' + g.pz + ' pizze. ' + lab) + '">' +
           '<span class="tb-t">' + tbTitle(g) + '</span>' + tag +
-          '<span class="tb-n">' + g.list.length + (g.list.length === 1 ? ' cliente' : ' clienti') + ' · ' + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + '</span>' +
+          '<span class="tb-n">' + g.list.length + (g.list.length === 1 ? ' cliente' : ' clienti') + ' · ' + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + '</span><span class="tb-eu">Totale ' + eur(g.eu) + '</span>' +
           '<span class="tb-bar">' + seg + '</span><span class="tb-l">' + lab + '</span>' +
           '<ul class="tb-rs">' + rows + more + '</ul></button>';
       }).join('');
@@ -4225,7 +4233,7 @@ window.PLForno = (function(){
     const order = { work: 0, pren: 1, att: 2, ready: 3 };
     lf.sort((a, b) => order[tbState(a, L)] - order[tbState(b, L)] || (a.due || a.at) - (b.due || b.at));
     $('tbDT').textContent = g.k === 'subito' ? 'Ordini senza orario di ritiro' : g.k === 'altri' ? 'Prenotati per i prossimi giorni' : 'Ritiro alle ' + tbTitle(g);
-    $('tbDS').textContent = g.list.length + (g.list.length === 1 ? ' cliente · ' : ' clienti · ') + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + ' — ' + ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + TB_ST[k].toLowerCase()).join(', ');
+    $('tbDS').textContent = g.list.length + (g.list.length === 1 ? ' cliente · ' : ' clienti · ') + g.pz + (g.pz === 1 ? ' pizza' : ' pizze') + ' · totale ' + eur(g.eu) + ' — ' + ['pren', 'work', 'ready', 'att'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + TB_ST[k].toLowerCase()).join(', ');
     const toStart = g.k !== 'altri' ? g.list.filter(o => tbState(o, L) === 'pren') : [];
     const sb = $('tbStart'); sb.hidden = !toStart.length; sb.textContent = 'Inizia tutti (' + toStart.length + ')'; sb.dataset.ids = toStart.map(o => o.id).join(',');
     syncList($('tbQ'), lf.map(orderCard), '<li class="q-empty">Nessun ordine trovato in questo orario.</li>');
@@ -4279,8 +4287,8 @@ window.PLForno = (function(){
       groups.forEach((list, k) => {
         const lf = list.filter(cMatch); if (!lf.length) return;
         sFound.prep += lf.length;
-        const p2 = k.split('|'), pz = list.reduce((t, x) => t + pizzeOf(x), 0);
-        const txt = (p2[0] === 'Oggi' ? 'Ritiro alle ' + p2[1] : p2[0] + ' · ritiro alle ' + p2[1]) + ' · ' + list.length + (list.length === 1 ? ' ordine · ' : ' ordini · ') + pz + (pz === 1 ? ' pizza' : ' pizze');
+        const p2 = k.split('|'), pz = list.reduce((t, x) => t + pizzeOf(x), 0), eu = list.reduce((t, x) => t + (Number(x.total) || 0), 0);
+        const txt = (p2[0] === 'Oggi' ? 'Ritiro alle ' + p2[1] : p2[0] + ' · ritiro alle ' + p2[1]) + ' · ' + list.length + (list.length === 1 ? ' ordine · ' : ' ordini · ') + pz + (pz === 1 ? ' pizza' : ' pizze') + ' · ' + eur(eu);
         let h = prenH.get(k); if (!h){ h = document.createElement('li'); h.className = 'q-dayh'; prenH.set(k, h); }
         if (h.textContent !== txt) h.textContent = txt;
         nodes.push(h); lf.forEach(o => nodes.push(orderCard(o)));
@@ -7426,7 +7434,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 108;
+  const APPVER = 109;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
