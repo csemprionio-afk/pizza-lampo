@@ -2174,15 +2174,24 @@ body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6
 .kiosk.modal .k-detail:not(.fmt) .kd-diet{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
 .kiosk.modal .k-detail:not(.fmt) .kd-diet button{min-height:52px;font-size:16px;padding:5px 10px}
 .kiosk.modal .k-detail:not(.fmt) .kd-diet button small{display:none}.kiosk.modal .k-detail:not(.fmt) .kd-diet button em{font-size:14px;margin:0}
-.kiosk.modal .k-detail:not(.fmt) .kd-ings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
-.kiosk.modal .k-detail:not(.fmt) .kd-ing{padding:5px 0;flex-wrap:nowrap}
-.kiosk.modal .k-detail:not(.fmt) .kd-ing>span{font-size:18px;min-width:0;overflow-wrap:anywhere;line-height:1.1}
+/* v116: due colonne solo se ci stanno davvero (nome + tre pulsanti), se no una sola */
+.kiosk.modal .k-detail:not(.fmt) .kd-ings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6px 16px}
+.kiosk.modal .k-detail:not(.fmt) .kd-ing{padding:5px 0}
+.kiosk.modal .k-detail:not(.fmt) .kd-ing>span{font-size:18px;line-height:1.1}
 .kiosk.modal .k-detail:not(.fmt) .kd-tri button{min-height:50px;min-width:0;padding:0 9px;font-size:14.5px}
 .kiosk.modal .k-detail:not(.fmt) .kd-tri button em{font-size:12px;margin:0}
 .kiosk.modal .k-detail:not(.fmt) .kd-extra{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:8px!important}
 .kiosk.modal .k-detail:not(.fmt) .kd-extra button{min-height:50px;font-size:16.5px;padding:0 12px}
 .kiosk.modal .k-detail:not(.fmt) .kd-extra button em{font-size:15px}
 }
+/* v116: il nome dell'ingrediente non si spezza mai a metà parola; se lo spazio è poco i pulsanti vanno sotto */
+.kd-ing{flex-wrap:wrap}
+.kd-ing>span{flex:1 1 104px;min-width:min-content;overflow-wrap:break-word;word-break:normal}
+.kd-ing .kd-tri{max-width:100%}
+@media (max-width:900px){.k-detail .kd-extra{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:1240px){.k-detail .kd-foot .k-go{font-size:18px;padding:0 12px;gap:8px}}
+@media (min-width:901px) and (max-width:980px){.k-detail .kd-foot .k-go{font-size:16px}}
+@media (max-width:480px){.k-detail .kd-tri{width:100%}.k-detail .kd-tri button{flex:1 1 0;min-width:0;padding:0 4px;font-size:15px}.k-detail .kd-foot .k-go{font-size:16px;padding:0 10px;gap:6px}.k-detail .kd-extra button:not(.kd-more){font-size:15.5px;padding:0 8px;gap:4px}.k-detail .kd-extra button .xl{gap:4px;overflow-wrap:break-word}.k-detail .kd-extra button em{font-size:14px}}
 </style>
 </head>
 <body>
@@ -2227,7 +2236,7 @@ body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 115</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 116</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -4647,7 +4656,7 @@ window.PLForno = (function(){
     if ($('caSt').dataset.h !== stHtml){ $('caSt').innerHTML = stHtml; $('caSt').dataset.h = stHtml; }
     /* colonna degli orari */
     const vis = groups.map(g => Object.assign({}, g, { lf: g.list.filter(o => cMatch(o) && okSt(o)) }));
-    const slHtml = '<button type="button" class="sl sl-all" data-csl="" aria-pressed="' + (!caSel) + '"><span class="sl-t">Tutti</span><span class="sl-m"><b>' + vis.reduce((t, g) => t + g.lf.length, 0) + ' ordini</b><i> · </i>tutti gli orari</span></button>' +
+    const slHtml = '<button type="button" class="sl sl-all" data-csl="" aria-pressed="' + (!caSel) + '"><span class="sl-t">Tutti</span><span class="sl-m"><b>' + vis.reduce((t, g) => t + g.lf.length, 0) + (vis.reduce((t, g) => t + g.lf.length, 0) === 1 ? ' ordine</b>' : ' ordini</b>') + '<i> · </i>tutti gli orari</span></button>' +
       vis.filter(g => g.lf.length || g.k === caSel).map(g => {
         const c = { pren: 0, work: 0, ready: 0, att: 0 }; g.lf.forEach(o => c[tbState(o, L)]++);
         const pz = g.lf.reduce((t, o) => t + pizzeOf(o), 0), eu = g.lf.reduce((t, o) => t + (Number(o.total) || 0), 0);
@@ -7990,7 +7999,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 115;
+  const APPVER = 116;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -8391,7 +8400,7 @@ window.PLForno = (function(){
   const fitSoon = () => { if (!fitRaf && ($('toasts').firstElementChild || $('caSide').classList.contains('rsv'))) fitRaf = requestAnimationFrame(fitToasts); };
   try { new MutationObserver(fitSoon).observe($('caDet'), { childList: true }); new MutationObserver(fitSoon).observe($('toasts'), { childList: true }); } catch(e){}
   $('toasts').addEventListener('click', e => { const t = e.target.closest('.toast'); if (t && $('toasts').classList.contains('tight') && !e.target.closest('button,a')) t.classList.toggle('open'); });
-  window.addEventListener('resize', fitSoon); $('cqTabs').addEventListener('click', fitSoon); window.addEventListener('hashchange', () => setTimeout(fitSoon, 60));
+  window.addEventListener('resize', fitSoon); try { new ResizeObserver(fitSoon).observe($('caSide')); } catch(e){} $('cqTabs').addEventListener('click', fitSoon); window.addEventListener('hashchange', () => setTimeout(fitSoon, 60));
   function sysNotify(title, body){ try { if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body }); } catch(e){} }
   function checkBookings(){
     if (!cassaOn) return;
