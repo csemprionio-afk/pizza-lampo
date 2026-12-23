@@ -683,6 +683,8 @@ body[data-pv="tv"] .toasts,body[data-pv="chiosco"] .toasts{display:none}
 .sync{font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
 .sync.on{color:var(--ok);border-color:var(--ok)}
 .sync.err{color:var(--warn);border-color:var(--warn)}
+/* v112: collegamento con il sito sempre visibile */
+.web-badge{font:inherit;font-weight:700;background:none;color:inherit;cursor:default}.web-badge.sync.on{color:var(--ok)}.web-badge.sync.err{color:#fff;background:#C62828;border-color:#C62828;cursor:pointer;min-height:32px;padding:4px 12px}
 .feedback{margin:0;min-height:1.45em;font-size:14px;color:var(--muted)}
 .feedback.ok{color:var(--ok)} .feedback.warn{color:var(--warn)}
 .q-title{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
@@ -2077,7 +2079,7 @@ body.ca-on #caAtt #qAttBox{margin:0}
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><span class="sync">versione 111</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 112</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -7683,7 +7685,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 111;
+  const APPVER = 112;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -8741,6 +8743,8 @@ window.PLForno = (function(){
     const fatti = new Set(), statoInviato = new Map();
     let unsubAnn = null;
     let unsub = null, pubSig = '', pubAt = 0, lockOk = false, lockAt = 0, timer = null;
+    /* v112: pubOkAt = ultima volta che gli orari sono davvero arrivati al sito; altro = cosa sta pubblicando un altro PC */
+    let pubOkAt = 0, pubErr = '', altro = null, veloce = null, firmaPrima = '', sveglia = null;
 
     /* casella nelle impostazioni (vale solo per questo dispositivo) */
     const box = $('setWeb');
@@ -8780,17 +8784,17 @@ window.PLForno = (function(){
       return { d: d0, s: out };
     }
     function pubblica(forza){
-      if (!cloud.db) return;
+      if (!cloud.db || (ricevo() && !(cloud.ready && lockOk))) return;   /* v112: mai orari calcolati prima di aver letto tutti gli ordini, e mai da un secondo dispositivo (prima scriveva «chiuso» al sito) */
       const d0 = startOfDay(Date.now()), d1 = startOfDay(d0 + 36 * 3600000);
       let dati;
       try {
         dati = { v: 2, aperto: ricevo() && lockOk, slot: fornoCfgRaw().slot || 15, menu: menuPub(), ex: extraPub(), diet: dietPub(), less: lessOn() ? 1 : 0, giorni: ricevo() && lockOk ? [giornoPub(d0), giornoPub(d1)] : [] };
       } catch(e){ console.warn('pub/sito', e); return; }
       const sig = JSON.stringify(dati);
-      /* scrive solo se qualcosa è cambiato (al massimo ogni 20 s) e comunque ogni 5 minuti per dire «la cassa è accesa» */
-      if (!forza && ((sig === pubSig && Date.now() - pubAt < 5 * 60000) || Date.now() - pubAt < 20000)) return;
+      /* scrive solo se qualcosa è cambiato (al massimo ogni 4 s) e comunque ogni 5 minuti per dire «la cassa è accesa» */
+      if (!forza && ((sig === pubSig && Date.now() - pubAt < 5 * 60000) || Date.now() - pubAt < 4000)) return;
       pubSig = sig; pubAt = Date.now(); dati.at = Date.now();
-      cloud.db.doc('pub/sito').set(dati).catch(e => console.warn('pub/sito', e));
+      cloud.db.doc('pub/sito').set(dati).then(() => { pubOkAt = Date.now(); pubErr = ''; segnale(); }, e => { console.warn('pub/sito', e); pubErr = (e && e.message) || 'errore'; pubSig = ''; segnale(); });
     }
 
     /* un solo PC riceve gli ordini: «lucchetto» con battito ogni minuto */
@@ -8806,7 +8810,14 @@ window.PLForno = (function(){
       } catch(e){ console.warn('pl/web', e); }
     }
 
-    function rispondi(id, patch){ return cloud.db.doc('webOrders/' + id).update(Object.assign({ aggiornato: Date.now() }, patch)).catch(e => console.warn('webOrders', e)); }
+    /* v112: se la risposta al cliente non parte (internet che salta) si riprova da sola */
+    function rispondi(id, patch, prova){
+      return cloud.db.doc('webOrders/' + id).update(Object.assign({ aggiornato: Date.now() }, patch)).catch(e => {
+        console.warn('webOrders', e);
+        if (e && e.code === 'not_found') return;
+        if ((prova || 0) < 6) setTimeout(() => rispondi(id, patch, (prova || 0) + 1), 3000 * Math.pow(2, prova || 0));
+      });
+    }
     function primoLibero(items, d0){
       const b = d0 === startOfDay(Date.now()) ? fornoBase() : fornoBase(d0 + 60000), min = Date.now() + ANTICIPO * 60000;
       for (let j = Math.max(0, b.cur); j < b.slots.length; j++){
@@ -8874,10 +8885,85 @@ window.PLForno = (function(){
       try { toast('Ordine dal sito ' + labOf(o), nome + ' · ritiro ' + dueLabel(due) + ' · ' + eur(o.total) + ' da pagare al ritiro.'); } catch(e){}
     }
 
+    /* v112: gli ordini dal sito si controllano UNO ALLA VOLTA. Se ne arrivano più d'uno insieme (o la cassa si riapre con
+       ordini in attesa), il successivo aspetta che quello appena accettato sia nella lista: il forno è sempre quello vero.
+       Se la cassa non è ancora pronta (ordini da leggere, altro PC attivo) l'ordine resta in coda e non si perde. */
+    const coda = new Map(); let codaOn = false;
+    const pronta = () => ricevo() && lockOk && cloud.ready && !!cloud.db;
+    function accoda(id, dati){ if (fatti.has(id)) return; coda.set(id, dati); avanti(); }
+    async function avanti(){
+      if (codaOn) return;
+      codaOn = true;
+      try {
+        while (coda.size && pronta()){
+          const [id, visto] = coda.entries().next().value;
+          let dati = visto;
+          try {   /* si rilegge l'ordine un attimo prima: potrebbe essere già gestito o annullato */
+            const s = await Promise.race([cloud.db.doc('webOrders/' + id).get(), new Promise((ok, no) => setTimeout(() => no('lento'), 4000))]);
+            dati = s.exists ? plain(s.data()) : null;
+          } catch(e){}
+          if (!pronta()) break;
+          coda.delete(id);
+          if (!dati || dati.stato !== 'nuovo') continue;
+          flMemo = null;
+          try { controlla(id, dati); } catch(e){ console.warn('ordine dal sito', e); }
+          for (let g = 0; g < 80 && statoInviato.get(id) === 'accettato' && !state.orders.some(o => o.web === id); g++) await new Promise(ok => setTimeout(ok, 25));
+          flMemo = null;
+        }
+      } finally { codaOn = false; }
+    }
+    let annulli = [];
+    function guardaAnnulli(){ if (pronta()) annulli.forEach(([id, d]) => { try { annullaDalSito(id, d); } catch(e){ console.warn('annullo dal sito', e); } }); }
+    /* v112: ogni 2 secondi guarda se è cambiato qualcosa (ordini di banco, telefono, chiosco e sito, squadra o ritardo del forno):
+       se sì aggiorna subito il sito e i clienti, senza aspettare il giro dei 15 secondi */
+    function firma(){
+      const da = startOfDay(Date.now());
+      return JSON.stringify([(state.orders || []).filter(o => o && ((o.due || 0) >= da || (o.at || 0) >= da)).map(o => [o.id, o.status, o.due || 0, o.started ? 1 : 0, o.total, (o.items || []).length]), state.forno && state.forno[dayKey(Date.now())]]);
+    }
+    function guarda(){
+      if (!pronta()) return;
+      const f = firma();
+      if (f !== firmaPrima){ if (Date.now() - pubAt >= 4000) firmaPrima = f; flMemo = null; specchia(); pubblica(false); }
+      if (coda.size) avanti();
+    }
+    /* v112: scritta sempre visibile in alto: il collegamento con il sito c'è o non c'è */
+    function segnale(){
+      const el = $('webBadge'); if (!el) return;
+      if (window.PL_CLOUD !== 'firebase' || !cloud.db){ el.hidden = true; return; }
+      let ok = false, t = '';
+      const vivo = altro && altro.aperto && Date.now() - (+altro.at || 0) < 7 * 60000;
+      if (ricevo() && lockOk){
+        ok = !pubErr && pubOkAt && Date.now() - pubOkAt < 7 * 60000;
+        t = ok ? 'Sito collegato · forno inviato alle ' + hhmm(pubOkAt) : pubErr ? 'Sito NON collegato · riprovo da solo' : 'Sito: collegamento in corso…';
+      } else if (vivo){ ok = true; t = 'Sito collegato (da un altro PC)'; }
+      else t = ricevo() ? 'Sito: collegamento in corso…' : 'Sito NON collegato · tocca per attivare';
+      const c = 'sync web-badge' + (ok ? ' on' : /in corso/.test(t) ? '' : ' err');
+      el.hidden = false; if (el.className !== c) el.className = c; if (el.textContent !== t) el.textContent = t;
+    }
+    if ($('webBadge')) $('webBadge').addEventListener('click', () => {
+      if (ricevo() || !box || !/tocca per attivare/.test($('webBadge').textContent)) return;
+      if (!confirm('Collegare il sito a QUESTO dispositivo?\n\nFallo solo sul PC della cassa: riceverà gli ordini del sito e invierà gli orari liberi del forno.')) return;
+      box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    setInterval(segnale, 5000);
+    (function ascoltaAltro(){
+      if (window.PL_CLOUD !== 'firebase') return;
+      if (!cloud.db){ setTimeout(ascoltaAltro, 3000); return; }
+      subscribe(() => cloud.db.doc('pub/sito'), s => { const d = s.exists ? plain(s.data()) : null; altro = d ? { aperto: !!d.aperto, at: +d.at || 0 } : null; segnale(); }, () => {});
+    })();
+    /* v112: mentre riceve gli ordini dal sito lo schermo del PC non va in sospensione (altrimenti il sito risulterebbe chiuso) */
+    async function sveglio(){
+      if (!ricevo() || document.hidden || sveglia || !navigator.wakeLock) return;
+      try { sveglia = await navigator.wakeLock.request('screen'); sveglia.addEventListener('release', () => { sveglia = null; }); } catch(e){}
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && timer){ sveglio(); giro(); } });
+    window.addEventListener('online', () => { if (timer) setTimeout(giro, 1500); });
+
     /* lo stato dell'ordine in cassa torna al cliente sul sito */
     function specchia(){
+      if (!cloud.ready) return;   /* v112: mai stati vecchi al cliente */
       (state.orders || []).forEach(o => {
-        if (!o.web) return;
+        if (!o.web || (o.due || o.at || 0) < Date.now() - 36 * 3600000) return;
         const st = o.status === 'annullato' ? 'annullato' : o.status === 'ritirato' ? 'ritirato' : o.status === 'pronto' ? 'pronto' : o.started ? 'in_forno' : 'accettato';
         const due = o.due || 0, k = st + '|' + due + '|' + o.total;
         if (statoInviato.get(o.web) === k) return;
@@ -8910,30 +8996,31 @@ window.PLForno = (function(){
       if (Date.now() - lockAt > 60000 || !lockOk) prendiLucchetto().then(() => pubblica(false));
       else pubblica(false);
       if (lockOk) specchia();
+      avanti(); guardaAnnulli(); sveglio(); segnale();
     }
     function avvia(){
       if (!ricevo() || window.PL_CLOUD !== 'firebase'){ return; }
-      if (!cloud.db){ setTimeout(avvia, 3000); return; }
+      if (!cloud.db || !cloud.ready){ segnale(); setTimeout(avvia, cloud.db ? 700 : 3000); return; }
       if (timer) return;
       prendiLucchetto().then(() => {
         pubblica(true);
         if (!unsub) unsub = subscribe(() => cloud.db.collection('webOrders').where('stato', '==', 'nuovo').limit(50), snap => {
-          if (!ricevo() || !lockOk) return;
-          snap.docs.forEach(d => { try { controlla(d.id, plain(d.data())); } catch(e){ console.warn('ordine dal sito', e); } });
+          coda.clear();   /* la lista che arriva è sempre completa: chi non c'è più è già stato gestito */
+          snap.docs.forEach(d => accoda(d.id, plain(d.data())));
         });
         if (!unsubAnn) unsubAnn = subscribe(() => cloud.db.collection('webOrders').where('stato', '==', 'accettato').limit(100), snap => {
-          if (!ricevo() || !lockOk) return;
-          snap.docs.forEach(d => { try { annullaDalSito(d.id, plain(d.data())); } catch(e){ console.warn('annullo dal sito', e); } });
+          annulli = snap.docs.map(d => [d.id, plain(d.data())]); guardaAnnulli();
         });
       });
-      timer = setInterval(giro, 15000);
+      timer = setInterval(giro, 15000); clearInterval(veloce); veloce = setInterval(guarda, 2000); sveglio();
     }
     function ferma(chiudi){
-      clearInterval(timer); timer = null;
+      clearInterval(timer); timer = null; clearInterval(veloce); veloce = null; coda.clear(); firmaPrima = '';
+      if (sveglia){ try { sveglia.release(); } catch(e){} sveglia = null; }
       if (unsub){ try { unsub(); } catch(e){} unsub = null; }
       if (unsubAnn){ try { unsubAnn(); } catch(e){} unsubAnn = null; }
       if (chiudi && cloud.db && lockOk){ lockOk = false; pubblica(true); cloud.db.doc('pl/web').set({ dev: '', at: 0 }).catch(() => {}); }
-      lockOk = false;
+      lockOk = false; segnale();
     }
     setTimeout(avvia, 4000);
   })();
