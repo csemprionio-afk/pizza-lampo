@@ -538,7 +538,7 @@ html.vkb-on body{padding-bottom:var(--vkb-h,300px)}
 .fl-leg-ic .ic,.fd-meters .ic,.fl-hint .ic{width:1em;height:1em;vertical-align:-.15em;margin-right:3px}
 .fd-new button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .k-badge .ic,.wn-tag .ic,.tag.nov .ic{width:.95em;height:.95em}
-.me-create .ic,#meCreatePizza .ic,#meCreateFry .ic{width:1.1em;height:1.1em;margin-right:6px}
+.me-create .ic,#meCreatePizza .ic,#meCreateFry .ic,#meCreateSweet .ic{width:1.1em;height:1.1em;margin-right:6px}
 .del-later{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#8A5A00;background:#FFF4D6;border-radius:6px;padding:2px 8px;font-size:13px}
 .del-later .ic{width:1em;height:1em}
 .fl-add .ic,.fl-del .ic{width:1em;height:1em;margin-right:4px;vertical-align:-.15em}
@@ -1669,6 +1669,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .me-prev.big svg{animation:spin 30s linear infinite}
 .me-build{border:2px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
 .me-build[hidden]{display:none}
+.me-build>.check[hidden]{display:none}
 .me-build-h{margin:0;font-weight:800;font-size:15px}
 .me-ings{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .me-ings:empty::before{content:"Nessun ingrediente: toccane qualcuno qui sotto";color:var(--muted);font-size:13px;padding:6px}
@@ -2226,7 +2227,7 @@ body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 114</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 115</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -2709,7 +2710,7 @@ body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6
   <!-- MENU -->
   <section class="menued" aria-label="Gestione menu" data-mt="prod">
     <div class="me-wrap">
-      <div class="st-head"><h2>Menu</h2><button class="ghost" id="regBtn" style="padding:0 14px">Registro allergeni da stampare</button><button class="ghost" id="meAdd" style="padding:0 14px">+ Aggiungi prodotto</button><button class="ghost" id="meCreatePizza" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 11h.01M11 15h.01M16 16h.01M2 16l20 6-6-20A20 20 0 0 0 2 16"/><path d="M5.71 17.11a17.04 17.04 0 0 1 11.4-11.4"/></svg>Nuova pizza nel menu</button><button class="ghost" id="meCreateFry" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.86 6.78l-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>Nuovo fritto</button><button class="btn-new alt me-create" id="meCreate"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12zM19 3v4M17 5h4"/></svg>Crea una novità</button></div>
+      <div class="st-head"><h2>Menu</h2><button class="ghost" id="regBtn" style="padding:0 14px">Registro allergeni da stampare</button><button class="ghost" id="meAdd" style="padding:0 14px">+ Aggiungi prodotto</button><button class="ghost" id="meCreatePizza" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 11h.01M11 15h.01M16 16h.01M2 16l20 6-6-20A20 20 0 0 0 2 16"/><path d="M5.71 17.11a17.04 17.04 0 0 1 11.4-11.4"/></svg>Nuova pizza nel menu</button><button class="ghost" id="meCreateFry" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M4 8l16-4M8.86 6.78l-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg>Nuovo fritto</button><button class="ghost" id="meCreateSweet" style="padding:0 14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.500 2 4 2 2.500-2 4-2 2.500 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></svg>Nuovo dolce</button><button class="btn-new alt me-create" id="meCreate"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-1.94L8 4l1.94 6.06L16 12zM19 3v4M17 5h4"/></svg>Crea una novità</button></div>
       <div class="me-tabs" id="meTabs" role="tablist"><button type="button" data-mt="prod" aria-pressed="true">Prodotti del menu</button><button type="button" data-mt="ing" aria-pressed="false">Ingredienti extra <small id="meTabIngN"></small></button><button type="button" data-mt="var" aria-pressed="false">Varianti delle pizze</button></div>
       <div class="me-search mt-prod"><input type="search" id="meSearch" placeholder="Cerca nel menu: nome o ingrediente (es. salsiccia)…" autocomplete="off" aria-label="Cerca nel menu"></div>
       <p class="note mt-prod">Le modifiche compaiono subito sul chiosco. Fritti, bevande, pizze famiglia e al metro hanno prezzi di esempio, segnati «da verificare»: correggili con «Modifica». Per una pizza nuova: «Nuova pizza nel menu» (va nella categoria che scegli) oppure «Crea una novità» (in evidenza sul chiosco).</p>
@@ -2838,12 +2839,13 @@ body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6
       <label class="field">Ingredienti o descrizione<input type="text" id="meIng" maxlength="200" autocomplete="off"></label>
       <!-- Creatore di pizze: si tocca un ingrediente e il disegno si aggiorna -->
       <div class="me-build" id="meBuild" hidden>
-        <p class="me-build-h">Crea la pizza: tocca gli ingredienti</p>
+        <label class="check" id="meCupRow" hidden><input type="checkbox" id="meCup"> <span><b>Dolce già pronto, al piatto o in coppetta</b> <span class="note">(tiramisù, panna cotta…): non va nel forno e non si conta tra le pizze</span></span></label>
+        <p class="me-build-h" id="meBuildH">Crea la pizza: tocca gli ingredienti</p>
         <div class="me-ings" id="meIngs"></div>
         <input type="search" class="me-palq" id="mePalQ" placeholder="Cerca un ingrediente nella tavolozza…" autocomplete="off" aria-label="Cerca un ingrediente">
         <div class="me-pal" id="mePal"></div>
         <div class="me-newing"><input type="text" id="meNewIng" placeholder="Nuovo ingrediente, es. Crema di zucca" maxlength="40" autocomplete="off"><button type="button" class="ghost" id="meNewIngBtn">+ Crea ingrediente</button></div>
-        <label class="check me-newex"><input type="checkbox" id="meNewEx"> <span>Mettilo anche tra gli <b>ingredienti extra</b> del chiosco (si può aggiungere a tutte le pizze, 1 €)</span></label>
+        <label class="check me-newex" id="meNewExRow"><input type="checkbox" id="meNewEx"> <span>Mettilo anche tra gli <b>ingredienti extra</b> del chiosco (si può aggiungere a tutte le pizze, 1 €)</span></label>
         <div class="me-sugg" id="meSugg"></div>
       </div>
       <div class="me-forno" id="meForno" hidden>
@@ -3417,8 +3419,41 @@ window.PLForno = (function(){
     [/tartufo|tartufata/, 'tartufo', 18], [/parmigiano|pecorino/, 'scaglia', 16], [/rucola/, 'rucola', 16],
     [/basilico/, 'basilico', 6], [/origano/, 'origano', 40], [/\bpepe\b/, 'pepe', 40]
   ];
+  /* v115: ingredienti dolci (usati solo nei dolci) */
+  const SW_T = {
+    fragola: () => '<path d="M0 8 Q-8 1 -6 -4 Q0 -8 6 -4 Q8 1 0 8Z" fill="#D8232F"/><path d="M-5 -4 Q0 -9 5 -4 Q0 -2 -5 -4Z" fill="#4D8E2E"/><circle cx="-2" cy="0" r=".7" fill="#FFE08A"/><circle cx="2" cy="1" r=".7" fill="#FFE08A"/><circle cy="4" r=".7" fill="#FFE08A"/>',
+    banana: () => '<circle r="6" fill="#F8EBB4" stroke="#E3C558" stroke-width="1.2"/><circle cx="-1.2" r=".7" fill="#8C6A3A"/><circle cx="1.2" cy="1" r=".7" fill="#8C6A3A"/><circle cy="-1.4" r=".7" fill="#8C6A3A"/>',
+    bosco: r => '<circle r="3.6" fill="' + (r() < .5 ? '#3C3F8F' : '#A3183F') + '"/><circle cx="-1" cy="-1" r="1" fill="#FFFFFF" opacity=".45"/>',
+    ananas: () => '<path d="M-6 4 L0 -7 L6 4 Q0 7 -6 4Z" fill="#F5CF3D" stroke="#C99A1E" stroke-width="1"/>',
+    cocco: () => '<rect x="-4" y="-1" width="8" height="2" rx="1" fill="#FFFFFF" stroke="#E6DFD0" stroke-width=".5"/>',
+    scagliac: () => '<path d="M-5 -1.500 L4 -2.500 L5 1 L-4 2Z" fill="#3E1F10"/>',
+    panna: r => '<path d="' + blobPath(0, 0, 9, r, .35) + '" fill="#FFFFFF" stroke="#EDE6D8" stroke-width="1"/><circle r="3" fill="#F5EFE2"/>',
+    crema: r => '<path d="' + blobPath(0, 0, 8, r, .3) + '" fill="#F6E3A1" stroke="#E2C566" stroke-width=".8"/>',
+    biscotto: () => '<circle r="6" fill="#C98B4B" stroke="#9A6430" stroke-width="1"/><circle cx="-2" cy="-1" r=".9" fill="#7A4A20"/><circle cx="2" cy="1.500" r=".9" fill="#7A4A20"/><circle cx="1" cy="-2.500" r=".9" fill="#7A4A20"/>',
+    mandorla: () => '<path d="M0 -5 Q4 0 0 5 Q-4 0 0 -5Z" fill="#E9CFA0" stroke="#B58A4E" stroke-width=".8"/>',
+    meringa: () => '<path d="M-6 4 Q-7 -1 -2 -2 Q0 -8 2 -2 Q7 -1 6 4Z" fill="#FFFDF8" stroke="#E8DFCE" stroke-width="1"/>',
+    marm: r => '<path d="' + blobPath(0, 0, 9, r, .4) + '" fill="#A8162B" opacity=".85"/>',
+    cacao: () => '<circle r=".9" fill="#4A2512"/>', menta: () => '<path d="M0 -8 Q6 -2 0 8 Q-6 -2 0 -8Z" fill="#3F9A4E"/><path d="M0 -7 V7" stroke="#1F6C30" stroke-width=".8"/>'
+  };
+  const SW_TOP = [[/marmellata|confettura/, 'marm', 7], [/crema pasticcera|mascarpone/, 'crema', 8], [/fragol(?!.*marmellat)|fragole/, 'fragola', 8], [/banan/, 'banana', 8], [/frutti di bosco|mirtill|lampon|more\b/, 'bosco', 16], [/ananas/, 'ananas', 7], [/cocco/, 'cocco', 26], [/scaglie di cioccolat|gocce di cioccolat/, 'scagliac', 20], [/panna/, 'panna', 6], [/biscott|oreo|lotus|savoiard/, 'biscotto', 8], [/amarett/, 'biscotto', 8], [/mandorl/, 'mandorla', 16], [/mering/, 'meringa', 7], [/cacao|cannella|caffè/, 'cacao', 70], [/menta/, 'menta', 4]];
+  /* dolce in coppetta (tiramisù, panna cotta…) */
+  function cupInner(it){
+    const t = ((it.name || '') + ' ' + (it.ing || '')).toLowerCase(), r = rng(hash(it.name || 'dolce')), col = [];
+    if (/savoiard|biscott|amarett|pan di spagna|tiramis|cheesecake/.test(t)) col.push('#B98045');
+    if (/nutella|cioccolat(?!o bianco)|cacao|caff|tiramis/.test(t)) col.push('#5B2E16');
+    if (/pistacch/.test(t)) col.push('#9DB95A');
+    if (/fragol|frutti di bosco|lampon|marmellata/.test(t)) col.push('#C42338');
+    if (/limone|crema pasticcera/.test(t)) col.push('#F3D873');
+    col.push('#FBF3E0'); if (col.length < 3) col.unshift(col[0] === '#FBF3E0' ? '#EFD9B0' : '#FBF3E0');
+    const L = col.slice(-4), h = 108 / L.length; let g = '';
+    L.forEach((c, i) => { g += '<rect x="40" y="' + f1(158 - h * (i + 1)) + '" width="120" height="' + f1(h + 1) + '" fill="' + c + '"/>'; });
+    let s = '<ellipse cx="100" cy="176" rx="52" ry="9" fill="#000" opacity=".16"/><clipPath id="cup' + hash(it.name || 'd') + '"><path d="M48 50 H152 L138 150 Q136 160 126 160 H74 Q64 160 62 150Z"/></clipPath><g clip-path="url(#cup' + hash(it.name || 'd') + ')">' + g + '</g><path d="M48 50 H152 L138 150 Q136 160 126 160 H74 Q64 160 62 150Z" fill="#FFFFFF" fill-opacity=".12" stroke="#D9E2E8" stroke-width="4"/><path d="M60 60 L70 146" stroke="#FFFFFF" stroke-width="5" opacity=".5" stroke-linecap="round"/><ellipse cx="100" cy="50" rx="52" ry="13" fill="' + L[L.length - 1] + '" stroke="#E6DCC6" stroke-width="1.500"/>';
+    SW_TOP.forEach(([re, key]) => { if (!re.test(t) || key === 'crema' || key === 'marm') return; const k = key === 'cacao' ? 40 : key === 'cocco' ? 12 : 3; for (let i = 0; i < k; i++){ const a = r() * 6.28, d = Math.sqrt(r()); s += G(100 + Math.cos(a) * d * 42, 49 + Math.sin(a) * d * 9, r() * 360, SW_T[key](r)); } });
+    TOP.forEach(([re, key]) => { if (!/noce|nocciola|zucchero|pistacchio|kinder/.test(key) || !re.test(t)) return; for (let i = 0; i < 9; i++){ const a = r() * 6.28, d = Math.sqrt(r()); s += G(100 + Math.cos(a) * d * 42, 49 + Math.sin(a) * d * 9, r() * 360, T[key](r)); } });
+    return s;
+  }
   const drizzle = (c, r) => { let s = ''; for (let k = 0; k < 2; k++){ const y = 70 + k * 40 + r() * 10; s += '<path d="M48 ' + f1(y) + ' Q78 ' + f1(y - 25) + ' 100 ' + f1(y + 8) + ' T152 ' + f1(y + 4) + '" stroke="' + c + '" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>'; } return s; };
-  function pizzaInner(name, ingText){
+  function pizzaInner(name, ingText, sweet){
     const ing = ((ingText || '') + ' ' + (name || '')).toLowerCase();
     const r = rng(hash(name || 'pizza'));
     const pos = R => { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * R; return [100 + Math.cos(a) * d, 100 + Math.sin(a) * d]; };
@@ -3429,7 +3464,8 @@ window.PLForno = (function(){
     const bufala = /bufala/.test(ing);
     const white = cheese || bufala || /ricotta|stracciatella|burrata|crema/.test(ing);
     const choc = !sauce && !white && /nutella/.test(ing);
-    s += '<path d="' + blobPath(100, 100, 81, r, .07) + '" fill="' + (sauce ? 'url(#pzSauce)' : white ? 'url(#pzWhite)' : choc ? '#5B2E16' : 'url(#pzDough)') + '"/>';
+    const swB = !sweet || choc ? '' : /nutella|gianduia|crema al cioccolato(?! bianco)/.test(ing) ? '#5B2E16' : /crema di pistacchio/.test(ing) ? '#A9BE68' : /crema/.test(ing) ? '#F7EBCB' : '';
+    s += '<path d="' + blobPath(100, 100, 81, r, .07) + '" fill="' + (swB ? swB : sauce ? 'url(#pzSauce)' : white ? 'url(#pzWhite)' : choc ? '#5B2E16' : 'url(#pzDough)') + '"/>';
     if (choc) for (let i = 0; i < 5; i++){ const [x, y] = pos(50); s += '<ellipse cx="' + f1(x) + '" cy="' + f1(y) + '" rx="' + f1(8 + r() * 9) + '" ry="' + f1(3 + r() * 3) + '" fill="#7A4220" opacity=".55"/>'; }
     if (!sauce && !white && !choc){
       for (let i = 0; i < 4; i++){ const [x, y] = pos(55); s += '<ellipse cx="' + f1(x) + '" cy="' + f1(y) + '" rx="' + f1(8 + r() * 10) + '" ry="' + f1(4 + r() * 4) + '" fill="#FFF7DA" opacity=".28"/>'; }
@@ -3438,6 +3474,11 @@ window.PLForno = (function(){
     if (cheese) for (let i = 0; i < 10; i++){ const [x, y] = pos(60); s += '<path d="' + blobPath(x, y, 12 + r() * 6, r, .5) + '" fill="url(#pzCheese)"/>'; }
     if (bufala) for (let i = 0; i < 6; i++){ const [x, y] = pos(55); s += '<path d="' + blobPath(x, y, 14 + r() * 4, r, .35) + '" fill="#FFFFFF" stroke="#EFE6D2" stroke-width="1"/>'; }
     TOP.forEach(([re, key, n]) => { if (!re.test(ing)) return; for (let i = 0; i < n; i++){ const [x, y] = pos(key === 'origano' || key === 'pepe' || key === 'prezzemolo' || key === 'zucchero' || key === 'nocciola' ? 72 : 64); s += G(x, y, r() * 360, T[key](r)); } });
+    if (sweet){
+      SW_TOP.forEach(([re, key, n]) => { if (!re.test(ing)) return; for (let i = 0; i < n; i++){ const [x, y] = pos(62); s += G(x, y, r() * 360, SW_T[key](r)); } });
+      String(ingText || '').split(',').forEach(x => { const k = x.trim().toLowerCase(); if (!k || /nutella|crema/.test(k) || TOP.some(([re]) => re.test(k)) || SW_TOP.some(([re]) => re.test(k))) return; const col = ['#E8A33A', '#C0392B', '#8E44AD', '#D35400', '#E06C9F'][hash(k) % 5]; for (let i = 0; i < 9; i++){ const [px, py] = pos(62); s += G(px, py, r() * 360, '<path d="' + blobPath(0, 0, 4.6, r) + '" fill="' + col + '" stroke="rgba(0,0,0,.18)" stroke-width=".8"/>'); } });
+      if (/caramell/.test(ing)) s += drizzle('#C77A1E', r);
+    }
     /* ingredienti creati dal titolare (Menu → Crea una pizza): un disegno generico ma colorato, sempre uguale per lo stesso ingrediente */
     const mine = (typeof state !== 'undefined' && state && state.ingLib) || [];
     if (mine.length && ingText){
@@ -3453,7 +3494,7 @@ window.PLForno = (function(){
     if (/uovo/.test(ing)) s += '<path d="' + blobPath(100, 100, 18, r, .3) + '" fill="#FFFDF6"/><circle cx="100" cy="100" r="7" fill="#F2A51A"/><circle cx="98" cy="98" r="2" fill="#F8C960"/>';
     if (/burrata/.test(ing)) s += '<path d="' + blobPath(100, 100, 20, r, .25) + '" fill="url(#pzCheese)"/><path d="' + blobPath(100, 100, 11, r, .3) + '" fill="#FFFFFF" opacity=".85"/>';
     if (/miele/.test(ing)) s += drizzle('#E39A1C', r);
-    if (/crema di pistacchio/.test(ing)) s += drizzle('#7FA83A', r);
+    if (/crema di pistacchio/.test(ing)) s += drizzle(swB === '#A9BE68' ? '#7FA83A' : '#8DB44A', r);
     if (/crema di pecorino/.test(ing)) s += drizzle('#F6EBC8', r);
     if (/salsa rosa/.test(ing)) s += drizzle('#F09A8E', r);
     if (/glassa|aceto balsamico/.test(ing)) s += drizzle('#3B1D12', r);
@@ -3849,7 +3890,7 @@ window.PLForno = (function(){
   const ALLERGENI = ['Glutine', 'Crostacei', 'Uova', 'Pesce', 'Arachidi', 'Soia', 'Latte', 'Frutta a guscio', 'Sedano', 'Senape', 'Sesamo', 'Solfiti', 'Lupini', 'Molluschi'];
   function deriveAll(it){
     const t = ((it.name || '') + ' ' + (it.ing || '')).toLowerCase(), k = kindOf(it), set = new Set();
-    if (k === 'pizza' || k === 'formato') set.add(1);
+    if ((k === 'pizza' && !it.cup) || k === 'formato') set.add(1);
     if (k === 'fritto' && !/patatine/.test(t)) set.add(1);
     if (/birra/.test(t)) set.add(1);
     if (/mozzarell|fiordilatte|fior di latte|bufala|burrata|stracciatella|ricotta|parmigiano|pecorino|gorgonzola|taleggio|formagg/.test(t)) set.add(7);
@@ -3859,6 +3900,13 @@ window.PLForno = (function(){
     if (/gamber|scamp|crostace/.test(t)) set.add(2);
     if (/pistacchi|noci|nocciol|mandorl|anacard/.test(t)) set.add(8);
     if (/cozze|vongole|molluschi|calamar|polpo/.test(t)) set.add(14);
+    if (/nutella|kinder|gianduia/.test(t)) [6, 7, 8].forEach(a => set.add(a));
+    if (/kinder|\bbiscott[oi]\b(?!.*prosciutto)|savoiard|wafer|cialda|pan di spagna|oreo|lotus|brownie|cheesecake/.test(t) && !/gran biscotto/.test(t)) set.add(1);
+    if (/cioccolat/.test(t)) [6, 7].forEach(a => set.add(a));
+    if (/\bpanna\b|mascarpone|crema pasticcera|caramello|latte condensato|yogurt|tiramis|cheesecake/.test(t)) set.add(7);
+    if (/crema pasticcera|savoiard|mering|amarett|tiramis|pan di spagna/.test(t)) set.add(3);
+    if (/amarett|torrone/.test(t)) set.add(8);
+    if (/tiramis/.test(t)) set.add(1);
     if (/sedano/.test(t)) set.add(9);
     if (/senape/.test(t)) set.add(10);
     if (/sesamo/.test(t)) set.add(11);
@@ -3913,7 +3961,10 @@ window.PLForno = (function(){
     state.menu = menu;
     return added;
   }
-  function ensureAllergens(menu){ (menu || []).forEach(m => { if (!Array.isArray(m.all)){ m.all = deriveAll(m); m.allEx = true; } }); }
+  function ensureAllergens(menu){ (menu || []).forEach(m => { if (!Array.isArray(m.all)){ m.all = deriveAll(m); m.allEx = true; }
+    /* v115: Nutella e Kinder contengono sempre soia, latte e nocciole (Kinder Bueno anche glutine): nei menu già salvati si aggiungono se mancano */
+    const t = ((m.name || '') + ' ' + (m.ing || '')).toLowerCase();
+    if (/nutella|kinder/.test(t)) m.all = [...new Set(m.all.concat(/kinder/.test(t) ? [1, 6, 7, 8] : [6, 7, 8]))].sort((a, b) => a - b); }); }
   const extraAll = name => deriveAll({ name, ing: '', cat: 'bevande' });
   const algBadges = arr => (arr || []).map(a => '<span class="alg" title="' + ALLERGENI[a - 1] + '">' + a + '</span>').join('');
   const algNames = arr => (arr || []).map(a => ALLERGENI[a - 1]).join(', ');
@@ -4001,7 +4052,7 @@ window.PLForno = (function(){
   }
   const RECENT = 14 * 3600000;
   const live = o => (o.at >= (state.resetAt || 0) || (o.due && o.due >= (state.resetAt || 0))) && (o.at >= Date.now() - RECENT || (o.due && o.due >= Date.now() - RECENT));
-  const pizzeOf = o => (o.items || []).filter(i => (i.g || 'pizze') === 'pizze').reduce((s, i) => s + i.q, 0);
+  const pizzeOf = o => (o.items || []).filter(i => (i.g || 'pizze') === 'pizze' && !i.cup).reduce((s, i) => s + i.q, 0);
   /* vecchi ordini di esempio (d24…d27). Prima si controllava «l'id inizia per d», ma anche gli ordini veri
      iniziano per d in circa 1 finestra su 36: sparivano da statistiche e chiusura cassa. */
   const isDemo = o => /^d\d+$/.test(String(o && o.id));
@@ -4056,7 +4107,7 @@ window.PLForno = (function(){
   /* Disegno finale di un prodotto */
   const artCache = new Map(); let artGen = 0;
   artCache.clear = function(){ artGen++; return Map.prototype.clear.call(this); };   /* v69: sappiamo quando i disegni cambiano */
-  const motionOf = it => (kindOf(it) === 'bevanda' || (kindOf(it) === 'formato' && it.shape === 'metro')) ? 'float' : 'spin';
+  const motionOf = it => (it.cup || kindOf(it) === 'bevanda' || (kindOf(it) === 'formato' && it.shape === 'metro')) ? 'float' : 'spin';
   function defaultGusti(it){
     const list = it.shape === 'metro' ? ['Margherita', 'Diavola', 'Capricciosa', 'Pizza Lampo', 'Bufala', 'Funghi'] : ['Margherita', 'Diavola', 'Capricciosa', 'Funghi'];
     return list.filter(byName).slice(0, Math.min(it.gusti || 2, it.shape === 'metro' ? 6 : 2));
@@ -4172,7 +4223,7 @@ window.PLForno = (function(){
     const pu = it.img ? photoUrl(it.img) : '';
     if (pu) return '<img class="art-photo" src="' + esc(pu) + '" alt="" decoding="async">';
     const k0 = kindOf(it); if (k0 !== 'formato') gusti = null;
-    const key = [it.id, it.name, it.ing, it.cat, it.shape, it.gusti, (gusti || []).join('+')].join('|');
+    const key = [it.id, it.name, it.ing, it.cat, it.cup || '', it.shape, it.gusti, (gusti || []).join('+')].join('|');
     if (artCache.has(key)) return liteArt(it, artCache.get(key));
     const k = kindOf(it);
     let svg;
@@ -4181,7 +4232,7 @@ window.PLForno = (function(){
     else if (k === 'formato'){
       const gs = (gusti && gusti.length ? gusti : defaultGusti(it)).map(byName).filter(Boolean);
       svg = it.shape === 'metro' ? metroSvg(gs) : sectorSvg(gs);
-    } else svg = '<svg viewBox="0 0 200 200" aria-hidden="true">' + pizzaInner(it.name, it.ing) + '</svg>';
+    } else svg = '<svg viewBox="0 0 200 200" aria-hidden="true">' + (it.cup ? cupInner(it) : pizzaInner(it.name, it.ing, it.cat === 'dolci')) + '</svg>';
     artCache.set(key, svg);
     return liteArt(it, svg);
   }
@@ -5938,7 +5989,7 @@ window.PLForno = (function(){
   /* v83: il blocco vale solo al chiosco del cliente; alla cassa (banco e telefono) si può modificare tutto */
   const fixedHere = it => kMode === 'cliente' && fixedPizza(it);
   const fixedPizza = it => !!it && kindOf(it) === 'pizza' && (it.nomod === true || (it.nomod == null && FIX_RX.test(String(it.name || '').trim())));
-  const dietOk = it => it && (kindOf(it) === 'pizza' || kindOf(it) === 'formato');
+  const dietOk = it => it && !it.cup && (kindOf(it) === 'pizza' || kindOf(it) === 'formato');
   const ingsOf = it => kindOf(it) === 'pizza' ? (it.ing || '').split(',').map(s => s.trim()).filter(Boolean) : [];
   /* v75: nei formati (famiglia, metro, metà e metà) ogni gusto ha i suoi ingredienti: «Diavola › cipolla» */
   const GSEP = ' › ';
@@ -6014,7 +6065,17 @@ window.PLForno = (function(){
     el.__l = arr;
   }
   /* v114: ingredienti in evidenza e «altri». Quelli simili a uno già sulla pizza (es. Mozzarella di bufala sulla Margherita) prima sparivano: adesso si trovano negli «altri» */
-  function exSplit(own){
+  const SWEET_RX = /nutella|kinder|cioccolat|gianduia|pistacch|nocciol|mandorl|\bnoci\b|miele|marmellata|confettura|crema pasticcera|panna montata|mascarpone|ricotta|fragol|banan|frutti di bosco|mirtill|lampon|ananas|cocco|\bmela\b|\bpere?\b|biscott|amarett|savoiard|mering|caramell/;
+  /* v115: per un dolce si propongono solo gli ingredienti dolci che avete davvero: quelli dei dolci in menu e quelli dolci dell'elenco extra */
+  function sweetIngs(own){
+    const map = new Map(), off = new Set((state.extras || []).filter(e => e.off).map(e => norm(e.n)));
+    const add = x => { let t = String(x || '').trim().replace(/^(velo|pezzetti|pezzi) di /i, ''); if (!t || t.length > 40 || /zucchero|cannella|cacao|piccant|\bsale\b|\bolio\b/i.test(t)) return; const k = norm(t); if (map.has(k) || off.has(k) || own.some(o => o.includes(k))) return; map.set(k, t.charAt(0).toUpperCase() + t.slice(1)); };
+    (state.extras || []).filter(e => !e.off && SWEET_RX.test(norm(e.n))).forEach(e => add(e.n));
+    state.menu.forEach(m => { if (m.cat === 'dolci' && !m.off && !m.cup && m.ing && !/·/.test(m.ing)) String(m.ing).split(',').forEach(add); });
+    return [...map.values()].sort((a, b) => a.localeCompare(b, 'it', { sensitivity: 'base' }));
+  }
+  function exSplit(own, it){
+    if (it && it.cat === 'dolci') return { ev: [], altri: sweetIngs(own) };
     const free = (state.extras || []).filter(e => !e.more && !e.off && !own.includes(norm(e.n)));
     const sim = e => own.some(o => o.includes(norm(e.n)) || norm(e.n).includes(o));
     const by = (a, b) => a.localeCompare(b, 'it', { sensitivity: 'base' });
@@ -6047,7 +6108,7 @@ window.PLForno = (function(){
     $('kdBkWrap').hidden = !bk;
     const dA = lineAll({ id: it.id, gusti: bk ? bkGusti() : fmt ? detail.gusti : [], extra: bk ? [] : detail.extra });
     $('kdAlg').innerHTML = '<b>Allergeni:</b> ' + (dA.length ? dA.map(a => '<span class="alg">' + a + '</span>' + ALLERGENI[a - 1]).join(', ') : 'nessuno dei 14 principali') + '<small>Possibili tracce di tutti gli allergeni: chiedi al personale.</small>';
-    const ingr = kindOf(it) === 'pizza' && !fixedHere(it) ? (it.ing || '').split(',').map(s => s.trim()).filter(Boolean) : [];
+    const ingr = kindOf(it) === 'pizza' && !it.cup && !fixedHere(it) ? (it.ing || '').split(',').map(s => s.trim()).filter(Boolean) : [];
     const hasMilk = kindOf(it) === 'formato' || lineAll({ id: it.id, gusti: [], extra: [] }).includes(7);
     const dk = dietOk(it) ? Object.keys(DIET).filter(k => DIET[k].on() && (k !== 'sl' || hasMilk) && (k !== 'bb' || kindOf(it) === 'pizza')) : [];
     $('kdDietWrap').hidden = !dk.length;
@@ -6059,9 +6120,9 @@ window.PLForno = (function(){
     $('kdToltiWrap').hidden = !ingr.length;
     patchL($('kdTolti'), ingr.map(x => { const lv = detail.lv[x] == null ? 1 : detail.lv[x], at = ' data-ing="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-lv="0" aria-pressed="' + (lv === 0) + '"><span class="kt">' + ic('x') + 'Senza</span>' + (lessOf(x) ? '<em>−' + eur(lessOf(x)).replace('€ ', '€') + '</em>' : '') + '</button><button class="mid"' + at + ' data-lv="1" aria-pressed="' + (lv === 1) + '"><span class="kt">' + ic('check') + 'Normale</span></button><button class="dbl"' + at + ' data-lv="2" aria-pressed="' + (lv === 2) + '"><span class="kt">' + ic('plus') + 'Doppio</span><em>+' + eur(extraPrice(x)).replace('€ ', '€') + '</em></button></div></div>'; }));
     const own = ingr.map(norm);
-    const xs = exSplit(own), exOwn = xs.ev, others = xs.altri, chosen = n => detail.extra.some(x => !x.d && x.n === n);
+    const xs = exSplit(own, it), exOwn = xs.ev, others = xs.altri, chosen = n => detail.extra.some(x => !x.d && x.n === n);
     /* v114: «Nascondi» adesso chiude davvero; gli ingredienti già scelti restano sempre in vista */
-    const moreOn = detail.more == null ? others.some(chosen) : detail.more;
+    const moreOn = detail.more == null ? it.cat === 'dolci' || others.some(chosen) : detail.more;
     const xb = (attr, n, p) => { const on = chosen(n); return '<button ' + attr + '="' + esc(n) + '" aria-pressed="' + on + '"><span class="xl">' + ic(on ? 'check' : 'plus') + esc(n) + '</span><em>' + pTxt(p) + '</em></button>'; };
     const xL = [];
     /* v114: alla cassa si scrive il nome dell'ingrediente (es. «fri») e resta solo quello */
@@ -6381,7 +6442,7 @@ window.PLForno = (function(){
     if (cfdWait) setTimeout(() => { if (cfdWait && !cfdShown) cfdShow(cfdWait); }, 60);
   }
   let whenMode = 'now';
-  const cartPizze = () => cart.filter(l => (l.g || 'pizze') === 'pizze').reduce((t, l) => t + l.q, 0);
+  const cartPizze = () => cart.filter(l => (l.g || 'pizze') === 'pizze' && !(byId(l.id) || {}).cup).reduce((t, l) => t + l.q, 0);
   let whenDay = 0, whenT = 0;
   /* orari di ritiro: di base dalle 19:00 alle 22:30 (Impostazioni → «Ritiro ordini dalle … fino alle …») */
   function hm(s, d){ const m = /^(\d{1,2})[:.](\d{2})/.exec(String(s || '').trim()); return m && +m[1] < 24 && +m[2] < 60 ? (+m[1]) * 60 + (+m[2]) : d; }
@@ -6467,7 +6528,7 @@ window.PLForno = (function(){
     e.target.textContent = added ? 'Aggiunto al carrello' : 'Prodotti non più disponibili';
   });
   $('kSearch').addEventListener('input', e => { kQuery = e.target.value; renderGrid(); });
-  const buildItems = lines => lines.map(l => { const i = { name: l.name, q: l.q, price: l.price, g: l.g || 'pizze' }; if (l.gusti && l.gusti.length) i.gusti = l.gusti.slice(); if (l.tolti && l.tolti.length) i.tolti = l.tolti.slice(); if (l.doppi && l.doppi.length) i.doppi = l.doppi.slice(); if (l.extra && l.extra.length) i.extra = l.extra.map(e => e.d ? { n: e.n, p: e.p, d: e.d } : { n: e.n, p: e.p }); return i; }).sort((x, y) => GORD[x.g || 'pizze'] - GORD[y.g || 'pizze']);
+  const buildItems = lines => lines.map(l => { const i = { name: l.name, q: l.q, price: l.price, g: l.g || 'pizze' }; if ((byName(l.name) || {}).cup) i.cup = 1; if (l.gusti && l.gusti.length) i.gusti = l.gusti.slice(); if (l.tolti && l.tolti.length) i.tolti = l.tolti.slice(); if (l.doppi && l.doppi.length) i.doppi = l.doppi.slice(); if (l.extra && l.extra.length) i.extra = l.extra.map(e => e.d ? { n: e.n, p: e.p, d: e.d } : { n: e.n, p: e.p }); return i; }).sort((x, y) => GORD[x.g || 'pizze'] - GORD[y.g || 'pizze']);
   /* Modifica di un ordine già fatto (chiosco, telefono o banco): riapre il carrello con i suoi prodotti */
   let editId = null;
   function editOrder(o){
@@ -6973,11 +7034,11 @@ window.PLForno = (function(){
     const d = meDraft, fmt = kindOf(d) === 'formato';
     $('meName').value = d.name; $('meCat').value = d.cat; $('mePrice').value = String(d.price || 0).replace('.', ',');
     renderMeAlg();
-    $('meIng').value = d.ing || ''; $('meNew').checked = !!d.novita; $('meOn').checked = !d.off;
-    $('meFixRow').hidden = kindOf(d) !== 'pizza'; $('meFix').checked = fixedPizza(d);
+    $('meIng').placeholder = kindOf(d) === 'fritto' ? 'Es. 8 pezzi · mozzarella, panatura' : d.cat === 'dolci' ? 'Es. Nutella, fragole, zucchero a velo' : ''; $('meIng').value = d.ing || ''; $('meNew').checked = !!d.novita; $('meOn').checked = !d.off;
+    $('meFixRow').hidden = kindOf(d) !== 'pizza' || !!d.cup; $('meFix').checked = fixedPizza(d);
     $('meFmt').hidden = !fmt;
     /* lavoro e forno di questo prodotto (vuoto = come gli altri dello stesso tipo) */
-    const inOven = kindOf(d) === 'pizza' || fmt;
+    const inOven = (kindOf(d) === 'pizza' && !d.cup) || fmt;
     $('meForno').hidden = !inOven;
     if (inOven){ $('meU').value = d.u != null ? String(d.u).replace('.', ',') : ''; $('meFp').value = d.fp != null ? String(d.fp) : ''; $('meFm').value = d.fm != null ? String(d.fm).replace('.', ',') : ''; }
     if (fmt){ $('meGusti').value = String(d.gusti || 2); $('meMode').value = d.mode || 'fisso'; $('meShape').value = d.shape || 'tonda'; $('mePP').value = d.pp != null ? d.pp : 2; }
@@ -7028,6 +7089,25 @@ window.PLForno = (function(){
   const ingKey = s => String(s || '').trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
   const ingNice = s => { s = String(s || '').trim().replace(/\s+/g, ' '); return s && /[a-zà-ù]/.test(s.charAt(1)) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
   const BASE_ING = /^(pomodoro|fiordilatte|fior di latte|mozzarella|olio|olio extravergine.*|origano|basilico|sale|aglio)$/;
+  /* v115: tavolozza dei dolci */
+  const SWEETS = [
+    ['Creme', ['Nutella', 'Crema di pistacchio', 'Crema al cioccolato bianco', 'Crema pasticcera', 'Mascarpone', 'Ricotta', 'Panna montata', 'Marmellata di fragole', 'Marmellata di albicocche', 'Miele', 'Caramello salato']],
+    ['Frutta', ['Fragole', 'Banana', 'Frutti di bosco', 'Mela', 'Pere', 'Ananas', 'Cocco']],
+    ['Granelle e biscotti', ['Granella di nocciola', 'Granella di pistacchio', 'Mandorle', 'Noci', 'Scaglie di cioccolato', 'Kinder Bueno', 'Biscotti', 'Amaretti', 'Savoiardi', 'Meringhe']],
+    ['Tocchi finali', ['Zucchero a velo', 'Cacao', 'Cannella', 'Caffè', 'Menta']]
+  ];
+  const isSweet = () => !!meDraft && meDraft.cat === 'dolci';
+  function sweetGroups(){
+    const seen = new Set(), g = SWEETS.map(([t, l]) => [t, l.map(n => { seen.add(ingKey(n)); return { n }; })]), mine = [];
+    const add = x => { const k = ingKey(x); if (!k || k.length > 40 || seen.has(k)) return; seen.add(k); mine.push({ n: ingNice(x), mine: true }); };
+    state.menu.forEach(m => { if (m.cat === 'dolci' && m.ing && !/·/.test(m.ing)) String(m.ing).split(',').forEach(add); });
+    draftIngs().forEach(add);
+    return mine.length ? g.concat([['Usati nei tuoi dolci', mine]]) : g;
+  }
+  function sweetPrice(sel){
+    const b = (byName('Pizza Nutella') || {}).price || 6;
+    return b + Math.max(0, sel.filter(x => !/zucchero|cacao|cannella|menta/i.test(x)).length - 1);
+  }
   function ingLibrary(){
     const map = new Map();
     const add = (n, mine) => { const k = ingKey(n); if (!k || k.length > 40) return; if (!map.has(k)) map.set(k, { n: ingNice(n), mine: !!mine }); else if (mine) map.get(k).mine = true; };
@@ -7049,11 +7129,15 @@ window.PLForno = (function(){
     $('meBuild').hidden = !on; if (!on) return;
     const sel = draftIngs(), selK = sel.map(ingKey);
     $('meIngs').innerHTML = sel.map((x, i) => '<button type="button" data-rm="' + i + '" title="Togli ' + esc(x) + '">' + esc(x) + '</button>').join('');
-    const groups = ING_GROUPS.map(g => [g[0], []]).concat([['Altri', []]]);
-    ingLibrary().forEach(it => { const gi = ING_GROUPS.findIndex(g => g[1].test(ingKey(it.n))); groups[gi < 0 ? groups.length - 1 : gi][1].push(it); });
-    $('mePal').innerHTML = groups.filter(g => g[1].length).map(([t, items]) => '<h4>' + t + '</h4><div>' + items.sort((a, b) => a.n.localeCompare(b.n, 'it')).map(it => '<button type="button" data-ing="' + esc(it.n) + '" aria-pressed="' + selK.includes(ingKey(it.n)) + '"' + (it.mine ? ' class="mine" title="Ingrediente creato da te"' : '') + '>' + esc(it.n) + '</button>').join('') + '</div>').join('');
+    const sw = isSweet();
+    $('meCupRow').hidden = !sw; $('meCup').checked = !!d.cup; $('meNewExRow').hidden = sw;
+    $('meBuildH').textContent = sw ? 'Crea il dolce: tocca gli ingredienti' : 'Crea la pizza: tocca gli ingredienti';
+    $('meNewIng').placeholder = sw ? 'Nuovo ingrediente, es. Crema al limone' : 'Nuovo ingrediente, es. Crema di zucca';
+    const groups = sw ? sweetGroups() : ING_GROUPS.map(g => [g[0], []]).concat([['Altri', []]]);
+    if (!sw) ingLibrary().forEach(it => { const gi = ING_GROUPS.findIndex(g => g[1].test(ingKey(it.n))); groups[gi < 0 ? groups.length - 1 : gi][1].push(it); });
+    $('mePal').innerHTML = groups.filter(g => g[1].length).map(([t, items]) => '<h4>' + t + '</h4><div>' + (sw ? items : items.sort((a, b) => a.n.localeCompare(b.n, 'it'))).map(it => '<button type="button" data-ing="' + esc(it.n) + '" aria-pressed="' + selK.includes(ingKey(it.n)) + '"' + (it.mine ? ' class="mine" title="Ingrediente creato da te"' : '') + '>' + esc(it.n) + '</button>').join('') + '</div>').join('');
     palFilter();
-    $('meSugg').innerHTML = sel.length ? 'Prezzo consigliato: <b>' + eur(suggestPrice(sel)) + '</b> <span class="note">(base + ingredienti extra)</span> <button type="button" class="linkbtn" id="meUseSugg">Usa questo prezzo</button>' : '';
+    $('meSugg').innerHTML = sel.length && !d.cup ? 'Prezzo consigliato: <b>' + eur(sw ? sweetPrice(sel) : suggestPrice(sel)) + '</b> <span class="note">(' + (sw ? 'come la Pizza Nutella, + 1 € per ogni ingrediente in più' : 'base + ingredienti extra') + ')</span> <button type="button" class="linkbtn" id="meUseSugg">Usa questo prezzo</button>' : '';
   }
   function palFilter(){
     const q = norm($('mePalQ').value || '');
@@ -7070,6 +7154,10 @@ window.PLForno = (function(){
     const raw = $('meNewIng').value.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
     if (!raw || !meDraft) return;
     const n = ingNice(raw), k = ingKey(n);
+    if (isSweet()){   /* resta tra gli ingredienti dei dolci: non finisce sulle pizze salate */
+      const l = draftIngs(); if (!l.some(x => ingKey(x) === k)) l.push(n);
+      $('meNewIng').value = ''; setDraftIngs(l); $('mePhotoMsg').textContent = '«' + n + '» aggiunto. Quando salvi resta nella tavolozza dei dolci.'; return;
+    }
     state.ingLib = state.ingLib || [];
     if (!state.ingLib.some(x => ingKey(x) === k)) state.ingLib.push(n);
     if ($('meNewEx').checked && !(state.extras || []).some(e => ingKey(e.n) === k)){ state.extras = state.extras || []; state.extras.push({ n: n.charAt(0).toUpperCase() + n.slice(1), p: 1 }); renderExtras(); }
@@ -7082,7 +7170,7 @@ window.PLForno = (function(){
     const t = e.target.closest('button'); if (!t || !meDraft) return;
     if (t.dataset.rm != null){ const l = draftIngs(); l.splice(+t.dataset.rm, 1); setDraftIngs(l); }
     else if (t.dataset.ing != null){ const l = draftIngs(), k = ingKey(t.dataset.ing), i = l.findIndex(x => ingKey(x) === k); if (i >= 0) l.splice(i, 1); else l.push(t.dataset.ing); setDraftIngs(l); }
-    else if (t.id === 'meUseSugg'){ meDraft.price = suggestPrice(draftIngs()); $('mePrice').value = String(meDraft.price).replace('.', ','); }
+    else if (t.id === 'meUseSugg'){ meDraft.price = isSweet() ? sweetPrice(draftIngs()) : suggestPrice(draftIngs()); $('mePrice').value = String(meDraft.price).replace('.', ','); }
     else if (t.id === 'meNewIngBtn') createIng();
   });
   $('meNewIng').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); createIng(); } });
@@ -7094,12 +7182,21 @@ window.PLForno = (function(){
     $('meTitle').textContent = 'Nuova pizza nel menu';
     meFill(); $('meName').focus();
   });
+  $('meCreateSweet').addEventListener('click', () => {
+    openMe(null);
+    Object.assign(meDraft, { cat: 'dolci', ing: '', novita: false });
+    meDraft.all = deriveAll(meDraft);
+    $('meTitle').textContent = 'Nuovo dolce';
+    meFill(); $('meName').focus();
+  });
+  function cupSet(d, on){ if (on){ d.cup = 1; d.u = 0; d.fm = 0; delete d.fp; d.nomod = true; } else if (d.cup){ ['cup', 'u', 'fm', 'fp', 'nomod'].forEach(k => delete d[k]); } }
+  $('meCup').addEventListener('change', () => { const d = meDraft; if (!d) return; cupSet(d, $('meCup').checked); if (!d._algManual) d.all = deriveAll(d); meFill(); });
   $('meCreateFry').addEventListener('click', () => {
     openMe(null);
     Object.assign(meDraft, { cat: 'fritti', ing: '', novita: false });
     meDraft.all = deriveAll(meDraft);
     $('meTitle').textContent = 'Nuovo fritto';
-    meFill(); $('meIng').placeholder = 'Es. 8 pezzi · mozzarella, panatura'; $('meName').focus();
+    meFill(); $('meName').focus();
   });
   $('meCreate').addEventListener('click', () => {
     openMe(null);
@@ -7108,7 +7205,7 @@ window.PLForno = (function(){
     $('meTitle').textContent = 'Crea una novità';
     meFill(); $('meName').focus();
   });
-  function mePreview(){ const d = meDraft; artCache.clear(); $('mePrev').className = 'me-prev ' + (kindOf(d) === 'formato' && d.shape === 'metro' && !d.img ? 'wide' : kindOf(d) === 'pizza' && !d.img ? 'big' : ''); $('mePrev').innerHTML = art(Object.assign({}, d, { id: 'preview' })); $('meNoPhoto').hidden = !d.img; }
+  function mePreview(){ const d = meDraft; artCache.clear(); $('mePrev').className = 'me-prev ' + (kindOf(d) === 'formato' && d.shape === 'metro' && !d.img ? 'wide' : kindOf(d) === 'pizza' && !d.img && !d.cup ? 'big' : ''); $('mePrev').innerHTML = art(Object.assign({}, d, { id: 'preview' })); $('meNoPhoto').hidden = !d.img; }
   function openMe(id){
     const m = id ? byId(id) : null;
     meIsNew = !m;
@@ -7129,9 +7226,9 @@ window.PLForno = (function(){
     if (!dirty){ closeMe(); return; }
     if (await askConfirm('Vuoi salvare le modifiche a «' + (String(meDraft.name || '').trim() || 'nuovo prodotto') + '»?')) $('meSave').click(); else closeMe();
   });
-  ['meName', 'meIng'].forEach(id => $(id).addEventListener('input', () => { meDraft[id === 'meName' ? 'name' : 'ing'] = $(id).value; mePreview(); if (id === 'meIng') renderBuild(); }));
+  ['meName', 'meIng'].forEach(id => $(id).addEventListener('input', () => { meDraft[id === 'meName' ? 'name' : 'ing'] = $(id).value; if (meIsNew && meDraft.cat === 'dolci' && !meDraft._algManual){ meDraft.all = deriveAll(meDraft); renderMeAlg(); } mePreview(); if (id === 'meIng') renderBuild(); }));
   $('mePrice').addEventListener('input', () => { const v = parseFloat($('mePrice').value.replace(',', '.')); meDraft.price = isNaN(v) ? 0 : Math.round(v * 100) / 100; });
-  $('meCat').addEventListener('change', () => { meDraft.cat = $('meCat').value; if (kindOf(meDraft) === 'formato'){ meDraft.gusti = meDraft.gusti || 2; meDraft.mode = meDraft.mode || 'fisso'; meDraft.shape = meDraft.shape || 'tonda'; } meFill(); });
+  $('meCat').addEventListener('change', () => { meDraft.cat = $('meCat').value; if (meDraft.cat !== 'dolci') cupSet(meDraft, false); if (!meDraft._algManual && meIsNew) meDraft.all = deriveAll(meDraft); if (kindOf(meDraft) === 'formato'){ meDraft.gusti = meDraft.gusti || 2; meDraft.mode = meDraft.mode || 'fisso'; meDraft.shape = meDraft.shape || 'tonda'; } meFill(); });
   $('meGusti').addEventListener('change', () => { meDraft.gusti = +$('meGusti').value; mePreview(); });
   $('meMode').addEventListener('change', () => { meDraft.mode = $('meMode').value; if (meDraft.mode === 'parti' && meDraft.pp == null) meDraft.pp = 2; meFill(); });
   $('mePP').addEventListener('input', () => { if (meDraft) meDraft.pp = Math.max(0, parseFloat(String($('mePP').value).replace(',', '.')) || 0); });
@@ -7893,7 +7990,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 114;
+  const APPVER = 115;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
