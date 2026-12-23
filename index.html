@@ -635,6 +635,13 @@ body.no-stats [data-go="stats"],body.no-stats [data-boot-go="stats"],body.no-sta
 .toast button{justify-self:end;height:36px;padding:0 16px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700}
 @keyframes tin{from{transform:translateY(-10px);opacity:0}}
 body[data-pv="tv"] .toasts,body[data-pv="chiosco"] .toasts{display:none}
+/* v113: avvisi uguali in un solo riquadro; la colonna degli avvisi non copre più la scheda dell'ordine */
+.toasts{max-height:calc(100vh - 84px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 8px}
+.toast ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:4px;max-height:40vh;overflow-y:auto}
+.toast ul li{padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.1);font-size:15px;font-weight:600;line-height:1.3}
+body.ca-on .toasts{top:auto;bottom:12px;right:var(--tr,16px);width:var(--tw,380px);flex-direction:column-reverse;max-height:var(--tmax,52vh)}
+body.ca-on .toast ul{max-height:max(58px,calc(var(--tmax,52vh) - 132px))}
+body.ca-on .toasts.tight .toast{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:8px 10px 8px 14px;cursor:pointer}body.ca-on .toasts.tight .toast:not(.open) p,body.ca-on .toasts.tight .toast:not(.open) ul{display:none}body.ca-on .toasts.tight .toast>b::after{content:" ›";opacity:.7}body.ca-on .toasts.tight .toast.open{grid-template-columns:1fr;cursor:default}body.ca-on .toasts.tight .toast.open>b::after{content:none}body.ca-on .toasts.tight .toast.open ul{max-height:40vh}body.ca-on .toasts.tight:has(.open){max-height:70vh}
 .k-when{display:flex;flex-direction:column;gap:12px}
 .k-top .k-mode{color:#fff!important}
 .k-fields label{min-width:0}
@@ -2079,7 +2086,7 @@ body.ca-on #caAtt #qAttBox{margin:0}
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 112</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 113</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -5120,7 +5127,7 @@ window.PLForno = (function(){
       if (o.started || !o.due || Date.now() >= kitchenAt(o)){
         delete m[id]; ch = true;
         if (window.PL_SERVER) serverPrint(o); else printBrowserNow(o, false, 'cucina');
-        toast('Comanda in cucina: ' + labOf(o), 'Ritiro ' + dueLabel(o.due) + (o.cliente ? ' · ' + o.cliente : '') + '. È uscita adesso la comanda per prepararlo.');
+        toastGroup('cucina', [{ id: o.id, due: o.due, line: labOf(o) + ' · ritiro ' + dueLabel(o.due) + (o.cliente ? ' · ' + o.cliente : '') }], { title: 'Comanda in cucina: ' + labOf(o), body: 'Ritiro ' + dueLabel(o.due) + (o.cliente ? ' · ' + o.cliente : '') + '. È uscita adesso la comanda per prepararlo.' }, { title: k => 'Comande in cucina: ' + k + ' ordini', body: 'Sono uscite adesso le comande per prepararli.' });
       }
     });
     if (ch) kdSet(m);
@@ -7685,7 +7692,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 112;
+  const APPVER = 113;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -8041,22 +8048,71 @@ window.PLForno = (function(){
     t.querySelector('button').addEventListener('click', () => t.remove());
     $('toasts').prepend(t);
     setTimeout(() => t.remove(), 15 * 60000);
+    return t;
   }
+  /* v113: avvisi dello stesso tipo (promemoria, comande in cucina) in UN solo riquadro con l'elenco degli ordini e un solo «Ok».
+     Prima ne usciva uno per ordine, uno sopra l'altro, e coprivano la cassa. */
+  const tGroups = {};
+  function toastGroup(key, items, one, many){
+    let g = tGroups[key];
+    if (!g || !g.el.isConnected){
+      const t = document.createElement('div'); t.className = 'toast t-grp';
+      t.innerHTML = '<b></b><p></p><ul></ul><button>Ok</button>';
+      t.querySelector('button').addEventListener('click', () => t.remove());
+      g = tGroups[key] = { el: t, items: [], tm: 0 };
+    }
+    items.forEach(it => { g.items = g.items.filter(x => x.id !== it.id); g.items.push(it); });
+    g.items.sort((a, b) => (a.due || 0) - (b.due || 0));
+    const t = g.el, nn = g.items.length, p = t.querySelector('p'), ul = t.querySelector('ul');
+    if (nn === 1){ t.querySelector('b').textContent = one.title; p.textContent = one.body; p.hidden = false; ul.hidden = true; ul.textContent = ''; }
+    else {
+      t.querySelector('b').textContent = many.title(nn); p.textContent = many.body || ''; p.hidden = !many.body; ul.hidden = false; ul.textContent = '';
+      g.items.forEach(x => { const li = document.createElement('li'); li.textContent = x.line; ul.appendChild(li); });
+    }
+    $('toasts').prepend(t);
+    clearTimeout(g.tm); g.tm = setTimeout(() => t.remove(), 15 * 60000);
+    return t;
+  }
+  /* v113: nella cassa grande gli avvisi stanno nella colonna di destra, SOTTO la scheda dell'ordine (mai sopra i suoi pulsanti) */
+  let fitRaf = 0;
+  function fitToasts(){
+    fitRaf = 0;
+    const tc = $('toasts'), side = $('caSide'), det = $('caDet'); if (!tc) return;
+    const rs = side && document.body.classList.contains('ca-on') ? side.getBoundingClientRect() : null;
+    if (!rs || !rs.width){ ['--tmax', '--tw', '--tr'].forEach(k => tc.style.removeProperty(k)); tc.classList.remove('tight'); return; }
+    const db = det.getBoundingClientRect(), top = Math.max(76, Math.min(innerHeight, db.bottom) + 10);
+    const av = innerHeight - top - 12; tc.classList.toggle('tight', av < 210);
+    tc.style.setProperty('--tmax', Math.round(Math.max(64, av)) + 'px');
+    tc.style.setProperty('--tw', Math.round(rs.width) + 'px');
+    tc.style.setProperty('--tr', Math.round(Math.max(8, innerWidth - rs.right)) + 'px');
+  }
+  const fitSoon = () => { if (!fitRaf && $('toasts').firstElementChild) fitRaf = requestAnimationFrame(fitToasts); };
+  try { new MutationObserver(fitSoon).observe($('caDet'), { childList: true }); new MutationObserver(fitSoon).observe($('toasts'), { childList: true }); } catch(e){}
+  $('toasts').addEventListener('click', e => { const t = e.target.closest('.toast'); if (t && $('toasts').classList.contains('tight') && !e.target.closest('button,a')) t.classList.toggle('open'); });
+  window.addEventListener('resize', fitSoon); document.addEventListener('scroll', fitSoon, { passive: true, capture: true });
   function sysNotify(title, body){ try { if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body }); } catch(e){} }
   function checkBookings(){
     if (!cassaOn) return;
     const L = leadMin(), now = Date.now();
     let changed = false;
+    const nuovi = [];
+    const nota = L === 20 ? 'C’è affluenza: avviso 20 minuti prima.' : 'Avviso 15 minuti prima.';
     state.orders.forEach(o => {
       if (o.status !== 'fila' || !o.due || notified.has(o.id) || !live(o)) return;
       if (now < o.due - L * 60000) return;
       notified.add(o.id); changed = true;
       const p = pizzeOf(o), mins = Math.round((o.due - now) / 60000);
       const title = mins > 0 ? 'Tra ' + mins + ' minuti: ordine ' + o.n : 'Da preparare subito: ordine ' + o.n;
-      const body = (o.cliente ? o.cliente + ', ' : '') + p + (p === 1 ? ' pizza' : ' pizze') + ' per il ritiro ' + dueLabel(o.due) + '. ' + (L === 20 ? 'C’è affluenza: avviso 20 minuti prima.' : 'Avviso 15 minuti prima.');
-      toast(title, body); sysNotify(title, body); blip(); setTimeout(blip, 450);
+      const body = (o.cliente ? o.cliente + ', ' : '') + p + (p === 1 ? ' pizza' : ' pizze') + ' per il ritiro ' + dueLabel(o.due) + '. ' + nota;
+      nuovi.push({ id: o.id, due: o.due, title, body, line: labOf(o) + ' · ' + (o.cliente ? o.cliente + ' · ' : '') + p + (p === 1 ? ' pizza' : ' pizze') + ' · ritiro ' + dueLabel(o.due) });
       if (!o.started) patchOrder(o.id, { started: true });
     });
+    if (nuovi.length){
+      const u = nuovi[nuovi.length - 1];
+      const t = toastGroup('promemoria', nuovi, { title: u.title, body: u.body }, { title: k => 'Da preparare: ' + k + ' ordini', body: nota });
+      const tt = t.querySelector('b').textContent, tb = nuovi.length === 1 ? u.body : nuovi.map(x => x.line).join('\n');
+      sysNotify(tt, tb); blip(); setTimeout(blip, 450);
+    }
     if (changed){ try { localStorage.setItem('pl-notified', JSON.stringify([...notified].slice(-300))); } catch(e){} }
     renderQueue();
   }
