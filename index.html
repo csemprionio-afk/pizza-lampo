@@ -2042,6 +2042,146 @@ html.lite .tk.tk-blink::after{animation:tkBlink 1s ease-in-out infinite!importan
 .ca-det .cd-acts>a.wa{display:flex;align-items:center}
 body.ca-on #caAtt #qAttBox{margin:0}
 @media (max-width:1500px){.ca{grid-template-columns:240px minmax(0,1fr) 330px;gap:12px}.ca-sl .sl{grid-template-columns:74px 1fr;padding:8px 10px}.ca-sl .sl .sl-t{font-size:28px}.ca-sl .sl .sl-m{font-size:12.5px}.ca-ht h2{font-size:40px}.ca-g{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.tk-p{display:none}.tk-go{padding:0 13px;font-size:15px}.tk-eu{font-size:24px}}
+/* ===== v114: cassa compatta. Pulsanti, schede e ricerca sempre in alto; le tre colonne scorrono ognuna per conto suo ===== */
+body.ca-on .bar{padding-top:4px;padding-bottom:4px}
+body.ca-on main[data-view="cassa"] .cassa-main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px 10px;padding:8px 14px 6px;overflow:hidden;height:100%;min-height:0;box-sizing:border-box}
+body.ca-on main[data-view="cassa"] .cassa-main>*{grid-column:1/-1;margin:0;min-width:0}
+body.ca-on main[data-view="cassa"] #cqTabs{grid-area:1/1/2/6;gap:8px}
+body.ca-on main[data-view="cassa"] #cqTabs button{min-height:46px;border-radius:12px;font-size:15px;gap:8px;white-space:nowrap;padding:0 8px}
+body.ca-on main[data-view="cassa"] #cqTabs b{font-size:15px;padding:2px 8px;min-width:28px}
+body.ca-on main[data-view="cassa"] .q-head{grid-area:1/6/2/13;gap:8px;justify-content:flex-end;flex-wrap:nowrap}
+body.ca-on main[data-view="cassa"] .q-head h2,body.ca-on main[data-view="cassa"] .q-head .pill{display:none}
+body.ca-on main[data-view="cassa"] .q-head button:not([hidden]){height:46px;padding:0 13px;font-size:14.5px;white-space:nowrap;min-width:0;flex:0 1 auto}
+body.ca-on main[data-view="cassa"] .c-search{grid-area:2/1/3/6;flex-wrap:nowrap}
+body.ca-on main[data-view="cassa"] .c-search input{height:44px;min-width:0;flex:1 1 0;max-width:none;font-size:16px}
+body.ca-on main[data-view="cassa"] .c-search .cs-ic{top:12px}
+body.ca-on main[data-view="cassa"] .c-search button{height:44px;padding:0 12px}
+body.ca-on main[data-view="cassa"] .c-search .c-legend{display:none}
+body.ca-on main[data-view="cassa"] .c-search .cs-n:not(:empty){font-size:13px;line-height:1.15;max-width:44%}
+body.ca-on main[data-view="cassa"] #feedback{grid-area:2/6/3/10;align-self:center;min-height:0;font-size:15px;font-weight:700;line-height:1.2;max-height:2.4em;overflow:hidden}
+body.ca-on main[data-view="cassa"] .cq-tools{grid-area:2/10/3/13;justify-content:flex-end;flex-wrap:nowrap;gap:8px}
+body.ca-on main[data-view="cassa"] .cq-tools button{min-height:44px;padding:0 12px;font-size:13.5px;white-space:nowrap}
+body.ca-on main[data-view="cassa"] .cq-tools span{display:none}
+body.ca-on main[data-view="cassa"] .link{grid-area:4/1/5/11;flex-wrap:nowrap;font-size:12.5px;gap:8px;min-height:26px;overflow:hidden;padding-left:4px}
+body.ca-on main[data-view="cassa"] .link>*{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding-top:2px;padding-bottom:2px}
+body.ca-on main[data-view="cassa"] .link>.led{flex:none;overflow:visible;padding:0}
+body.ca-on main[data-view="cassa"] .link>#devText{flex-shrink:30}body.ca-on main[data-view="cassa"] .link>#linkText{flex-shrink:0}
+body.ca-on main[data-view="cassa"] .link>.sync:nth-last-child(2),body.ca-on main[data-view="cassa"] .link>#webBadge{flex-shrink:0}
+body.ca-on main[data-view="cassa"] details.live{grid-area:4/11/5/13;position:relative;padding:2px 10px;border-radius:9px;font-size:12.5px}
+body.ca-on main[data-view="cassa"] details.live summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:20px;min-height:0;padding:0}
+body.ca-on main[data-view="cassa"] details.live[open] .live-list{position:absolute;right:0;bottom:calc(100% + 6px);width:min(440px,60vw);max-height:50vh;overflow-y:auto;z-index:30;margin:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:0 12px 34px rgba(0,0,0,.2);font-size:14px}
+body.ca-on main[data-view="cassa"] #board{grid-row:3;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 2px 10px}
+body.ca-on main[data-view="cassa"] #ca{grid-row:3;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:12px}
+body.ca-on .ca-rail,body.ca-on .ca-side{position:static;max-height:none;min-height:0}
+body.ca-on .ca-rail{padding:8px;gap:8px}
+body.ca-on .ca-st{gap:6px;flex:none}
+body.ca-on .ca-st button{flex-direction:row;justify-content:center;gap:6px;padding:0 4px;min-height:44px;font-size:13px;line-height:1.05}
+body.ca-on .ca-st button b{font-size:22px}
+body.ca-on .ca-rail{overflow:hidden}
+body.ca-on .ca-sl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;gap:5px;padding:1px}
+body.ca-on .tk-f .tk-p{display:none}
+body.ca-on .ca-sl .sl .sl-m i{font-style:normal}
+body.ca-on .ca-sl .sl{flex:none;padding:7px 10px;grid-template-rows:auto auto}
+body.ca-on .ca-sl .sl .sl-t{grid-row:1/3}
+body.ca-on .ca-sl .sl .sl-t.w,body.ca-on .ca-sl .sl.sl-all .sl-t{font-size:20px;line-height:1}
+body.ca-on .ca-sl .sl .sl-t em.pay{display:block;height:auto;min-height:0;padding:0;border:0;background:none;text-align:left}
+body.ca-on .ca-sl .sl.is-web::after{left:auto;right:8px;top:7px}
+body.ca-on .ca-mid{min-height:0;gap:8px}
+body.ca-on .ca-mid>*{flex:none}
+body.ca-on .ca-h{align-items:center;gap:12px;flex-wrap:nowrap}
+body.ca-on .ca-ht{flex-wrap:nowrap;gap:12px;align-items:baseline}
+body.ca-on .ca-ht h2{font-size:32px;line-height:1.05;white-space:nowrap}
+body.ca-on .ca-ht p{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ca-on .ca-all{min-height:46px;white-space:nowrap}
+body.ca-on .ca-leg{font-size:12px;gap:12px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+body.ca-on .ca-g{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;gap:10px;padding:2px 4px 14px 2px;align-content:start;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(284px,1fr))}
+body.ca-on .tk-gh{position:sticky;top:-2px;z-index:3;margin-top:0;padding:5px 12px;background:color-mix(in srgb,var(--line) 70%,var(--surface))}
+body.ca-on .tk-gh.g-pay{background:#FFF1CC}
+body.ca-on .tk-gh b{font-size:21px}
+body.ca-on .tk-gh.g-now{background:color-mix(in srgb,#E3262B 14%,var(--surface))}
+body.ca-on .tk-gh.g-late{background:color-mix(in srgb,#C62828 18%,var(--surface))}
+/* «da pagare» del chiosco su una riga sola */
+body.ca-on #caAtt #qAttBox{padding:6px 12px;border-radius:12px}
+body.ca-on #caAtt #qAttBox:not([hidden]){display:flex;align-items:center;gap:14px}
+body.ca-on #caAtt #qAttBox .att-title{margin:0;flex:1 1 0;min-width:0;font-size:14px;line-height:1.2}
+body.ca-on #caAtt .paybar{margin:0;flex-wrap:nowrap;align-items:center;gap:10px}
+body.ca-on #caAtt .paybar label{flex-direction:row;align-items:center;gap:8px;line-height:1.1}
+body.ca-on #caAtt .paybar input{height:44px;width:92px}
+body.ca-on #caAtt .paybar button{height:44px;min-height:44px;white-space:nowrap}
+/* scheda dell'ordine: i pulsanti restano sempre visibili in fondo */
+body.ca-on .ca-side{padding:14px 14px 0;scrollbar-width:thin}
+body.ca-on .ca-side.rsv{margin-bottom:66px}
+body.ca-on .cd-foot{position:sticky;bottom:0;background:var(--surface);margin:0 -14px;padding:6px 14px 12px;border-top:1px solid var(--line);z-index:2}
+body.ca-on .cd-lines{border-bottom:0;margin-bottom:0}
+body.ca-on .cd-tot{margin-bottom:6px;font-size:34px}
+body.ca-on .ca-det .cd-acts>*{min-height:48px}
+body.ca-on .ca-det .cd-acts>.go,body.ca-on .ca-det .cd-acts>.done{min-height:58px}
+body.ca-on .toasts{bottom:40px}
+/* mentre si prende un ordine al banco o al telefono «Annulla» sta in basso a sinistra: non copre i pulsanti */
+body.bk-on .undo{left:14px;bottom:14px;transform:none;animation:none}
+@media (max-width:1500px){
+body.ca-on main[data-view="cassa"] #ca{grid-template-columns:216px minmax(0,1fr) 312px;gap:10px}
+body.ca-on .ca-g{grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:8px}
+body.ca-on .ca-ht h2{font-size:27px}
+body.ca-on .ca-sl .sl{grid-template-columns:72px 1fr;column-gap:8px;padding:6px 8px}
+body.ca-on .ca-sl .sl .sl-t{font-size:26px}
+body.ca-on .ca-sl .sl .sl-t.w,body.ca-on .ca-sl .sl.sl-all .sl-t{font-size:18px}
+body.ca-on .ca-sl .sl .sl-t em{font-size:10px;letter-spacing:.03em}
+body.ca-on .ca-sl .sl .sl-m{font-size:12px;line-height:1.2}body.ca-on .ca-sl .sl .sl-m b{font-size:13.5px;display:block}body.ca-on .ca-sl .sl .sl-m i{display:none}
+body.ca-on .tk-h{padding:8px 10px 6px;gap:8px;border-left-width:7px}
+body.ca-on .tk-n{font-size:30px}
+body.ca-on .tk-w b{font-size:16px}
+body.ca-on .tk-t b{font-size:21px}
+body.ca-on .tk-l{padding:2px 10px 8px;font-size:15px;gap:2px}
+body.ca-on .tk-note,body.ca-on .tk-fase{margin-left:10px;margin-right:10px}
+body.ca-on .tk-f{padding:7px 8px 7px 10px;gap:6px}
+body.ca-on .tk-eu{font-size:21px}
+body.ca-on .tk-go{min-height:46px;padding:0 11px;font-size:14.5px}
+body.ca-on .tk-go .ic{display:none}
+body.ca-on main[data-view="cassa"] .q-head{gap:6px}
+body.ca-on main[data-view="cassa"] .q-head button:not([hidden]){padding:0 10px;font-size:13.5px;gap:6px}
+body.ca-on .cd-meta{gap:3px;font-size:14px}body.ca-on main[data-view="cassa"] .q-head:has(#kioskCloseBtn:not([hidden])) button{font-size:13px;gap:0}body.ca-on main[data-view="cassa"] .q-head:has(#kioskCloseBtn:not([hidden])) button::before,body.ca-on main[data-view="cassa"] .q-head #kioskCloseBtn .i-x{display:none}
+body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6px}body.ca-on .cd-lines{margin:8px 0;padding:8px 0;gap:6px;font-size:15px}
+}
+/* ===== v114: finestra degli ingredienti ===== */
+.kd-left{position:sticky;top:0;align-self:start;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.kd-left .kd-art{position:relative;top:auto}
+.kd-sum{width:100%;box-sizing:border-box;max-height:42vh;overflow-y:auto;margin:0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);color:var(--k-ink)}
+.kd-sum b{display:block;font:800 15px/1.2 var(--ui);color:#FFD23F;margin-bottom:8px}
+.kd-sum div{display:flex;flex-wrap:wrap;gap:8px}
+.kd-sum button{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 13px;border-radius:12px;border:0;font:800 16px/1.1 var(--ui);color:#fff;background:#2456A6;cursor:pointer;text-align:left}
+.kd-sum button.no{background:#B3261E}.kd-sum button.x2{background:#1F7A44}.kd-sum button.dt{background:#5B4A8A}
+.kd-sum button .ic{width:16px;height:16px;flex:none;opacity:.85}
+.kd-xs{grid-column:1/-1;position:relative;display:block}
+.kd-xs input{width:100%;height:52px;box-sizing:border-box;border-radius:14px;border:2px solid rgba(255,246,229,.35);background:rgba(255,255,255,.08);color:var(--k-ink);padding:0 16px;font:700 18px/1 var(--ui)}
+.kd-xs input::placeholder{color:var(--k-dim)}
+.kd-xs input:focus{outline:none;border-color:#FFD23F}
+.kd-xnone{grid-column:1/-1;margin:0;font-weight:700;color:var(--k-dim)}
+@media (max-width:900px){.kd-left{position:static}}
+/* il prezzo sempre dentro il pulsante dell'ingrediente */
+.k-detail .kd-extra button:not(.kd-more){padding:0 12px;gap:6px;font-size:20px}.k-detail .kd-extra button .xl{gap:7px;min-width:0;line-height:1.15}.k-detail .kd-extra button em{font-size:17px;white-space:nowrap;flex:none}
+.k-detail .kd-extra .kd-xg button{font-size:16px;padding:0 16px}
+@media (max-width:1100px){.k-detail .kd-foot .k-go{font-size:19px;padding:0 14px;gap:8px}}
+/* alla cassa (banco e telefono) la finestra è più compatta: l'operatore vede subito gli ingredienti */
+@media (min-width:901px){
+.kiosk.modal .k-box.k-detail:not(.fmt){width:min(1240px,100%);grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px}
+.kiosk.modal .k-detail:not(.fmt) .kd-art{max-width:210px;margin:0 auto}
+.kiosk.modal .k-detail:not(.fmt) .kd-info{gap:9px}
+.kiosk.modal .k-detail:not(.fmt) .kd-info h2{font-size:36px}
+.kiosk.modal .k-detail:not(.fmt) .kd-info>p{font-size:17px;line-height:1.25}
+.kiosk.modal .k-detail:not(.fmt) .kd-alg{font-size:14px;padding:6px 10px}.kiosk.modal .k-detail:not(.fmt) .kd-alg small{display:none}
+.kiosk.modal .k-detail:not(.fmt) .kd-diet{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.kiosk.modal .k-detail:not(.fmt) .kd-diet button{min-height:52px;font-size:16px;padding:5px 10px}
+.kiosk.modal .k-detail:not(.fmt) .kd-diet button small{display:none}.kiosk.modal .k-detail:not(.fmt) .kd-diet button em{font-size:14px;margin:0}
+.kiosk.modal .k-detail:not(.fmt) .kd-ings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.kiosk.modal .k-detail:not(.fmt) .kd-ing{padding:5px 0;flex-wrap:nowrap}
+.kiosk.modal .k-detail:not(.fmt) .kd-ing>span{font-size:18px;min-width:0;overflow-wrap:anywhere;line-height:1.1}
+.kiosk.modal .k-detail:not(.fmt) .kd-tri button{min-height:50px;min-width:0;padding:0 9px;font-size:14.5px}
+.kiosk.modal .k-detail:not(.fmt) .kd-tri button em{font-size:12px;margin:0}
+.kiosk.modal .k-detail:not(.fmt) .kd-extra{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:8px!important}
+.kiosk.modal .k-detail:not(.fmt) .kd-extra button{min-height:50px;font-size:16.5px;padding:0 12px}
+.kiosk.modal .k-detail:not(.fmt) .kd-extra button em{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -2086,7 +2226,7 @@ body.ca-on #caAtt #qAttBox{margin:0}
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 113</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 114</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -2413,7 +2553,8 @@ body.ca-on #caAtt #qAttBox{margin:0}
       <div class="k-over" id="kDetail" hidden>
         <div class="k-box k-detail" role="dialog" aria-modal="true" aria-labelledby="kdName">
           <button class="k-x" id="kDetX" aria-label="Chiudi">×</button>
-          <div class="kd-art spin" id="kdArt"></div>
+          <div class="kd-left"><div class="kd-art spin" id="kdArt"></div>
+          <div class="kd-sum" id="kdSum" hidden></div></div>
           <div class="kd-info">
             <h2 id="kdName"></h2>
             <p id="kdIng"></p>
@@ -4256,7 +4397,7 @@ window.PLForno = (function(){
   }
   /* v79: mentre si scorre la lista della cassa non si ridisegna (si aspetta che il dito o la rotellina si fermi, meno di mezzo secondo): lo scorrimento resta liscio */
   let qScrollAt = 0, qDeferT = null;
-  document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && (t.classList.contains('cassa-main') || t.classList.contains('cassa-side') || t.classList.contains('cassa') || t === main)) qScrollAt = performance.now(); }, true);
+  document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && (t.classList.contains('cassa-main') || t.classList.contains('cassa-side') || t.classList.contains('cassa') || t.id === 'caG' || t.id === 'board' || t === main)) qScrollAt = performance.now(); }, true);
   function renderQueue(){
     const since = performance.now() - qScrollAt;
     if (since < 300){ clearTimeout(qDeferT); qDeferT = setTimeout(renderQueue, 310 - since); return; }
@@ -4373,7 +4514,7 @@ window.PLForno = (function(){
   const CA_ST = { att: 'Da pagare', pren: 'Da iniziare', work: 'In forno', ready: 'Pronto' };
   const webSeen = new Set((() => { try { return JSON.parse(localStorage.getItem('pl-webSeen') || '[]'); } catch(e){ return []; } })());
   function webSeenAdd(id){ if (webSeen.has(id)) return; webSeen.add(id); try { localStorage.setItem('pl-webSeen', JSON.stringify([...webSeen].slice(-300))); } catch(e){} }
-  function caOn(){ return view !== 'telefono' && window.innerWidth >= 1200; }
+  function caOn(){ return view === 'cassa' && window.innerWidth >= 1200; }   /* v114: in «Cassa + TV» la colonna è stretta: lì resta la vista classica */
   /* il riquadro «da pagare» del chiosco (con il numero dello scontrino) va dentro la nuova cassa quando è attiva */
   const caAttHome = (() => { const b = $('qAttBox'); return { p: b.parentNode, nx: b.nextSibling }; })();
   function caLayout(){
@@ -4393,7 +4534,7 @@ window.PLForno = (function(){
   }
   function caTicket(o, L){
     const blink = !!o.web && !webSeen.has(o.id) && o.status === 'fila';
-    const sig = JSON.stringify(o) + '|' + Math.floor(Date.now() / 60000) + '|' + (caOrd === o.id) + '|' + blink + '|' + newIds.has(o.id) + '|' + L;
+    const sig = JSON.stringify(o) + '|' + (o.due ? (Date.now() > o.due ? 'r' : '') : Math.floor(Date.now() / 60000)) + '|' + tbState(o, L) + '|' + (caOrd === o.id) + '|' + blink + '|' + newIds.has(o.id) + '|' + L;
     const m = caMemo.get(o.id); if (m && m.sig === sig) return m.li;
     const li = document.createElement('li');
     const st = tbState(o, L), a = caAction(o, L), late = o.status !== 'pronto' && o.due && Date.now() > o.due;
@@ -4423,6 +4564,7 @@ window.PLForno = (function(){
     const o = caOrd ? state.orders.find(x => x.id === caOrd && live(x) && x.status !== 'annullato') : null;
     const sig = o ? JSON.stringify(o) + '|' + Math.floor(Date.now() / 60000) + '|' + L + '|' + PRINTED[o.id] : 'none';
     if (sig === caDetSig) return; caDetSig = sig;
+    if (caDetail.last !== caOrd){ caDetail.last = caOrd; $('caSide').scrollTop = 0; }
     if (!o){ caOrd = ''; box.innerHTML = '<div class="cd-empty">' + ic('receipt') + '<b>Tocca un ordine</b><span>Qui vedi i dettagli del cliente, i prezzi e tutti i pulsanti: Modifica, Ristampa, WhatsApp, Annulla.</span></div>'; return; }
     const st = tbState(o, L), li = orderCard0(o), acts = li.querySelector('.o-actions');
     const lines = (o.items || []).map(i => { const mh = modsHtml(i); return '<div class="cd-li"><span><b>' + (i.q || 1) + '×</b> ' + esc(i.name) + (mh ? '<span class="tk-m">' + mh + '</span>' : '') + '</span><b>' + eur((Number(i.price) || 0) * (i.q || 1)) + '</b></div>'; }).join('') +
@@ -4436,7 +4578,10 @@ window.PLForno = (function(){
       (PRINTED[o.id] === true ? '<span class="cd-ok">' + ic('printer') + 'Scontrino stampato</span>' : PRINTED[o.id] === false ? '<span class="cd-ko">' + ic('printer') + 'Stampa NON riuscita: premi Ristampa</span>' : '') + '</div>' +
       (o.note ? '<p class="cd-note">' + esc(o.note) + '</p>' : '') +
       '<div class="cd-lines">' + lines + '</div><div class="cd-tot">' + eur(o.total) + '<span>totale</span></div>';
-    if (acts){ acts.classList.add('cd-acts'); box.appendChild(acts); }
+    /* v114: totale e pulsanti insieme in fondo, sempre visibili */
+    const ft = document.createElement('div'); ft.className = 'cd-foot'; ft.appendChild(box.querySelector('.cd-tot'));
+    if (acts){ acts.classList.add('cd-acts'); ft.appendChild(acts); }
+    box.appendChild(ft);
   }
   function renderCA(){
     const L = leadMin(), now = Date.now(), groups = tbGroups();
@@ -4451,7 +4596,7 @@ window.PLForno = (function(){
     if ($('caSt').dataset.h !== stHtml){ $('caSt').innerHTML = stHtml; $('caSt').dataset.h = stHtml; }
     /* colonna degli orari */
     const vis = groups.map(g => Object.assign({}, g, { lf: g.list.filter(o => cMatch(o) && okSt(o)) }));
-    const slHtml = '<button type="button" class="sl sl-all" data-csl="" aria-pressed="' + (!caSel) + '"><span class="sl-t">Tutti</span><span class="sl-m"><b>' + vis.reduce((t, g) => t + g.lf.length, 0) + ' ordini</b> · tutti gli orari</span></button>' +
+    const slHtml = '<button type="button" class="sl sl-all" data-csl="" aria-pressed="' + (!caSel) + '"><span class="sl-t">Tutti</span><span class="sl-m"><b>' + vis.reduce((t, g) => t + g.lf.length, 0) + ' ordini</b><i> · </i>tutti gli orari</span></button>' +
       vis.filter(g => g.lf.length || g.k === caSel).map(g => {
         const c = { pren: 0, work: 0, ready: 0, att: 0 }; g.lf.forEach(o => c[tbState(o, L)]++);
         const pz = g.lf.reduce((t, o) => t + pizzeOf(o), 0), eu = g.lf.reduce((t, o) => t + (Number(o.total) || 0), 0);
@@ -4459,7 +4604,7 @@ window.PLForno = (function(){
         const bar = ['pren', 'work', 'ready', 'att'].filter(k => c[k]).map(k => '<i class="b-' + k + '" style="flex:' + c[k] + '"></i>').join('');
         const tag = g.k === 'pagare' ? '<em class="pay">chiosco</em>' : g.late ? '<em class="late">in ritardo</em>' : g.nowS ? '<em class="now">adesso</em>' : g.k === 'subito' ? '<em>senza orario</em>' : g.k === 'altri' ? '<em>prossimi giorni</em>' : '';
         return '<button type="button" class="sl' + (g.k === 'pagare' ? ' is-pay' : '') + (g.late ? ' is-late' : '') + (g.nowS ? ' is-now' : '') + (webN ? ' is-web' : '') + '" data-csl="' + g.k + '" aria-pressed="' + (caSel === g.k) + '"><span class="sl-t' + (g.k === 'subito' || g.k === 'altri' || g.k === 'pagare' ? ' w' : '') + '">' + (g.k === 'pagare' ? 'Da pagare' : g.k === 'subito' ? 'Subito' : g.k === 'altri' ? 'Altri giorni' : g.k.slice(1)) + tag + '</span>' +
-          '<span class="sl-m"><b>' + g.lf.length + (g.lf.length === 1 ? ' cliente' : ' clienti') + '</b> · ' + pz + (pz === 1 ? ' pizza' : ' pizze') + '</span><span class="sl-bar">' + bar + '</span></button>';
+          '<span class="sl-m"><b>' + g.lf.length + (g.lf.length === 1 ? ' cliente' : ' clienti') + '</b><i> · </i>' + pz + (pz === 1 ? ' pizza' : ' pizze') + '</span><span class="sl-bar">' + bar + '</span></button>';
       }).join('');
     if ($('caSl').dataset.h !== slHtml){ $('caSl').innerHTML = slHtml; $('caSl').dataset.h = slHtml; }
     /* centro: gli ordini */
@@ -4491,10 +4636,13 @@ window.PLForno = (function(){
     caMemo.forEach((v, k) => { if (!state.orders.some(o => o.id === k)) caMemo.delete(k); });
     caDetail(L);
   }
-  $('caSt').addEventListener('click', e => { const b = e.target.closest('[data-cst]'); if (!b) return; caSt = b.dataset.cst; renderQueue(); });
-  $('caSl').addEventListener('click', e => { const b = e.target.closest('[data-csl]'); if (!b) return; caSel = b.dataset.csl; renderQueue(); try { $('ca').scrollIntoView({ block: 'nearest' }); } catch(err){} });
+  /* v114: chi tocca un pulsante non aspetta la fine dello scorrimento */
+  $('ca').addEventListener('click', () => { qScrollAt = -1e6; }, true); $('cqTabs').addEventListener('click', () => { qScrollAt = -1e6; }, true);
+  const caTop = () => { $('caG').scrollTop = 0; };
+  $('caSt').addEventListener('click', e => { const b = e.target.closest('[data-cst]'); if (!b) return; caSt = b.dataset.cst; renderQueue(); caTop(); });
+  $('caSl').addEventListener('click', e => { const b = e.target.closest('[data-csl]'); if (!b) return; caSel = b.dataset.csl; renderQueue(); caTop(); });
   $('caG').addEventListener('click', e => {
-    const h = e.target.closest('.tk-gh'); if (h){ caSel = h.dataset.csl || ''; renderQueue(); return; }
+    const h = e.target.closest('.tk-gh'); if (h){ caSel = h.dataset.csl || ''; renderQueue(); caTop(); return; }
     const t = e.target.closest('.tk'); if (!t) return;
     const id = t.dataset.id; webSeenAdd(id);
     const go = e.target.closest('.tk-go');
@@ -4523,6 +4671,8 @@ window.PLForno = (function(){
   const prenH = new Map();
   function renderQueue1(){
     const sFound = { prep: 0, fatti: 0 };
+    /* v114: con la cassa a tre parti le vecchie liste sono nascoste: non si costruiscono (metà del lavoro in meno a ogni ordine) */
+    const hid = caOn() && main.dataset.cq !== 'fatti', cards = l => hid ? [] : l.map(orderCard);
     renderLive();
     if (!main.dataset.qf) main.dataset.qf = 'forno';
     if (!main.dataset.cq) main.dataset.cq = 'prep';
@@ -4548,13 +4698,13 @@ window.PLForno = (function(){
         const txt = (p2[0] === 'Oggi' ? 'Ritiro alle ' + p2[1] : p2[0] + ' · ritiro alle ' + p2[1]) + ' · ' + list.length + (list.length === 1 ? ' ordine · ' : ' ordini · ') + pz + (pz === 1 ? ' pizza' : ' pizze');
         let h = prenH.get(k); if (!h){ h = document.createElement('li'); h.className = 'q-dayh'; prenH.set(k, h); }
         if (h.textContent !== txt) h.textContent = txt;
-        nodes.push(h); lf.forEach(o => nodes.push(orderCard(o)));
+        if (hid) return; nodes.push(h); lf.forEach(o => nodes.push(orderCard(o)));
       });
       syncList(L, nodes, '<li class="q-empty">Nessun prenotato trovato.</li>');
     }
     const att = daPagare();
     $('cntAtt').hidden = !att.length; $('cntAtt').textContent = att.length + ' da pagare';
-    $('qAttBox').hidden = !att.length; { const af = att.filter(cMatch); sFound.prep += af.length; syncList($('qAtt'), af.map(orderCard), ''); }
+    $('qAttBox').hidden = !att.length; { const af = att.filter(cMatch); sFound.prep += af.length; syncList($('qAtt'), cards(af), ''); }
     $('qsF').textContent = f.length + att.length;
     $('cntFila').textContent = f.length + ' in forno';
     const tP = att.length + pr.length + f.length, tF = p.length;
@@ -4572,13 +4722,13 @@ window.PLForno = (function(){
     $('qDone').innerHTML = '';
     const goneF = cQ ? gone.filter(cMatch) : gone;
     if (cQ && goneF.length && !$('doneBox').open) $('doneBox').open = true;
-    if ($('doneBox').open){ if (!goneF.length) $('qDone').innerHTML = '<li class="q-empty">' + (cQ ? 'Nessun consegnato trovato.' : 'Nessun ordine consegnato oggi.') + '</li>'; else goneF.slice(0, 40).forEach(o => { sFound.fatti++; $('qDone').appendChild(orderCard(o)); }); }
+    if ($('doneBox').open){ if (!goneF.length) $('qDone').innerHTML = '<li class="q-empty">' + (cQ ? 'Nessun consegnato trovato.' : 'Nessun ordine consegnato oggi.') + '</li>'; else goneF.slice(0, 40).forEach(o => { sFound.fatti++; if (!hid) $('qDone').appendChild(orderCard(o)); }); }
     $('cntPronti').textContent = p.length + (p.length === 1 ? ' pronto' : ' pronti');
     [['qFila', f, (state.settings.payFirst !== false ? 'Niente in preparazione. Qui arrivano gli ordini pagati del chiosco e quelli al banco o al telefono.' : 'Niente in preparazione. Gli ordini del chiosco compaiono qui.')], ['qPronti', p, 'Nessun ordine uscito in attesa di ritiro.']].forEach(([id, list, empty]) => {
       const ul = $(id);
       const lf = cQ ? list.filter(cMatch) : list;
       sFound[id === 'qPronti' ? 'fatti' : 'prep'] += lf.length;
-      syncList(ul, lf.map(orderCard), '<li class="q-empty">' + (cQ && list.length ? 'Nessun ordine trovato qui.' : empty) + '</li>');
+      syncList(ul, cards(lf), '<li class="q-empty">' + (cQ && list.length ? 'Nessun ordine trovato qui.' : empty) + '</li>');
     });
     try {
       const box = $('cSearchN'); box.parentNode.classList.toggle('on', !!cQ);
@@ -4753,7 +4903,7 @@ window.PLForno = (function(){
     $('cSearch').addEventListener('keydown', e => { if (e.key === 'Escape'){ $('cSearch').value = ''; csGo(); } });
     $('cSearchX').addEventListener('click', () => { $('cSearch').value = ''; csGo(); $('cSearch').focus(); });
   }
-  $('cqTabs').addEventListener('click', e => { const b = e.target.closest('[data-cq]'); if (!b) return; main.dataset.cq = b.dataset.cq; document.querySelectorAll('#cqTabs [data-cq]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderQueue(); const cm = document.querySelector('.cassa-main'); if (cm) cm.scrollTop = 0; });
+  $('cqTabs').addEventListener('click', e => { const b = e.target.closest('[data-cq]'); if (!b) return; main.dataset.cq = b.dataset.cq; document.querySelectorAll('#cqTabs [data-cq]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderQueue(); const cm = document.querySelector('.cassa-main'); if (cm) cm.scrollTop = 0; $('board').scrollTop = 0; });
   $('payGo').addEventListener('click', () => payByNumber(null));
   ['cFondo', 'cContati'].forEach(id => $(id).addEventListener('input', saveClose));
   $('cPrint').addEventListener('click', printClose);
@@ -5855,6 +6005,32 @@ window.PLForno = (function(){
     const it = detail.it, z = bkSizes(it)[detail.bk.size] || bkSizes(it)[0], items = bkItems(it); if (!items.length) return;
     detail.bk.cnt = {}; for (let i = 0; i < z.pz; i++){ const m = items[i % items.length]; detail.bk.cnt[m.name] = (detail.bk.cnt[m.name] || 0) + 1; }
   }
+  /* v114: elenco di pezzi HTML (uno per elemento): si cambiano solo quelli diversi, così il tocco risponde subito e l'elenco non «salta» */
+  function patchL(el, arr){
+    const old = el.__l;
+    if (old && old.length === arr.length && el.children.length === arr.length){
+      for (let i = 0; i < arr.length; i++) if (old[i] !== arr[i]){ const t = document.createElement('template'); t.innerHTML = arr[i]; el.children[i].replaceWith(t.content.firstElementChild); }
+    } else el.innerHTML = arr.join('');
+    el.__l = arr;
+  }
+  /* v114: ingredienti in evidenza e «altri». Quelli simili a uno già sulla pizza (es. Mozzarella di bufala sulla Margherita) prima sparivano: adesso si trovano negli «altri» */
+  function exSplit(own){
+    const free = (state.extras || []).filter(e => !e.more && !e.off && !own.includes(norm(e.n)));
+    const sim = e => own.some(o => o.includes(norm(e.n)) || norm(e.n).includes(o));
+    const by = (a, b) => a.localeCompare(b, 'it', { sensitivity: 'base' });
+    return { ev: free.filter(e => !sim(e)).sort((a, b) => by(String(a.n), String(b.n))), altri: moreIngs(own).concat(free.filter(sim).map(e => e.n)).filter((x, i, a) => a.findIndex(y => norm(y) === norm(x)) === i).sort(by) };
+  }
+  /* v114: le modifiche scelte, sotto la pizza: si toccano per toglierle */
+  function renderSum(){
+    const box = $('kdSum'), it = detail.it, l = [];
+    if (kindOf(it) === 'pizza'){
+      detail.extra.filter(e => e.d).forEach(e => l.push(['dt', 'd', e.d, e.n]));
+      toltiOf().forEach(x => l.push(['no', 't', x, 'senza ' + x])); doppiOf().forEach(x => l.push(['x2', 't', x, 'doppio ' + x]));
+      detail.extra.filter(e => !e.d).forEach(e => l.push(['add', 'e', e.n, '+ ' + e.n]));
+    }
+    box.hidden = !l.length;
+    box.innerHTML = l.length ? '<b>Modifiche: tocca per toglierle</b><div>' + l.map(x => '<button type="button" class="' + x[0] + '" data-su="' + x[1] + '" data-sv="' + esc(x[2]) + '">' + ic('x') + '<span>' + esc(x[3]) + '</span></button>').join('') + '</div>' : '';
+  }
   function renderDetail(artToo){
     const it = detail.it, fmt = kindOf(it) === 'formato';
     /* v91: il disegno della pizza nella finestra segue le modifiche (ingredienti tolti e aggiunti); le foto restano foto */
@@ -5876,28 +6052,44 @@ window.PLForno = (function(){
     const dk = dietOk(it) ? Object.keys(DIET).filter(k => DIET[k].on() && (k !== 'sl' || hasMilk) && (k !== 'bb' || kindOf(it) === 'pizza')) : [];
     $('kdDietWrap').hidden = !dk.length;
     if (dk.length){
-      $('kdDiet').innerHTML = dk.map(k => { const D = DIET[k], on = detail.extra.some(e => e.d === k); const pp = D.p(); return '<button data-diet="' + k + '" aria-pressed="' + on + '">' + (k === 'sg' ? 'Senza glutine' : k === 'in' ? 'Integrale' : k === 'bb' ? 'Baby' : 'Senza lattosio') + '<small>' + (k === 'bb' ? 'Pizza più piccola, per bambini' : D.n) + '</small>' + (pp > 0 ? '<em>+ ' + eur(pp) + '</em>' : pp < 0 ? '<em>− ' + eur(-pp) + '</em>' : '') + '</button>'; }).join('');
+      patchL($('kdDiet'), dk.map(k => { const D = DIET[k], on = detail.extra.some(e => e.d === k); const pp = D.p(); return '<button data-diet="' + k + '" aria-pressed="' + on + '">' + (k === 'sg' ? 'Senza glutine' : k === 'in' ? 'Integrale' : k === 'bb' ? 'Baby' : 'Senza lattosio') + '<small>' + (k === 'bb' ? 'Pizza più piccola, per bambini' : D.n) + '</small>' + (pp > 0 ? '<em>+ ' + eur(pp) + '</em>' : pp < 0 ? '<em>− ' + eur(-pp) + '</em>' : '') + '</button>'; }));
       const notes = dk.filter(k => detail.extra.some(e => e.d === k)).map(k => DIET[k].note);
       $('kdDietNote').hidden = !notes.length; $('kdDietNote').textContent = notes.join(' ');
     }
     $('kdToltiWrap').hidden = !ingr.length;
-    $('kdTolti').innerHTML = ingr.map(x => { const lv = detail.lv[x] == null ? 1 : detail.lv[x], at = ' data-ing="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-lv="0" aria-pressed="' + (lv === 0) + '"><span class="kt">' + ic('x') + 'Senza</span>' + (lessOf(x) ? '<em>−' + eur(lessOf(x)).replace('€ ', '€') + '</em>' : '') + '</button><button class="mid"' + at + ' data-lv="1" aria-pressed="' + (lv === 1) + '"><span class="kt">' + ic('check') + 'Normale</span></button><button class="dbl"' + at + ' data-lv="2" aria-pressed="' + (lv === 2) + '"><span class="kt">' + ic('plus') + 'Doppio</span><em>+' + eur(extraPrice(x)).replace('€ ', '€') + '</em></button></div></div>'; }).join('');
+    patchL($('kdTolti'), ingr.map(x => { const lv = detail.lv[x] == null ? 1 : detail.lv[x], at = ' data-ing="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-lv="0" aria-pressed="' + (lv === 0) + '"><span class="kt">' + ic('x') + 'Senza</span>' + (lessOf(x) ? '<em>−' + eur(lessOf(x)).replace('€ ', '€') + '</em>' : '') + '</button><button class="mid"' + at + ' data-lv="1" aria-pressed="' + (lv === 1) + '"><span class="kt">' + ic('check') + 'Normale</span></button><button class="dbl"' + at + ' data-lv="2" aria-pressed="' + (lv === 2) + '"><span class="kt">' + ic('plus') + 'Doppio</span><em>+' + eur(extraPrice(x)).replace('€ ', '€') + '</em></button></div></div>'; }));
     const own = ingr.map(norm);
-    const exOwn = (state.extras || []).filter(e => !e.more && !e.off && !own.some(o => o === norm(e.n) || o.includes(norm(e.n)) || norm(e.n).includes(o))).sort((a, b) => String(a.n).localeCompare(String(b.n), 'it', { sensitivity: 'base' }));
-    const others = moreIngs(own);
-    const moreOn = detail.more || detail.extra.some(x => !x.d && others.includes(x.n));
-    const xb = (attr, n, p) => { const on = detail.extra.some(x => x.n === n); return '<button ' + attr + '="' + esc(n) + '" aria-pressed="' + on + '"><span class="xl">' + ic(on ? 'check' : 'plus') + esc(n) + '</span><em>' + pTxt(p) + '</em></button>'; };
-    let xHtml = exOwn.map(e => xb('data-extra', e.n, e.p)).join('')
-      + (others.length ? '<button class="kd-more" data-xmore="1" aria-expanded="' + moreOn + '">' + (moreOn ? 'Nascondi gli altri ingredienti' : 'Altri ingredienti (' + others.length + ')') + '</button>' : '');
-    if (moreOn){
+    const xs = exSplit(own), exOwn = xs.ev, others = xs.altri, chosen = n => detail.extra.some(x => !x.d && x.n === n);
+    /* v114: «Nascondi» adesso chiude davvero; gli ingredienti già scelti restano sempre in vista */
+    const moreOn = detail.more == null ? others.some(chosen) : detail.more;
+    const xb = (attr, n, p) => { const on = chosen(n); return '<button ' + attr + '="' + esc(n) + '" aria-pressed="' + on + '"><span class="xl">' + ic(on ? 'check' : 'plus') + esc(n) + '</span><em>' + pTxt(p) + '</em></button>'; };
+    const xL = [];
+    /* v114: alla cassa si scrive il nome dell'ingrediente (es. «fri») e resta solo quello */
+    const banco = kMode !== 'cliente', xq = banco ? norm(detail.xq || '') : '';
+    if (banco && ingr.length) xL.push('<label class="kd-xs"><input type="search" id="kdXq" placeholder="Cerca un ingrediente da aggiungere" autocomplete="off" spellcheck="false" aria-label="Cerca un ingrediente"></label>');
+    if (xq){
+      const hit = n => norm(n).split(/\s+/).some(w => w.startsWith(xq)) || norm(n).includes(xq);
+      const l = exOwn.filter(e => hit(e.n)).map(e => xb('data-extra', e.n, e.p)).concat(others.filter(hit).map(nn => xb('data-xing', nn, extraPrice(nn))));
+      if (l.length) xL.push(...l); else xL.push('<p class="kd-xnone">' + (own.some(o => o.includes(xq)) ? 'È già sulla pizza: usa «Doppio» qui sopra.' : 'Nessun ingrediente con questo nome.') + '</p>');
+    } else {
+      exOwn.forEach(e => xL.push(xb('data-extra', e.n, e.p)));
+      if (!moreOn) others.filter(chosen).forEach(nn => xL.push(xb('data-xing', nn, extraPrice(nn))));
+      if (others.length) xL.push('<button class="kd-more" data-xmore="1" aria-expanded="' + moreOn + '">' + (moreOn ? 'Nascondi gli altri ingredienti' : 'Altri ingredienti (' + others.length + ')') + '</button>');
+    }
+    if (moreOn && !xq){
       /* v102: divisi per tipo (formaggi, salumi, verdure…), con i pulsanti per trovarli subito */
       const GN = ING_GROUPS.map(g => g[0]).concat('Altro'), byG = {};
       others.forEach(nn => { const k = ingKey(nn), gi = ING_GROUPS.findIndex(g => g[1].test(k)), g = gi < 0 ? GN.length - 1 : gi; (byG[g] = byG[g] || []).push(nn); });
       const gs = Object.keys(byG).map(Number).sort((a, b) => a - b), xg = detail.xg != null && byG[detail.xg] ? detail.xg : -1;
-      if (gs.length > 1) xHtml += '<div class="kd-xg"><button data-xg="-1" aria-pressed="' + (xg < 0) + '">Tutti<small>' + others.length + '</small></button>' + gs.map(g => '<button data-xg="' + g + '" aria-pressed="' + (xg === g) + '">' + esc(GN[g]) + '<small>' + byG[g].length + '</small></button>').join('') + '</div>';
-      xHtml += gs.filter(g => xg < 0 || g === xg).map(g => (gs.length > 1 ? '<p class="kd-xh">' + esc(GN[g]) + '</p>' : '') + byG[g].map(nn => xb('data-xing', nn, extraPrice(nn))).join('')).join('');
+      if (gs.length > 1) xL.push('<div class="kd-xg"><button data-xg="-1" aria-pressed="' + (xg < 0) + '">Tutti<small>' + others.length + '</small></button>' + gs.map(g => '<button data-xg="' + g + '" aria-pressed="' + (xg === g) + '">' + esc(GN[g]) + '<small>' + byG[g].length + '</small></button>').join('') + '</div>');
+      gs.filter(g => xg < 0 || g === xg).forEach(g => { if (gs.length > 1) xL.push('<p class="kd-xh">' + esc(GN[g]) + '</p>'); byG[g].forEach(nn => xL.push(xb('data-xing', nn, extraPrice(nn)))); });
     }
-    $('kdExtra').innerHTML = xHtml;
+    { const xe = $('kdExtra'), foc = document.activeElement && document.activeElement.id === 'kdXq', inp = xe.querySelector('.kd-xs');
+      patchL(xe, xL);
+      /* la casella di ricerca resta la stessa mentre si scrive */
+      const ni = xe.querySelector('.kd-xs'); if (inp && ni && ni !== inp) ni.replaceWith(inp);
+      const q = $('kdXq'); if (q){ if (q.value !== (detail.xq || '')) q.value = detail.xq || ''; if (foc && document.activeElement !== q) q.focus(); } }
+    renderSum();
     $('kdGustiWrap').hidden = !fmt;
     $('kDetail').querySelector('.k-detail').classList.toggle('fmt', fmt);
     if (fmt){
@@ -5921,19 +6113,21 @@ window.PLForno = (function(){
       if (gi >= 0 && detail.gusti[gi] && fixedHere(byName(detail.gusti[gi]))) detail.gEdit = -1;
       if (detail.gEdit >= 0 && detail.gusti[gi]){
         const g = detail.gusti[gi], m = gmOf(gi), gi1 = gIngs(g), own = gi1.map(norm);
-        const exM = (state.extras || []).filter(e => !e.more && !e.off && !own.some(o => o === norm(e.n) || o.includes(norm(e.n)) || norm(e.n).includes(o))).sort((a, b) => String(a.n).localeCompare(String(b.n), 'it', { sensitivity: 'base' }));
-        const oth = moreIngs(own), moreOn = m.more || m.ex.some(x => oth.includes(x.n));
+        const xs = exSplit(own), exM = xs.ev, oth = xs.altri, hasX = n => m.ex.some(x => x.n === n), moreOn = m.more == null ? oth.some(hasX) : m.more;
         gw.hidden = false;
-        gw.innerHTML = '<div class="kg-h"><b>Ingredienti: ' + esc(gLab(detail.gusti, gi)) + '</b><button type="button" class="kg-ok" data-gclose="1">Fatto</button></div>'
+        const gwH = '<div class="kg-h"><b>Ingredienti: ' + esc(gLab(detail.gusti, gi)) + '</b><button type="button" class="kg-ok" data-gclose="1">Fatto</button></div>'
           + '<div class="kd-ings">' + gi1.map(x => { const lv = m.lv[x] == null ? 1 : m.lv[x], at = ' data-ging="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-glv="0" aria-pressed="' + (lv === 0) + '"><span class="kt">' + ic('x') + 'Senza</span></button><button class="mid"' + at + ' data-glv="1" aria-pressed="' + (lv === 1) + '"><span class="kt">' + ic('check') + 'Normale</span></button><button class="dbl"' + at + ' data-glv="2" aria-pressed="' + (lv === 2) + '"><span class="kt">' + ic('plus') + 'Doppio</span><em>+ ' + pTxt(extraPrice(x)).replace('gratis', '0 €') + '</em></button></div></div>'; }).join('') + '</div>'
           + '<p class="kd-lab" style="margin-top:6px">Aggiungi a questo gusto</p><div class="kd-chips kd-extra">'
           + exM.map(e => '<button data-gx="' + esc(e.n) + '" aria-pressed="' + m.ex.some(x => x.n === e.n) + '">+ ' + esc(e.n) + '<em>' + pTxt(e.p) + '</em></button>').join('')
+          + (moreOn ? '' : oth.filter(hasX).map(nm => '<button data-gx="' + esc(nm) + '" aria-pressed="true">+ ' + esc(nm) + '<em>' + pTxt(extraPrice(nm)) + '</em></button>').join(''))
           + (oth.length ? '<button class="kd-more" data-gmore="1" aria-expanded="' + moreOn + '">' + (moreOn ? 'Nascondi gli altri ingredienti' : '+ Altri ingredienti (' + oth.length + ')') + '</button>' : '')
           + (moreOn ? oth.map(nm => '<button data-gx="' + esc(nm) + '" aria-pressed="' + m.ex.some(x => x.n === nm) + '">+ ' + esc(nm) + '<em>' + pTxt(extraPrice(nm)) + '</em></button>').join('') : '') + '</div>';
-      } else { gw.hidden = true; gw.innerHTML = ''; }
+        if (detail.gwH !== gwH || !gw.firstChild){ detail.gwH = gwH; gw.innerHTML = gwH; }
+      } else { gw.hidden = true; gw.innerHTML = ''; detail.gwH = ''; }
       const pc = CATS.filter(c => PIZZA_CATS.includes(c.id) && state.menu.some(m => m.cat === c.id && !m.off));
+      if (detail.pk !== pickCat){ detail.pk = pickCat;   /* v114: le pizze da scegliere si disegnano solo quando si cambia categoria */
       $('kdPickCats').innerHTML = pc.map(c => '<button data-pcat="' + c.id + '" aria-pressed="' + (c.id === pickCat) + '">' + c.label + '</button>').join('');
-      $('kdPick').innerHTML = state.menu.filter(m => m.cat === pickCat && !m.off).map(m => '<button data-pick="' + m.id + '">' + art(m) + '<span>' + esc(m.name) + '</span><em>' + eur(m.price) + '</em></button>').join('');
+      $('kdPick').innerHTML = state.menu.filter(m => m.cat === pickCat && !m.off).map(m => '<button data-pick="' + m.id + '">' + art(m) + '<span>' + esc(m.name) + '</span><em>' + eur(m.price) + '</em></button>').join(''); }
     }
     $('kdQ').textContent = detail.q;
     const up = unitPrice(), missing = (fmt && it.mode !== 'parti' && !detail.gusti.length) || (bk && bkLeft > 0);
@@ -5942,6 +6136,12 @@ window.PLForno = (function(){
     $('kdAddPrice').textContent = up == null ? '' : eur(up * detail.q);
     if (kMode === 'banco') cfdPush();
   }
+  $('kDetail').addEventListener('input', e => { if (detail && e.target.id === 'kdXq'){ detail.xq = e.target.value; renderDetail(false); } });
+  $('kDetail').addEventListener('keydown', e => {   /* v114: Invio aggiunge il primo ingrediente trovato */
+    if (!detail || e.target.id !== 'kdXq') return;
+    if (e.key === 'Enter'){ e.preventDefault(); const b = norm(detail.xq || '') && $('kdExtra').querySelector('[data-extra],[data-xing]'); if (b){ b.click(); detail.xq = ''; renderDetail(false); } }
+    else if (e.key === 'Escape' && detail.xq){ e.stopPropagation(); e.preventDefault(); detail.xq = ''; renderDetail(false); }
+  });
   $('kDetail').addEventListener('click', e => {
     if (!detail) return;
     if (e.target === $('kDetail')) return closeDetail();
@@ -5959,7 +6159,8 @@ window.PLForno = (function(){
     else if (d.ing != null){ detail.lv[d.ing] = +d.lv; }
     else if (d.diet){ const D = DIET[d.diet]; if (D){ detail.extra = detail.extra.some(x => x.d === d.diet) ? detail.extra.filter(x => x.d !== d.diet) : [{ n: D.n, p: D.p(), d: d.diet }].concat(detail.extra.filter(x => !((d.diet === 'sg' && x.d === 'in') || (d.diet === 'in' && x.d === 'sg')))).sort((a, b) => (a.d ? (a.d === 'sl' ? 1 : 0) : 2) - (b.d ? (b.d === 'sl' ? 1 : 0) : 2)); } }
     else if (d.extra != null){ const e = (state.extras || []).find(x => x.n === d.extra); if (e){ detail.extra = detail.extra.some(x => x.n === e.n) ? detail.extra.filter(x => x.n !== e.n) : detail.extra.concat({ n: e.n, p: e.p }); } }
-    else if (d.xmore != null){ const mi = moreIngs([]); detail.more = !(detail.more || detail.extra.some(x => !x.d && mi.includes(x.n))); }
+    else if (d.xmore != null){ detail.more = t.getAttribute('aria-expanded') !== 'true'; }
+    else if (d.su){ const v = d.sv; if (d.su === 't') delete detail.lv[v]; else if (d.su === 'd') detail.extra = detail.extra.filter(x => x.d !== v); else detail.extra = detail.extra.filter(x => x.d || x.n !== v); }
     else if (d.xg != null){ detail.xg = +d.xg; }
     else if (d.xing != null){ const n = d.xing; detail.extra = detail.extra.some(x => x.n === n) ? detail.extra.filter(x => x.n !== n) : detail.extra.concat({ n, p: extraPrice(n) }); }
     else if (d.slot != null){ const i = +d.slot; detail.gusti.splice(i, 1); detail.gm.splice(i, 1); if (detail.gEdit === i) detail.gEdit = -1; else if (detail.gEdit > i) detail.gEdit--; artToo = true; }
@@ -5967,7 +6168,7 @@ window.PLForno = (function(){
     else if (d.gclose != null){ detail.gEdit = -1; }
     else if (d.ging != null){ const m = gmOf(detail.gEdit); const v = +d.glv; if (v === 1) delete m.lv[d.ging]; else m.lv[d.ging] = v; }
     else if (d.gx != null){ const m = gmOf(detail.gEdit), n = d.gx; m.ex = m.ex.some(x => x.n === n) ? m.ex.filter(x => x.n !== n) : m.ex.concat({ n, p: ((state.extras || []).find(x => x.n === n) || { p: extraPrice(n) }).p }); }
-    else if (d.gmore != null){ const m = gmOf(detail.gEdit); m.more = !(m.more || m.ex.some(x => moreIngs([]).includes(x.n))); }
+    else if (d.gmore != null){ const m = gmOf(detail.gEdit); m.more = t.getAttribute('aria-expanded') !== 'true'; }
     else if (d.pcat){ pickCat = d.pcat; }
     else if (d.pick){ const m = byId(d.pick), n = detail.it.gusti || 2; if (m){ if (detail.gusti.length < n){ detail.gusti.push(m.name); detail.gm[detail.gusti.length - 1] = { lv: {}, ex: [] }; } else { detail.gusti[n - 1] = m.name; detail.gm[n - 1] = { lv: {}, ex: [] }; if (detail.gEdit === n - 1) detail.gEdit = -1; } artToo = true; } }
     else if (t.id === 'kdMinus') detail.q = Math.max(1, detail.q - 1);
@@ -6302,7 +6503,7 @@ window.PLForno = (function(){
   }
   function openBanco(mode){
     kMode = mode === 'telefono' ? 'telefono' : 'banco'; resetKiosk();
-    $('kiosk').classList.add('modal'); $('kClose').hidden = false; $('kModeLabel').textContent = kMode === 'telefono' ? 'Ordine al telefono' : 'Ordine al banco';
+    document.body.classList.add('bk-on'); $('kiosk').classList.add('modal'); $('kClose').hidden = false; $('kModeLabel').textContent = kMode === 'telefono' ? 'Ordine al telefono' : 'Ordine al banco';
     $('kWelcome').hidden = true; $('kMenu').hidden = false; renderKiosk(true);
     const phone = kMode === 'telefono';
     $('kCust').hidden = !phone; $('kMenu').classList.toggle('phone', phone); $('kSearch').hidden = false;
@@ -6431,7 +6632,7 @@ window.PLForno = (function(){
     cfdClear(); presetDue = 0;
     kMode = 'cliente'; editId = null; resetKiosk();
     $('kCust').hidden = true; $('kMenu').classList.remove('phone'); $('kSearch').hidden = true;
-    $('kiosk').classList.remove('modal'); $('kClose').hidden = true; $('kModeLabel').textContent = '';
+    document.body.classList.remove('bk-on'); $('kiosk').classList.remove('modal'); $('kClose').hidden = true; $('kModeLabel').textContent = '';
   }
   $('kClose').addEventListener('click', closeBanco);
   function algRows(dark){
@@ -7692,7 +7893,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 113;
+  const APPVER = 114;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -8079,17 +8280,21 @@ window.PLForno = (function(){
     fitRaf = 0;
     const tc = $('toasts'), side = $('caSide'), det = $('caDet'); if (!tc) return;
     const rs = side && document.body.classList.contains('ca-on') ? side.getBoundingClientRect() : null;
-    if (!rs || !rs.width){ ['--tmax', '--tw', '--tr'].forEach(k => tc.style.removeProperty(k)); tc.classList.remove('tight'); return; }
-    const db = det.getBoundingClientRect(), top = Math.max(76, Math.min(innerHeight, db.bottom) + 10);
-    const av = innerHeight - top - 12; tc.classList.toggle('tight', av < 210);
+    if (!rs || !rs.width || !tc.firstElementChild){ ['--tmax', '--tw', '--tr'].forEach(k => tc.style.removeProperty(k)); tc.classList.remove('tight'); if (side) side.classList.remove('rsv');
+      /* nella scheda «Fatti» l'avviso sta su una riga in basso: si tocca per aprirlo */
+      if (tc.firstElementChild && document.body.classList.contains('ca-on') && main.dataset.view === 'cassa'){ tc.classList.add('tight'); tc.style.setProperty('--tw', '320px'); tc.style.setProperty('--tr', '14px'); tc.style.setProperty('--tmax', '64px'); }
+      return; }
+    /* v114: spazio libero sotto la scheda; se non basta, la scheda si accorcia un po' e l'avviso sta su una riga */
+    const av = innerHeight - 40 - (rs.top + det.offsetHeight + 24), tight = av < 210;
+    tc.classList.toggle('tight', tight); side.classList.toggle('rsv', tight);
     tc.style.setProperty('--tmax', Math.round(Math.max(64, av)) + 'px');
     tc.style.setProperty('--tw', Math.round(rs.width) + 'px');
     tc.style.setProperty('--tr', Math.round(Math.max(8, innerWidth - rs.right)) + 'px');
   }
-  const fitSoon = () => { if (!fitRaf && $('toasts').firstElementChild) fitRaf = requestAnimationFrame(fitToasts); };
+  const fitSoon = () => { if (!fitRaf && ($('toasts').firstElementChild || $('caSide').classList.contains('rsv'))) fitRaf = requestAnimationFrame(fitToasts); };
   try { new MutationObserver(fitSoon).observe($('caDet'), { childList: true }); new MutationObserver(fitSoon).observe($('toasts'), { childList: true }); } catch(e){}
   $('toasts').addEventListener('click', e => { const t = e.target.closest('.toast'); if (t && $('toasts').classList.contains('tight') && !e.target.closest('button,a')) t.classList.toggle('open'); });
-  window.addEventListener('resize', fitSoon); document.addEventListener('scroll', fitSoon, { passive: true, capture: true });
+  window.addEventListener('resize', fitSoon); $('cqTabs').addEventListener('click', fitSoon); window.addEventListener('hashchange', () => setTimeout(fitSoon, 60));
   function sysNotify(title, body){ try { if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body }); } catch(e){} }
   function checkBookings(){
     if (!cassaOn) return;
