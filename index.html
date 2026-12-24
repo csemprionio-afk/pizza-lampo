@@ -191,7 +191,7 @@ details.live{border:1px solid var(--line);border-radius:14px;padding:8px 12px;ba
 .live summary{display:flex;align-items:center;gap:8px;font-size:14px}
 .live-dot{width:9px;height:9px;border-radius:50%;background:#E3262B;position:relative}
 .live-dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(227,38,43,.6);animation:livep 1.6s infinite;will-change:transform,opacity}
-html.lite *,html.lite *::before,html.lite *::after{animation-iteration-count:1!important;animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.08s!important}
+html.lite *,html.lite *::before,html.lite *::after{animation-iteration-count:1!important;animation-duration:.01s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}
 html.lite .k-card,html.lite .order,html.lite .k-tile{box-shadow:none!important}
 
 /* v68: chiosco sul secondo schermo */
@@ -2192,6 +2192,17 @@ body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6
 @media (max-width:1240px){.k-detail .kd-foot .k-go{font-size:18px;padding:0 12px;gap:8px}}
 @media (min-width:901px) and (max-width:980px){.k-detail .kd-foot .k-go{font-size:16px}}
 @media (max-width:480px){.k-detail .kd-tri{width:100%}.k-detail .kd-tri button{flex:1 1 0;min-width:0;padding:0 4px;font-size:15px}.k-detail .kd-foot .k-go{font-size:16px;padding:0 10px;gap:6px}.k-detail .kd-extra button:not(.kd-more){font-size:15.5px;padding:0 8px;gap:4px}.k-detail .kd-extra button .xl{gap:4px;overflow-wrap:break-word}.k-detail .kd-extra button em{font-size:14px}}
+/* v117: ingredienti veri sulla pizza (solo chiosco del cliente) */
+.kd-tops{position:absolute;inset:0;pointer-events:none;z-index:1}
+.kd-tops canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes tpIn{from{opacity:0;transform:translate3d(0,-16px,0) scale(1.1)}to{opacity:1;transform:none}}
+.kd-tops canvas.in{animation:tpIn .26s ease-out}
+html.lite .kd-tops canvas.in{animation:tpIn .26s ease-out!important}
+/* v117: lo spazio della barra di scorrimento è sempre riservato: cambiando pagina le schede non si allargano e non si restringono più */
+@media (min-width:901px){.kiosk:not(.modal) .k-main,.kiosk:not(.modal) .k-box.k-detail{scrollbar-gutter:stable}}
+/* v118: pizza al metro più grande nella finestra */
+@media (min-width:901px){.k-box.k-detail.fmt.mtr{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+@media (max-width:900px){.k-detail.fmt.mtr .kd-art.wide{max-width:min(560px,100%)}}
 </style>
 </head>
 <body>
@@ -2236,7 +2247,7 @@ body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 116</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 118</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -4231,6 +4242,9 @@ window.PLForno = (function(){
     if (!it) return '';
     const pu = it.img ? photoUrl(it.img) : '';
     if (pu) return '<img class="art-photo" src="' + esc(pu) + '" alt="" decoding="async">';
+    return cmpArt(it, gusti, () => artDraw(it, gusti)) || artDraw(it, gusti);
+  }
+  function artDraw(it, gusti){
     const k0 = kindOf(it); if (k0 !== 'formato') gusti = null;
     const key = [it.id, it.name, it.ing, it.cat, it.cup || '', it.shape, it.gusti, (gusti || []).join('+')].join('|');
     if (artCache.has(key)) return liteArt(it, artCache.get(key));
@@ -5714,6 +5728,7 @@ window.PLForno = (function(){
     show();
     if (list.length > 1) novT = setInterval(show, 6000);
   }
+  $('kWelcome').addEventListener('click', () => { if (kMode === 'cliente') setTimeout(() => { (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => tpLoad()); }, 1500); });
   $('kMenu').addEventListener('click', e => {
     const t = e.target.closest('[data-cat],[data-open],[data-qadd],[data-qdec],[data-ladd],[data-ldec],[data-ledit]');
     if (!t) return;
@@ -5931,12 +5946,14 @@ window.PLForno = (function(){
   /* Scheda prodotto e scelta dei gusti */
   function openDetail(it){
     if (!it || it.off) return;
+    if (kMode === 'cliente') tpLoad();
     detail = { it, q: 1, tolti: [], gusti: [], lv: {}, extra: [], gm: [], gEdit: -1 };
     if (isBk(it)) detail.bk = { size: Math.min(1, bkSizes(it).length - 1), cnt: {}, pat: false, salse: [] };
     pickCat = PIZZA_CATS.find(c => state.menu.some(m => m.cat === c && !m.off)) || 'rosse';
     $('kdArt').className = 'kd-art ' + (kindOf(it) === 'formato' && it.shape === 'metro' && !it.img ? 'wide ' : '') + motionOf(it);
     renderDetail(true);
     $('kDetail').hidden = false;
+    try { const bx = $('kDetail').querySelector('.k-detail'); bx.scrollTop = 0; for (const x of bx.children) if (x.scrollTop) x.scrollTop = 0; } catch(e){}
   }
   function closeDetail(){ $('kDetail').hidden = true; detail = null; if (kMode === 'banco') cfdPush(); }
   const norm = x => String(x).toLowerCase().replace(/[’']/g, '').trim();
@@ -6101,16 +6118,289 @@ window.PLForno = (function(){
     box.hidden = !l.length;
     box.innerHTML = l.length ? '<b>Modifiche: tocca per toglierle</b><div>' + l.map(x => '<button type="button" class="' + x[0] + '" data-su="' + x[1] + '" data-sv="' + esc(x[2]) + '">' + ic('x') + '<span>' + esc(x[3]) + '</span></button>').join('') + '</div>' : '';
   }
+  /* ===== v117–v118: ingredienti veri sopra la pizza e foto composte =====
+     v118: le pizze SENZA foto ricevono una foto composta dai loro ingredienti (basi vere + le stesse immagini degli ingredienti).
+     Le prepara un aiutante separato (Worker), fuori dalla pagina: chiosco e cassa non aspettano mai. Poi restano salvate nel browser.
+     Le foto caricate dal titolare non si toccano. Se manca un file, resta tutto com'era (i disegni). */
+  const TPK = function(){
+    const rng = seed => { let s = seed || 1; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
+    const AR = 400 / 130, TAU = Math.PI * 2;
+    /* G = { m: metro, n: quante parti, i: quale parte, mode: 'full' | 'cal' | 'rim' }; misure rispetto alla pizza (metro: rispetto all'altezza) */
+    function size(s, G){ return G.mode === 'cal' ? s * .82 : G.mode === 'rim' ? s * .8 : G.m ? s * (s > .3 ? .85 : .95) : G.n > 2 ? s * .78 : G.n === 2 ? s * (s > .3 ? .8 : .92) : s; }
+    function many(s, num, G){
+      const big = s > .3;
+      if (G.mode === 'cal') return big ? 1 : Math.min(6, num);
+      if (G.mode === 'rim') return big ? 1 : Math.min(9, num + 1);
+      if (G.m) return big ? Math.max(1, Math.round(3 / G.n)) : Math.max(3, Math.min(40, Math.round(num * 4.4 / G.n)));
+      if (G.n < 2) return big ? 1 : G.w ? Math.round(num * G.w) : num;
+      return big ? 1 : Math.max(2, Math.round(num * (G.n === 2 ? 1.3 : 1.9) / G.n));
+    }
+    function spot(sz, big, G, r){
+      if (G.mode === 'cal') return G.w ? [.22 + r() * .56, .665 + r() * .13] : [.24 + r() * .52, .72 + r() * .14];   /* calzone: gli ingredienti stanno davanti, non sopra la pasta chiusa */
+      if (G.mode === 'rim'){ const a = r() * TAU, d = .455 - sz * .3 + r() * .012; return [.5 + Math.cos(a) * d, .5 + Math.sin(a) * d]; }   /* focaccia chiusa: spuntano dal bordo */
+      if (G.m){
+        const w = (AR - .34) / G.n, x0 = .17 + w * G.i, l = G.i ? sz * .34 : sz * .22, q = G.i < G.n - 1 ? sz * .34 : sz * .22, t = .17 + sz * .28;
+        if (big) return [x0 + w * (.3 + r() * .4), .5 + (r() - .5) * .16];
+        return [x0 + l + r() * Math.max(.01, w - l - q), t + r() * (1 - t * 2)];
+      }
+      if (G.n > 1){
+        const st = TAU / G.n, a0 = -Math.PI / 2 + st * G.i;
+        if (big){ const a = a0 + st / 2 + (r() - .5) * .3; return [.5 + Math.cos(a) * .18, .5 + Math.sin(a) * .18]; }
+        for (let k = 0; ; k++){
+          const u = r() * st, d = Math.sqrt(r()) * (.365 - sz * .36), e = Math.min(u, st - u);
+          if (k > 14 || d * Math.sin(Math.min(e, Math.PI / 2)) >= sz * .36) return [.5 + Math.cos(a0 + u) * d, .5 + Math.sin(a0 + u) * d];
+        }
+      }
+      const a = r() * TAU, d = Math.sqrt(r()) * (big ? .05 : G.w ? .365 - sz * .36 : .315 - sz * .32); return [.5 + Math.cos(a) * d, .5 + Math.sin(a) * d];
+    }
+    function place(t, G, all, r){
+      const big = t.s > .3, sz = size(t.s, G), num = many(t.s, t.n, G), pts = [];
+      for (let i = 0; i < num; i++){
+        let best = null, bd = -1e9;
+        for (let j = 0; j < 26; j++){
+          const p = spot(sz, big, G, r); let m = 9;
+          for (const q of pts) m = Math.min(m, Math.hypot(q[0] - p[0], q[1] - p[1]) - sz * .5 - q[2] * .5);
+          for (const q of all) m = Math.min(m, Math.hypot(q[0] - p[0], q[1] - p[1]) - sz * .28 - q[2] * .28);
+          if (m > bd){ bd = m; best = [p[0], p[1], sz]; }
+        }
+        pts.push(best);
+      }
+      return pts;
+    }
+    function draw(g, img, U, t, pts, r){
+      if (t.ix[0] === -9){ g.fillStyle = '#FFFDF7'; pts.forEach(q => { for (let i = 0; i < 34; i++){ const a = r() * TAU, d = Math.pow(r(), .7) * q[2] * U * .8; g.globalAlpha = .25 + r() * .6; g.beginPath(); g.arc(q[0] * U + Math.cos(a) * d, q[1] * U + Math.sin(a) * d, U * (.0012 + r() * .0028), 0, TAU); g.fill(); } }); g.globalAlpha = 1; return; }
+      const big = t.s > .3;
+      g.shadowColor = 'rgba(35,8,0,.5)'; g.shadowBlur = U * .014; g.shadowOffsetY = U * .007;
+      pts.forEach((q, i) => {
+        const ix = t.ix[i % t.ix.length]; if (ix < 0) return;
+        const S = q[2] * U * (big ? 1 : .88 + r() * .24);
+        g.save(); g.translate(q[0] * U, q[1] * U); g.rotate(big ? 0 : r() * 6.2832); g.drawImage(img, (ix % 10) * 176, Math.floor(ix / 10) * 176, 176, 176, -S / 2, -S / 2, S, S); g.restore();
+      });
+      g.shadowColor = 'transparent';
+    }
+    /* la base: 0 rossa, 1 margherita, 2 bianca, 3 vuota, 4 nutella, 5 focaccia, 6 sotto lu focu, 7 calzone */
+    function base(g, bs, W, H, m, bb, mode){
+      const n = bb.length;
+      bb.forEach((b, i) => {
+        g.save();
+        if (m){
+          if (b > 3) b = 3;
+          const w = (AR - .34) / n, U = H; g.beginPath();
+          const x0 = i ? (.17 + w * i) * U - .4 : 0, x1 = i < n - 1 ? (.17 + w * (i + 1)) * U + .4 : W; g.rect(x0, 0, x1 - x0, H); if (n > 1) g.clip();
+          g.drawImage(bs, (b % 2) * 1024, 1024 + (b >> 1) * 336, 1024, 336, 0, 0, W, H);
+        } else {
+          if (n > 1){ const st = TAU / n, a0 = -Math.PI / 2 + st * i; g.beginPath(); g.moveTo(W / 2, W / 2); g.arc(W / 2, W / 2, W, a0 - .003, a0 + st + .003); g.closePath(); g.clip(); }
+          const f = mode === 'rim' ? .88 : 1, o = (1 - f) / 2, dy = b === 7 ? -.06 : 0;
+          if (f < 1){ g.shadowColor = 'rgba(35,8,0,.55)'; g.shadowBlur = W * .02; g.shadowOffsetY = W * .008; }
+          g.drawImage(bs, (b % 4) * 512, (b >> 2) * 512, 512, 512, o * W, (o + dy) * W, f * W, f * W);
+        }
+        g.restore();
+      });
+    }
+    const zOf = t => t.s > .3 ? 60 : Math.round(50 - t.s * 100);   /* fette grandi sotto, pezzi piccoli sopra, burrata e uovo in cima */
+    /* gli ingredienti di una parte, già ordinati da sotto a sopra; pos ricorda dove sono i pezzi già messi */
+    function part(g, img, U, L, G, pos){
+      const all = []; L.forEach(t => { const o = pos.get(t.k); if (o) all.push(...o); });
+      L.forEach(t => { if (!pos.has(t.k)){ const p = place(t, G, all, rng(t.sd)); pos.set(t.k, p); all.push(...p); } });
+      L.map((t, i) => [zOf(t), i, t]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(x => draw(g, img, U, x[2], pos.get(x[2].k), rng(x[2].sd ^ 77)));
+    }
+    function all(g, img, bs, W, H, sp){
+      const go = () => sp.parts.forEach((p, i) => part(g, img, sp.m ? H : W, p.L, { m: sp.m, n: sp.parts.length, i, mode: sp.mode, w: sp.w }, new Map()));
+      if (sp.mode === 'rim') go();
+      base(g, bs, W, H, sp.m, sp.parts.map(p => p.b), sp.mode);
+      if (sp.mode !== 'rim') go();
+    }
+    return { AR, place, draw, base, part, all, zOf, rng };
+  };
+  const PIT = TPK();
+  const TP_N = "basilico broccoli carciofo cicoria cipolla cipollar datterino fiori friarielli friggitello champignon mais melanzana oliva peperone pomodorino acciuga bresaola gambero guanciale mortadella nduja pancetta porchetta cotto crudo salame salsiccia speck tonno wurstel uovo burrata mozzarella bufala gorgonzola parmigiano pecorino ricotta scamorza affumicata stracciatella stracchino taleggio cpecorino ccarciofi cfunghi cpistacchio pomsecco patata patatine porcino radicchio rucola spinaci zucchina prezzemolo rosmarino origano pepe tartufo noce pinoli pera alici gnocciola gpistacchio wafer rosa tartufata balsamico miele olio pomodoro sale tgrattugiato cioccolato mela fragola banana".split(' ');
+  /* nome nell'elenco → immagine, grandezza (rispetto alla pizza), quanti pezzi */
+  const TP = [[/^(crema|salsa).*tartuf|tartufata/, 'tartufata', .13, 6], [/tartufo/, 'tgrattugiato', .15, 6], [/crema di pecorino/, 'cpecorino', .12, 6], [/crema di carciof/, 'ccarciofi', .12, 6], [/crema.*funghi/, 'cfunghi', .12, 6], [/crema di pistacchio/, 'cpistacchio', .13, 6],
+    [/granella di pistacchio|^pistacchi/, 'gpistacchio', .15, 7], [/nocciol/, 'gnocciola', .15, 7], [/kinder/, 'wafer', .13, 6], [/nutella|cioccolat/, 'cioccolato', .14, 6], [/fragol/, 'fragola', .13, 7], [/banan/, 'banana', .12, 7],
+    [/salsa rosa/, 'rosa', .13, 5], [/balsamic/, 'balsamico', .22, 4], [/miele/, 'miele', .22, 4], [/^olio/, 'olio', .15, 5], [/^sale$/, 'sale', .15, 6], [/zucchero/, 'zucchero', .16, 8], [/^pepe\b/, 'pepe', .18, 6],
+    [/acciug/, 'acciuga', .17, 7], [/^alici/, 'alici', .17, 7], [/bresaola/, 'bresaola', .22, 6], [/gamber/, 'gambero', .13, 8], [/guanciale/, 'guanciale', .16, 7], [/mortadella/, 'mortadella', .23, 5], [/nduja/, 'nduja', .11, 7], [/pancetta|bacon/, 'pancetta', .19, 6], [/porchetta/, 'porchetta', .21, 5],
+    [/cotto/, 'cotto', .22, 6], [/prosciutto|crudo/, 'crudo', .23, 6], [/salame|salamino/, 'salame', .15, 9], [/salsiccia/, 'salsiccia', .1, 10], [/speck/, 'speck', .21, 6], [/tonno/, 'tonno', .14, 7], [/wurstel|würstel/, 'wurstel', .1, 10], [/^uov/, 'uovo', .34, 1],
+    [/burrata/, 'burrata', .36, 1], [/bufala/, 'bufala', .14, 6], [/gorgonzola/, 'gorgonzola', .11, 7], [/stracciatella/, 'stracciatella', .17, 5], [/stracchino/, 'stracchino', .16, 6], [/taleggio/, 'taleggio', .15, 6], [/ricotta/, 'ricotta', .12, 7], [/affumicata/, 'affumicata', .15, 6], [/scamorza/, 'scamorza', .16, 6], [/parmigian|grana/, 'parmigiano', .13, 8], [/pecorino/, 'pecorino', .13, 8], [/mozzarella|fior ?di ?latte|formagg/, 'mozzarella', .17, 6],
+    [/basilico/, 'basilico', .13, 6], [/broccol/, 'broccoli', .13, 7], [/carciof/, 'carciofo', .14, 7], [/cicoria/, 'cicoria', .16, 6], [/cipolla rossa/, 'cipollar', .15, 8], [/cipoll/, 'cipolla', .15, 8], [/datterin/, 'datterino', .1, 9], [/fiori/, 'fiori', .18, 6], [/friarielli/, 'friarielli', .17, 6], [/friggitell/, 'friggitello', .16, 6], [/porcin/, 'porcino', .14, 7], [/fungh|champignon/, 'champignon', .13, 9], [/^mais/, 'mais', .13, 7],
+    [/verdure/, ['melanzana', 'zucchina', 'peperone'], .16, 8], [/melanzan/, 'melanzana', .19, 6], [/zucchin/, 'zucchina', .16, 7], [/peperon(?!cin)/, 'peperone', .17, 7], [/oliv/, 'oliva', .075, 11], [/secch/, 'pomsecco', .12, 7], [/pomodorin|pachino|ciliegin/, 'pomodorino', .1, 9], [/pomodor/, 'pomodoro', .15, 6], [/patatine|fritte/, 'patatine', .18, 7], [/patat/, 'patata', .14, 7],
+    [/radicchio/, 'radicchio', .17, 6], [/rucola/, 'rucola', .16, 10], [/spinac/, 'spinaci', .15, 7], [/prezzemolo/, 'prezzemolo', .1, 8], [/rosmarino/, 'rosmarino', .13, 6], [/origano/, 'origano', .17, 6], [/\bnoci?\b/, 'noce', .09, 8], [/pinoli/, 'pinoli', .12, 6], [/\bper[ae]\b/, 'pera', .15, 6], [/\bmel[ae]\b/, 'mela', .15, 6]];
+  const tpFind = nm => { const k = norm(nm); return TP.find(t => t[0].test(k)); };
+  let tpImg = null, bsImg = null, tpWait = null;
+  function tpLoad(){
+    if ((tpImg && bsImg) || tpWait) return tpWait;
+    const get = src => { const im = new Image(); im.decoding = 'async'; im.src = src; return im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im); };
+    let bad = false;
+    tpWait = Promise.all([tpImg ? 0 : get('ingredienti.webp?v=1').then(b => { tpImg = b; }).catch(() => { bad = true; }), bsImg ? 0 : get('basi.webp?v=1').then(b => { bsImg = b; }).catch(() => { bad = true; })])
+      .then(() => { if (tpImg && detail && !$('kDetail').hidden) renderDetail(true); if (bad) setTimeout(() => { tpWait = null; }, 60000); });
+    return tpWait;
+  }
+  const tpBox = document.createElement('div'); tpBox.className = 'kd-tops';
+  const tpOn = it => !!tpImg && kMode === 'cliente' && kindOf(it) === 'pizza' && !it.cup;
+  const isPhoto = it => !!(it && it.img && photoUrl(it.img));
+  /* un ingrediente scritto nel menu → le sue immagini (anche due insieme: «patate e tartufo») */
+  function cmpIng(x, seed, pre){
+    let l = tpFind(x) ? [x] : []; const sp = String(x).split(/\s+(?:e|con)\s+|[·+\/&]/).map(s => s.trim()).filter(Boolean);
+    if (sp.length > 1 && !/^(crema|granella|mix|misto)/i.test(x)){ const f = sp.filter(tpFind); if (f.length > 1) l = f; }
+    return l.map((nm, j) => { const t = tpFind(nm); return { k: (pre || '') + x + (j ? '#' + j : ''), ix: [].concat(t[1]).map(n => n === 'zucchero' ? -9 : TP_N.indexOf(n)), s: t[2], n: t[3], sd: hash((pre || '') + nm + '|' + seed) }; });
+  }
+  const isOil = k => /^(olio|sale)\b/.test(k), isPom = k => /^(pomodoro|passata|salsa di pomodoro)\b/.test(k), isMoz = k => /^(mozzarella|fior ?di ?latte)\b(?!.*(bufala|affumicat))/.test(k);
+  /* ingredienti + modifiche → base e pezzi. null = meglio lasciare il disegno (troppi ingredienti senza immagine) */
+  function cmpPart(it, lv, ex, flat){
+    lv = lv || {}; const has = ingsOf(it), ings = has.filter(x => lv[x] !== 0), ks = ings.map(norm), nm = norm(it.name);
+    const shut = flat ? 0 : /calzone/.test(nm) || it.cat === 'calzoni' ? 7 : it.cat === 'focacce' ? 5 : it.cat === 'focu' ? 6 : 0;
+    const nut = it.cat === 'dolci' && ks.some(k => /nutella|gianduia/.test(k));
+    const pom = ks.some(isPom), moz = ks.some(isMoz), L = []; let bad = 0;
+    has.forEach((x, i) => {
+      const k = norm(x); if (lv[x] === 0) return;
+      const inBase = !shut && (isPom(k) || isMoz(k) || isOil(k) || (nut && /nutella|gianduia/.test(k)));
+      if (!inBase && !(shut && isPom(k))){ const t = cmpIng(x, nm + (flat || '')); if (t.length) L.push(...t); else bad++; }
+      if (lv[x] === 2 && !isOil(k)) L.push(...cmpIng(x, nm + (flat || ''), '2 '));
+    });
+    if (bad && bad > L.length) return null;
+    (ex || []).forEach(n => L.push(...cmpIng(n, nm + (flat || ''), '+ ')));
+    return { w: L.filter(t => t.s < .3).length < 3 ? 1.35 : 1.1, b: shut || (nut ? 4 : pom ? (moz ? 1 : 0) : moz ? 2 : 3), L };
+  }
+  const modeOf = b => b === 7 ? 'cal' : b === 5 || b === 6 ? 'rim' : 'full';
+  const cmpDef = it => { const l = ['Diavola', 'Vegetariana', 'Capricciosa', 'Gran Biscotto', 'O’Sole Mio', 'Boscaiola'].filter(g => { const m = byName(g); return m && !m.off && !m.fuori; }).slice(0, Math.min(it.gusti || 2, 5)); return l.length > 1 ? l : defaultGusti(it); };
+  function cmpSpec(it, gusti){
+    const k = kindOf(it); if (it.cup) return null;
+    if (k === 'pizza'){ if (!ingsOf(it).length) return null; const p = cmpPart(it); return p && { m: 0, mode: modeOf(p.b), w: p.w, parts: [p] }; }
+    if (k !== 'formato') return null;
+    const gs = gusti && gusti.length ? gusti : cmpDef(it), n = it.mode === 'parti' && gusti && gusti.length ? Math.max(gs.length, it.gusti || 2) : gs.length, parts = [];
+    for (let i = 0; i < Math.min(6, n); i++){ const m = gs[i] ? byName(gs[i]) : null; parts.push((m && cmpPart(m, null, null, '·' + i)) || { b: 1, L: [] }); }
+    return parts.length ? { m: it.shape === 'metro' ? 1 : 0, mode: 'full', parts } : null;
+  }
+  /* --- le foto composte: pronte nel browser, preparate dall'aiutante --- */
+  const CMPV = 1, cmpUrl = new Map(), cmpBlob = new Map(), cmpTodo = new Map(), cmpKeys = new Map();
+  let cmpDb = null, cmpW = null, cmpT = 0, cmpSaveT = 0, cmpOff = false, cmpEnd = 0;
+  const cmpView = () => (document.body && document.body.dataset.pv) || '';
+  const cmpMake = () => /^(chiosco|entrambe|menu)$/.test(cmpView());   /* la cassa usa solo quelle già pronte: non lavora mai per le foto */
+  function cmpKey(it, gusti){
+    const gs = kindOf(it) === 'formato' ? (gusti && gusti.length ? gusti : cmpDef(it)) : null;
+    const raw = [it.name, it.ing, it.cat, it.cup || '', it.shape || '', it.gusti || '', it.mode || '', gs ? (gusti && gusti.length ? 'g' : 'd') + gs.map(g => { const m = byName(g); return g + ':' + (m ? m.ing : ''); }).join('+') : ''].join('|');
+    let k = cmpKeys.get(raw); if (k === undefined){ if (cmpKeys.size > 2000) cmpKeys.clear(); k = cmpSpec(it, gusti) ? 'c' + CMPV + '_' + hash(raw).toString(36) + '_' + raw.length.toString(36) : ''; cmpKeys.set(raw, k); }
+    return k;
+  }
+  function cmpArt(it, gusti, old){
+    let k = '';
+    try {
+      if (typeof it.img === 'string' && it.img.startsWith('fb:') && !fbImg.has(it.img)) return '';   /* la sua foto sta arrivando */
+      if (!/^(chiosco|entrambe|menu|cassa|telefono)$/.test(cmpView()) || !/^(pizza|formato)$/.test(kindOf(it))) return '';
+      k = cmpKey(it, gusti); if (!k) return '';
+      const u = cmpUrl.get(k); if (u) return '<img class="art-svg art-cmp" src="' + u + '" alt="" decoding="async" draggable="false">';
+      if (it.id !== 'preview' && !cmpOff && !cmpTodo.has(k)){ cmpTodo.set(k, cmpSpec(it, gusti)); cmpGo(1500); }
+    } catch(e){ return ''; }
+    return old ? old().replace(/^<(svg|img) /, '<$1 data-cmp="' + k + '" ') : '';
+  }
+  const cmpHas = it => { try { return !!cmpUrl.get(cmpKey(it)); } catch(e){ return false; } };
+  function cmpGo(ms){ if (!cmpT) cmpT = setTimeout(() => { cmpT = 0; cmpRun(); }, ms); }
+  function cmpPut(k, blob){
+    if (cmpUrl.has(k)) return; const u = URL.createObjectURL(blob); cmpUrl.set(k, u); cmpBlob.set(k, blob);
+    /* al posto del disegno, senza ridisegnare la pagina: niente salti mentre si scorre */
+    const els = [...document.querySelectorAll('[data-cmp="' + k + '"]')]; try { gridKeep.forEach(l => l.forEach(n => { if (n.querySelectorAll) els.push(...n.querySelectorAll('[data-cmp="' + k + '"]')); })); } catch(e){}
+    [...new Set(els)].forEach(el => { const im = new Image(); im.className = 'art-svg art-cmp'; im.alt = ''; im.decoding = 'async'; im.draggable = false; im.src = u; const go = () => { if (el.parentNode) el.replaceWith(im); }; im.decode ? im.decode().then(go, go) : go(); });
+  }
+  function cmpSave(){ clearTimeout(cmpSaveT); cmpSaveT = setTimeout(() => {
+    const keep = new Set(); try { state.menu.forEach(m => { const k = cmpKey(m); if (k) keep.add(k); }); } catch(e){ return; }
+    const o = {}; let ex = 0; [...cmpBlob.keys()].reverse().forEach(k => { if (keep.has(k) || ex++ < 60) o[k] = cmpBlob.get(k); });
+    IDB.set('cmp', o).catch(() => {});
+  }, 3000); }
+  async function cmpRun(){
+    if (cmpOff || !cmpTodo.size) return;
+    if (!cmpDb) cmpDb = IDB.get('cmp').then(o => { if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (k.startsWith('c' + CMPV + '_') && o[k] instanceof Blob) cmpBlob.set(k, o[k]); }); }).catch(() => {});
+    await cmpDb;
+    cmpTodo.forEach((sp, k) => { if (cmpBlob.has(k)){ cmpTodo.delete(k); cmpPut(k, cmpBlob.get(k)); } });
+    if (!cmpTodo.size || !cmpMake()) return;
+    if (!window.Worker || !window.OffscreenCanvas || !window.createImageBitmap){ cmpOff = true; return; }
+    const fail = e => { console.warn('foto composte', (e && e.message) || e || ''); try { if (cmpW) cmpW.terminate(); } catch(x){} cmpW = null; cmpOff = true; setTimeout(() => { cmpOff = false; }, 300000); };
+    try {
+      if (!cmpW){
+        const src = 'const K=(' + TPK.toString() + ')();let I=null;const Q=[];let on=false;const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error("file "+r.status);return r.blob()}).then(b=>createImageBitmap(b));' +
+          'onmessage=async e=>{const d=e.data;Q.push(...d.jobs);if(on)return;on=true;try{if(!I)I=await Promise.all(d.urls.map(get));while(Q.length){const j=Q.shift(),W=j.sp.m?1024:512,H=j.sp.m?333:512,c=new OffscreenCanvas(W,H),g=c.getContext("2d");g.imageSmoothingQuality="high";K.all(g,I[0],I[1],W,H,j.sp);const b=await c.convertToBlob({type:"image/webp",quality:.8});postMessage({k:j.k,b});await new Promise(r=>setTimeout(r,20))}on=false;postMessage({end:1})}catch(x){on=false;postMessage({err:String(x&&x.message||x)})}}';
+        const bu = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+        cmpW = new Worker(bu); setTimeout(() => URL.revokeObjectURL(bu), 20000);
+        cmpW.onerror = fail;
+        cmpW.onmessage = e => { const d = e.data;
+          if (d.err) return fail(d.err);
+          if (d.end){ cmpSave(); clearTimeout(cmpEnd); cmpEnd = setTimeout(() => { if (cmpW && !cmpTodo.size){ cmpW.terminate(); cmpW = null; } }, 30000); return; }
+          cmpTodo.delete(d.k); cmpPut(d.k, d.b); };
+      }
+      const jobs = []; cmpTodo.forEach((sp, k) => { if (sp && !sp.sent){ sp.sent = 1; jobs.push({ k, sp }); } });
+      if (jobs.length) cmpW.postMessage({ jobs, urls: ['ingredienti.webp?v=1', 'basi.webp?v=1'].map(u => new URL(u, location.href).href) });
+    } catch(e){ fail(e); }
+  }
+  /* --- finestra della pizza nel chiosco del cliente: base + un foglio trasparente per ogni ingrediente (o per ogni parte) --- */
+  function liveSpec(){
+    const D = detail, it = D.it; if (!tpImg || kMode !== 'cliente' || it.cup) return null;
+    const k = kindOf(it), names = l => (l || []).filter(x => !x.d && x.n).map(x => x.n);
+    if (k === 'pizza'){
+      if (!isPhoto(it) && bsImg && ingsOf(it).length){
+        /* appena aperta si vede la foto già pronta (è uguale); i fogli si preparano un attimo dopo, uno alla volta */
+        if (!D.warm && !names(D.extra).length && !Object.keys(D.lv).some(x => D.lv[x] !== 1) && cmpHas(it)){ if (!D.wt) D.wt = setTimeout(() => topsWarm(D, it), 320); return null; }
+        D.warm = 1; const ok = cmpPart(it), p = ok && (cmpPart(it, D.lv, names(D.extra)) || { b: ok.b, L: [] }); if (p) return { bb: [p.b], m: 0, mode: modeOf(p.b), w: ok.w, parts: [p] }; }
+      /* con la foto vera (o col disegno) si aggiungono solo gli ingredienti in più */
+      const L = []; names(D.extra).forEach(n => L.push(...cmpIng(n, norm(it.name), '+ '))); doppiOf().forEach(n => L.push(...cmpIng(n, norm(it.name), '2 ')));
+      return { bb: null, m: 0, mode: it.cat === 'calzoni' && it.img ? 'cal' : 'full', parts: [{ L }] };
+    }
+    if (k !== 'formato' || !bsImg) return null;
+    /* metà e metà: si parte dalla pizza vuota e si riempie; famiglia e metro: tutta Margherita, poi i gusti scelti */
+    const n = Math.min(6, Math.max(it.gusti || 2, D.gusti.length)), parts = [];
+    for (let i = 0; i < n; i++){ const m = D.gusti[i] ? byName(D.gusti[i]) : null, g = D.gm[i] || {}; parts.push(m ? Object.assign({ g: D.gusti[i] }, cmpPart(m, g.lv, names(g.ex), '·' + i) || { b: 1, L: [] }) : { g: '', b: it.mode === 'parti' ? 1 : 3, L: [] }); }
+    return { bb: parts.map(p => p.b), m: it.shape === 'metro' ? 1 : 0, mode: 'full', parts, fmt: 1 };
+  }
+  function topsWarm(D, it){
+    let i = 0; const ok = cmpPart(it); if (!ok) return;
+    const step = () => { try {
+      if (detail !== D || D.warm) return;
+      const n = ok.L.length; if (i <= n){ renderTops({ bb: [ok.b], m: 0, mode: modeOf(ok.b), w: ok.w, parts: [{ L: ok.L.slice(0, i++) }] }, true); setTimeout(step, 24); return; }
+      D.warm = 1; D.artKey = null; renderDetail(false);
+    } catch(e){ D.warm = 1; } };
+    step();
+  }
+  function renderTops(sp, prep){
+    const D = detail;
+    if (!sp){ if (tpBox.parentNode) tpBox.remove(); return; }
+    if (!D.tp || D.tp.fmt !== !!sp.fmt || D.tp.live !== !!sp.bb){ D.tp = { fmt: !!sp.fmt, live: !!sp.bb, c: new Map(), pos: new Map(), sig: new Map(), base: '' }; tpBox.textContent = ''; }
+    const T = D.tp, first = !D.tpDone; if (!prep) D.tpDone = true;
+    if (!prep && tpBox.parentNode !== $('kdArt')) $('kdArt').appendChild(tpBox);
+    const W = Math.round(Math.min(sp.m ? 1000 : 520, Math.max(200, ($('kdArt').clientWidth || 380) * Math.min(1.5, window.devicePixelRatio || 1)))), H = sp.m ? Math.round(W / PIT.AR) : W, U = sp.m ? H : W;
+    const sheet = z => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.style.zIndex = z; return c; };
+    const anim = c => { if (!first){ c.className = 'in'; setTimeout(() => { c.className = ''; }, 400); } };
+    if (sp.bb){ const k = sp.bb.join(); if (T.base !== k){ T.base = k; const c = sheet(sp.mode === 'rim' ? 80 : 1), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; PIT.base(g, bsImg, W, H, sp.m, sp.bb, sp.mode); if (T.bc) T.bc.replaceWith(c); else tpBox.appendChild(c); T.bc = c; } }
+    if (sp.fmt){
+      /* una parte = un foglio: si ridisegna solo la parte cambiata, i pezzi già messi restano dove sono */
+      sp.parts.forEach((p, i) => {
+        const sig = p.g + '|' + p.L.map(t => t.k).join('|'); if (T.sig.get(i) === sig) return;
+        const same = T.sig.has(i) && T.sig.get(i).split('|')[0] === p.g; T.sig.set(i, sig);
+        const old = T.c.get(i); if (!p.L.length){ if (old) old.remove(); T.c.delete(i); T.pos.delete(i); return; }
+        const pos = same && T.pos.get(i) || new Map(); [...pos.keys()].forEach(k => { if (!p.L.some(t => t.k === k)) pos.delete(k); }); T.pos.set(i, pos);
+        const c = sheet(10); PIT.part(c.getContext('2d'), tpImg, U, p.L, { m: sp.m, n: sp.parts.length, i, mode: 'full' }, pos);
+        if (!same) anim(c); if (old) old.replaceWith(c); else tpBox.appendChild(c); T.c.set(i, c);
+      });
+      return;
+    }
+    /* pizza: un foglio per ingrediente, si disegna una volta sola quando lo si aggiunge e si toglie quando lo si leva */
+    const L = sp.parts[0].L; [...T.c.keys()].forEach(k => { if (!L.some(t => t.k === k)){ T.c.get(k).remove(); T.c.delete(k); T.pos.delete(k); } });
+    L.forEach(t => {
+      if (T.c.has(t.k)) return;
+      const all = []; T.pos.forEach(q => all.push(...q)); const p = PIT.place(t, { m: 0, n: 1, i: 0, mode: sp.mode, w: sp.w }, all, PIT.rng(t.sd)); T.pos.set(t.k, p);
+      const c = sheet(PIT.zOf(t)); PIT.draw(c.getContext('2d'), tpImg, U, t, p, PIT.rng(t.sd ^ 77)); anim(c); tpBox.appendChild(c); T.c.set(t.k, c);
+    });
+  }
   function renderDetail(artToo){
     const it = detail.it, fmt = kindOf(it) === 'formato';
     /* v91: il disegno della pizza nella finestra segue le modifiche (ingredienti tolti e aggiunti); le foto restano foto */
-    let artIt = it;
-    try { if (kindOf(it) === 'pizza' && !(it.img && photoUrl(it.img))){
-      const base = ingsOf(it), tolti = base.filter(x => detail.lv && detail.lv[x] === 0), add = (detail.extra || []).filter(x => !x.d && x.n).map(x => x.n);
+    let artIt = it, live = null;
+    try { live = liveSpec(); } catch(e){ console.warn('ingredienti sulla foto', e); }
+    const full = !!(live && live.bb);
+    try { if (kindOf(it) === 'pizza' && !full && !(it.img && photoUrl(it.img)) && !(kMode !== 'cliente' && cmpHas(it))){
+      const base = ingsOf(it), tolti = base.filter(x => detail.lv && detail.lv[x] === 0), add = (detail.extra || []).filter(x => !x.d && x.n && !(tpOn(it) && tpFind(x.n))).map(x => x.n);
       if (tolti.length || add.length) artIt = Object.assign({}, it, { ing: base.filter(x => !tolti.includes(x)).concat(add).join(', ') });
     } } catch(e){ artIt = it; }
-    const artKey = artIt === it ? '' : artIt.ing;
-    if (artToo || artKey !== detail.artKey){ detail.artKey = artKey; $('kdArt').innerHTML = art(artIt, fmt ? detail.gusti : null); }
+    const artKey = full ? '\u0001' : artIt === it ? '' : artIt.ing;
+    if (fmt && it.shape === 'metro' && it.img) $('kdArt').classList.toggle('wide', full);
+    if ((artToo && !full) || artKey !== detail.artKey){ detail.artKey = artKey; $('kdArt').innerHTML = full ? '' : art(artIt, fmt ? detail.gusti : null); }
+    try { renderTops(live); } catch(e){ console.warn('ingredienti sulla foto', e); }
     $('kdName').textContent = it.name; $('kdIng').textContent = it.ing || '';
     const bk = isBk(it); if (bk && !detail.bk) detail.bk = { size: 0, cnt: {}, pat: false, salse: [] };
     const bkLeft = bk ? renderBk() : 0;
@@ -6161,7 +6451,7 @@ window.PLForno = (function(){
       const q = $('kdXq'); if (q){ if (q.value !== (detail.xq || '')) q.value = detail.xq || ''; if (foc && document.activeElement !== q) q.focus(); } }
     renderSum();
     $('kdGustiWrap').hidden = !fmt;
-    $('kDetail').querySelector('.k-detail').classList.toggle('fmt', fmt);
+    $('kDetail').querySelector('.k-detail').classList.toggle('fmt', fmt); $('kDetail').querySelector('.k-detail').classList.toggle('mtr', fmt && it.shape === 'metro' && $('kdArt').classList.contains('wide'));
     if (fmt){
       const n = it.gusti || 2;
       $('kdGustiLab').textContent = it.mode === 'parti'
@@ -7999,7 +8289,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 116;
+  const APPVER = 118;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
