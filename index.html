@@ -2200,6 +2200,30 @@ body.ca-on .cd-n{font-size:40px}body.ca-on .cd-who{font-size:20px;margin:4px 0 6
 html.lite .kd-tops canvas.in{animation:tpIn .26s ease-out!important}
 /* v117: lo spazio della barra di scorrimento è sempre riservato: cambiando pagina le schede non si allargano e non si restringono più */
 @media (min-width:901px){.kiosk:not(.modal) .k-main,.kiosk:not(.modal) .k-box.k-detail{scrollbar-gutter:stable}}
+/* v120: cassa sugli schermi stretti (1000–1199): stessa vista a tre parti, più compatta */
+@media (max-width:1199px){
+body.ca-on main[data-view="cassa"] #ca{grid-template-columns:190px minmax(0,1fr) 268px;gap:8px}
+body.ca-on main[data-view="cassa"] #cqTabs{grid-area:1/1/2/5;gap:6px}
+body.ca-on main[data-view="cassa"] #cqTabs button{font-size:12.5px;gap:5px;padding:0 5px;letter-spacing:0}
+body.ca-on main[data-view="cassa"] #cqTabs b{font-size:13px;min-width:22px;padding:2px 6px}
+body.ca-on main[data-view="cassa"] .q-head{grid-area:1/5/2/13;gap:5px}
+body.ca-on main[data-view="cassa"] .q-head button:not([hidden]){padding:0 8px;font-size:12.5px;gap:0}
+body.ca-on main[data-view="cassa"] .q-head button::before,body.ca-on main[data-view="cassa"] .q-head button>.ic{display:none}
+body.ca-on .ca-g{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+body.ca-on .ca-st button{font-size:11.5px;gap:4px}
+body.ca-on .ca-st button b{font-size:19px}
+body.ca-on .ca-sl .sl{grid-template-columns:64px 1fr;column-gap:6px;padding:6px 7px}
+body.ca-on .ca-leg{font-size:11px;gap:8px}
+body.ca-on #caAtt #qAttBox .att-title{font-size:12.5px}
+body.ca-on #caAtt #qAttBox:not([hidden]){gap:8px}
+}
+/* v120: vista classica (telefono, tablet, Cassa + TV): la striscia dei collegamenti sta in fondo, gli ordini salgono */
+body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) details.live{order:90}
+body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main>.link{order:91;flex:none;position:sticky;bottom:0;z-index:4;margin:0 -18px -18px;padding:6px 18px;flex-wrap:nowrap;overflow:hidden;gap:8px;background:var(--bg);border-top:1px solid var(--line)}
+body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main>.link>*{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main>.link>.led{flex:none;overflow:visible}
+body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main>.link>#devText{display:none}
+body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main>.link>.sync:nth-last-child(2){flex:none}
 /* v118: pizza al metro più grande nella finestra */
 @media (min-width:901px){.k-box.k-detail.fmt.mtr{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 @media (max-width:900px){.k-detail.fmt.mtr .kd-art.wide{max-width:min(560px,100%)}}
@@ -2247,7 +2271,7 @@ html.lite .kd-tops canvas.in{animation:tpIn .26s ease-out!important}
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 119</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 120</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -4588,7 +4612,7 @@ window.PLForno = (function(){
   const CA_ST = { att: 'Da pagare', pren: 'Da iniziare', work: 'In forno', ready: 'Pronto' };
   const webSeen = new Set((() => { try { return JSON.parse(localStorage.getItem('pl-webSeen') || '[]'); } catch(e){ return []; } })());
   function webSeenAdd(id){ if (webSeen.has(id)) return; webSeen.add(id); try { localStorage.setItem('pl-webSeen', JSON.stringify([...webSeen].slice(-300))); } catch(e){} }
-  function caOn(){ return view === 'cassa' && window.innerWidth >= 1200; }   /* v114: in «Cassa + TV» la colonna è stretta: lì resta la vista classica */
+  function caOn(){ return view === 'cassa' && window.innerWidth >= 1000; }   /* v120: anche sugli schermi stretti o con lo zoom. v114: in «Cassa + TV» la colonna è stretta: lì resta la vista classica */
   /* il riquadro «da pagare» del chiosco (con il numero dello scontrino) va dentro la nuova cassa quando è attiva */
   const caAttHome = (() => { const b = $('qAttBox'); return { p: b.parentNode, nx: b.nextSibling }; })();
   function caLayout(){
@@ -6396,10 +6420,14 @@ window.PLForno = (function(){
     if (!tpImg || kMode !== 'cliente' || it.cup) return null;
     const k = kindOf(it), names = l => (l || []).filter(x => !x.d && x.n).map(x => x.n);
     if (k === 'pizza'){
-      if (!isPhoto(it) && bsImg && ingsOf(it).length){
-        /* appena aperta si vede la foto già pronta (è uguale); i fogli si preparano un attimo dopo, uno alla volta */
-        if (!D.warm && !names(D.extra).length && !Object.keys(D.lv).some(x => D.lv[x] !== 1) && cmpHas(it)){ if (!D.wt) D.wt = setTimeout(() => topsWarm(D, it), 320); return null; }
-        D.warm = 1; const ok = cmpPart(it), p = ok && (cmpPart(it, D.lv, names(D.extra)) || { b: ok.b, L: [] }); if (p) return { bb: [p.b], m: 0, mode: modeOf(p.b), w: ok.w, parts: [p] }; }
+      if (bsImg && ingsOf(it).length){
+        /* appena aperta si vede la foto (la sua, oppure quella composta); i fogli si preparano un attimo dopo, uno alla volta.
+           v120: anche con la foto vera, al primo «Senza», «Doppio» o ingrediente in più si passa alla pizza dal vivo; se si annulla tutto torna la foto */
+        const ph = isPhoto(it), mod = names(D.extra).length || Object.keys(D.lv).some(x => D.lv[x] !== 1);
+        if (!mod && (ph || (!D.warm && cmpHas(it)))){ if (!D.wt) D.wt = setTimeout(() => topsWarm(D, it), 320); return null; }
+        const ok = cmpPart(it), p = ok && (cmpPart(it, D.lv, names(D.extra)) || { b: ok.b, L: [] });
+        if (p){ D.warm = 1; return { bb: [p.b], m: 0, mode: modeOf(p.b), w: ok.w, parts: [p] }; }
+      }
       /* con la foto vera (o col disegno) si aggiungono solo gli ingredienti in più */
       const L = []; names(D.extra).forEach(n => L.push(...cmpIng(n, norm(it.name), '+ '))); doppiOf().forEach(n => L.push(...cmpIng(n, norm(it.name), '2 ')));
       return { bb: null, m: 0, mode: it.cat === 'calzoni' && it.img ? 'cal' : 'full', parts: [{ L }] };
@@ -6415,7 +6443,7 @@ window.PLForno = (function(){
     const step = () => { try {
       if (detail !== D || D.warm) return;
       const n = ok.L.length; if (i <= n){ renderTops({ bb: [ok.b], m: 0, mode: modeOf(ok.b), w: ok.w, parts: [{ L: ok.L.slice(0, i++) }] }, true); setTimeout(step, 24); return; }
-      D.warm = 1; D.artKey = null; renderDetail(false);
+      D.warm = 1; if (!isPhoto(it)){ D.artKey = null; renderDetail(false); }
     } catch(e){ D.warm = 1; } };
     step();
   }
@@ -6424,7 +6452,7 @@ window.PLForno = (function(){
     if (!sp){ if (tpBox.parentNode) tpBox.remove(); if (D.tp && D.tp.pcs) D.tp = null; return; }
     if (sp.bk) return renderBkTops(sp);
     if (!D.tp || D.tp.fmt !== !!sp.fmt || D.tp.live !== !!sp.bb){ D.tp = { fmt: !!sp.fmt, live: !!sp.bb, c: new Map(), pos: new Map(), sig: new Map(), base: '' }; tpBox.textContent = ''; }
-    const T = D.tp, first = !D.tpDone; if (!prep) D.tpDone = true;
+    const T = D.tp, first = !D.tpDone && !isPhoto(D.it); if (!prep) D.tpDone = true;
     if (!prep && tpBox.parentNode !== $('kdArt')) $('kdArt').appendChild(tpBox);
     const W = Math.round(Math.min(sp.m ? 1000 : 520, Math.max(200, ($('kdArt').clientWidth || 380) * Math.min(1.5, window.devicePixelRatio || 1)))), H = sp.m ? Math.round(W / PIT.AR) : W, U = sp.m ? H : W;
     const sheet = z => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.style.zIndex = z; return c; };
@@ -8352,7 +8380,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 119;
+  const APPVER = 120;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
