@@ -2247,7 +2247,7 @@ html.lite .kd-tops canvas.in{animation:tpIn .26s ease-out!important}
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 118</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 119</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -6210,7 +6210,13 @@ window.PLForno = (function(){
       base(g, bs, W, H, sp.m, sp.parts.map(p => p.b), sp.mode);
       if (sp.mode !== 'rim') go();
     }
-    return { AR, place, draw, base, part, all, zOf, rng };
+    /* v119: fritti (piatti e pezzi singoli) e bevande, già pronti nei due fogli */
+    function item(g, img, W, sp){
+      g.shadowColor = 'rgba(20,16,12,.5)';
+      if (sp.f === 2){ const S = W * .97 * sp.z, o = (W - S) / 2; g.shadowBlur = W * .012; g.shadowOffsetY = W * .005; g.drawImage(img, (sp.ix % 4) * 360, (sp.ix >> 2) * 360, 360, 360, o, o, S, S); return; }
+      const h = W * .985 * sp.z, w = h * 240 / 520; g.shadowBlur = W * .014; g.drawImage(img, (sp.ix % 8) * 240, (sp.ix >> 3) * 520, 240, 520, (W - w) / 2, W * .992 - h - (1 - sp.z) * W * .3, w, h);
+    }
+    return { AR, item, place, draw, base, part, all, zOf, rng };
   };
   const PIT = TPK();
   const TP_N = "basilico broccoli carciofo cicoria cipolla cipollar datterino fiori friarielli friggitello champignon mais melanzana oliva peperone pomodorino acciuga bresaola gambero guanciale mortadella nduja pancetta porchetta cotto crudo salame salsiccia speck tonno wurstel uovo burrata mozzarella bufala gorgonzola parmigiano pecorino ricotta scamorza affumicata stracciatella stracchino taleggio cpecorino ccarciofi cfunghi cpistacchio pomsecco patata patatine porcino radicchio rucola spinaci zucchina prezzemolo rosmarino origano pepe tartufo noce pinoli pera alici gnocciola gpistacchio wafer rosa tartufata balsamico miele olio pomodoro sale tgrattugiato cioccolato mela fragola banana".split(' ');
@@ -6260,10 +6266,26 @@ window.PLForno = (function(){
     (ex || []).forEach(n => L.push(...cmpIng(n, nm + (flat || ''), '+ ')));
     return { w: L.filter(t => t.s < .3).length < 3 ? 1.35 : 1.1, b: shut || (nut ? 4 : pom ? (moz ? 1 : 0) : moz ? 2 : 3), L };
   }
+  /* v119: quale foto per ogni fritto e per ogni bevanda (null = resta il disegno). Le bevande sono generiche, senza marchi: per quelle vere c'è «Foto» nel Menu */
+  const FRI = [[/patat.*w[uü]rstel|w[uü]rstel.*patat/, 6], [/patatin/, 5], [/suppl/, 1], [/carbonara/, 12], [/cacio/, 13], [/crocch/, 2], [/olive/, 3], [/stick/, 10], [/mozzarell/, 4], [/fiori/, 7], [/verdur|pastellat|tempura/, 8], [/jalape/, 9], [/anelli/, 11], [/nugget|bocconcin.*pollo/, 14], [/frit\w* mist|mist\w* frit/, 15]];
+  function itemSpec(it){
+    const n = norm(it.name), t = n + ' ' + norm(it.ing || '');
+    if (kindOf(it) === 'fritto'){ const f = it.basket ? [0, 0] : FRI.find(x => x[0].test(n)); return f ? { f: 2, ix: f[1], z: /piccol/.test(n) ? .84 : 1 } : null; }
+    let i = -1, z = 1; const can = /lattin/.test(t), zero = /zero|light|diet|senza zucch/.test(n);
+    if (/acqua/.test(n)){ i = /frizz|gassat|gasat/.test(n) ? 1 : 0; z = /1[,.]5|\b[12] ?(l|lt|litr)/.test(n) ? 1 : .8; }
+    else if (can && /birra/.test(t)) return null;
+    else if (/birra|bionda|lager|ipa\b/.test(t)){ i = /analcol|0[,.]0/.test(t) ? 13 : /senza glutine/.test(t) ? 14 : /corona|desperados/.test(n) ? 11 : /heineken|beck|tuborg|carlsberg/.test(n) ? 10 : /tennent|doppio malto|rossa|strong/.test(n) ? 12 : 9; z = /66|75/.test(n) ? 1 : .86; }
+    else if (/cola\b|pepsi/.test(n)) i = can ? (zero ? 15 : 2) : zero ? 6 : 5;
+    else if (/fanta|aranciata/.test(n)) i = can ? 3 : 7;
+    else if (/sprite|limonata|gassosa|7 ?up/.test(n)) i = can ? 4 : 8;
+    if (can) z = .8;
+    return i < 0 ? null : { f: 3, ix: i, z };
+  }
   const modeOf = b => b === 7 ? 'cal' : b === 5 || b === 6 ? 'rim' : 'full';
   const cmpDef = it => { const l = ['Diavola', 'Vegetariana', 'Capricciosa', 'Gran Biscotto', 'O’Sole Mio', 'Boscaiola'].filter(g => { const m = byName(g); return m && !m.off && !m.fuori; }).slice(0, Math.min(it.gusti || 2, 5)); return l.length > 1 ? l : defaultGusti(it); };
   function cmpSpec(it, gusti){
     const k = kindOf(it); if (it.cup) return null;
+    if (k === 'fritto' || k === 'bevanda') return itemSpec(it);
     if (k === 'pizza'){ if (!ingsOf(it).length) return null; const p = cmpPart(it); return p && { m: 0, mode: modeOf(p.b), w: p.w, parts: [p] }; }
     if (k !== 'formato') return null;
     const gs = gusti && gusti.length ? gusti : cmpDef(it), n = it.mode === 'parti' && gusti && gusti.length ? Math.max(gs.length, it.gusti || 2) : gs.length, parts = [];
@@ -6271,7 +6293,7 @@ window.PLForno = (function(){
     return parts.length ? { m: it.shape === 'metro' ? 1 : 0, mode: 'full', parts } : null;
   }
   /* --- le foto composte: pronte nel browser, preparate dall'aiutante --- */
-  const CMPV = 1, cmpUrl = new Map(), cmpBlob = new Map(), cmpTodo = new Map(), cmpKeys = new Map();
+  const CMPV = 1, cmpUrl = new Map(), cmpBlob = new Map(), cmpTodo = new Map(), cmpKeys = new Map(), cmpBad = new Map();
   let cmpDb = null, cmpW = null, cmpT = 0, cmpSaveT = 0, cmpOff = false, cmpEnd = 0;
   const cmpView = () => (document.body && document.body.dataset.pv) || '';
   const cmpMake = () => /^(chiosco|entrambe|menu)$/.test(cmpView());   /* la cassa usa solo quelle già pronte: non lavora mai per le foto */
@@ -6285,10 +6307,10 @@ window.PLForno = (function(){
     let k = '';
     try {
       if (typeof it.img === 'string' && it.img.startsWith('fb:') && !fbImg.has(it.img)) return '';   /* la sua foto sta arrivando */
-      if (!/^(chiosco|entrambe|menu|cassa|telefono)$/.test(cmpView()) || !/^(pizza|formato)$/.test(kindOf(it))) return '';
+      if (!/^(chiosco|entrambe|menu|cassa|telefono)$/.test(cmpView()) || !/^(pizza|formato|fritto|bevanda)$/.test(kindOf(it))) return '';
       k = cmpKey(it, gusti); if (!k) return '';
       const u = cmpUrl.get(k); if (u) return '<img class="art-svg art-cmp" src="' + u + '" alt="" decoding="async" draggable="false">';
-      if (it.id !== 'preview' && !cmpOff && !cmpTodo.has(k)){ cmpTodo.set(k, cmpSpec(it, gusti)); cmpGo(1500); }
+      if (it.id !== 'preview' && !cmpOff && !cmpTodo.has(k) && !(cmpBad.get(k) > Date.now())){ cmpTodo.set(k, cmpSpec(it, gusti)); cmpGo(1500); }
     } catch(e){ return ''; }
     return old ? old().replace(/^<(svg|img) /, '<$1 data-cmp="' + k + '" ') : '';
   }
@@ -6315,23 +6337,63 @@ window.PLForno = (function(){
     const fail = e => { console.warn('foto composte', (e && e.message) || e || ''); try { if (cmpW) cmpW.terminate(); } catch(x){} cmpW = null; cmpOff = true; setTimeout(() => { cmpOff = false; }, 300000); };
     try {
       if (!cmpW){
-        const src = 'const K=(' + TPK.toString() + ')();let I=null;const Q=[];let on=false;const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error("file "+r.status);return r.blob()}).then(b=>createImageBitmap(b));' +
-          'onmessage=async e=>{const d=e.data;Q.push(...d.jobs);if(on)return;on=true;try{if(!I)I=await Promise.all(d.urls.map(get));while(Q.length){const j=Q.shift(),W=j.sp.m?1024:512,H=j.sp.m?333:512,c=new OffscreenCanvas(W,H),g=c.getContext("2d");g.imageSmoothingQuality="high";K.all(g,I[0],I[1],W,H,j.sp);const b=await c.convertToBlob({type:"image/webp",quality:.8});postMessage({k:j.k,b});await new Promise(r=>setTimeout(r,20))}on=false;postMessage({end:1})}catch(x){on=false;postMessage({err:String(x&&x.message||x)})}}';
+        const src = 'const K=(' + TPK.toString() + ')();const M={},Q=[];let on=false;const get=u=>M[u]||(M[u]=fetch(u).then(r=>{if(!r.ok)throw new Error("file "+r.status);return r.blob()}).then(b=>createImageBitmap(b)).catch(e=>{delete M[u];throw e}));' +
+          'onmessage=async e=>{const d=e.data;Q.push(...d.jobs);if(on)return;on=true;while(Q.length){const j=Q.shift(),p=j.sp;try{const W=p.f?420:p.m?1024:512,H=p.f?420:p.m?333:512,c=new OffscreenCanvas(W,H),g=c.getContext("2d");g.imageSmoothingQuality="high";if(p.f)K.item(g,await get(d.urls[p.f]),W,p);else{const a=await get(d.urls[0]),b=await get(d.urls[1]);K.all(g,a,b,W,H,p)}postMessage({k:j.k,b:await c.convertToBlob({type:"image/webp",quality:.8})})}catch(x){postMessage({k:j.k,miss:String(x&&x.message||x)})}await new Promise(r=>setTimeout(r,20))}on=false;postMessage({end:1})}';
         const bu = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
         cmpW = new Worker(bu); setTimeout(() => URL.revokeObjectURL(bu), 20000);
         cmpW.onerror = fail;
         cmpW.onmessage = e => { const d = e.data;
-          if (d.err) return fail(d.err);
+          if (d.miss){ cmpTodo.delete(d.k); cmpBad.set(d.k, Date.now() + 300000); console.warn('foto composte', d.miss); return; }
           if (d.end){ cmpSave(); clearTimeout(cmpEnd); cmpEnd = setTimeout(() => { if (cmpW && !cmpTodo.size){ cmpW.terminate(); cmpW = null; } }, 30000); return; }
           cmpTodo.delete(d.k); cmpPut(d.k, d.b); };
       }
       const jobs = []; cmpTodo.forEach((sp, k) => { if (sp && !sp.sent){ sp.sent = 1; jobs.push({ k, sp }); } });
-      if (jobs.length) cmpW.postMessage({ jobs, urls: ['ingredienti.webp?v=1', 'basi.webp?v=1'].map(u => new URL(u, location.href).href) });
+      if (jobs.length) cmpW.postMessage({ jobs, urls: ['ingredienti.webp?v=1', 'basi.webp?v=1', 'fritti.webp?v=1', 'bevande.webp?v=1'].map(u => new URL(u, location.href).href) });
     } catch(e){ fail(e); }
   }
   /* --- finestra della pizza nel chiosco del cliente: base + un foglio trasparente per ogni ingrediente (o per ogni parte) --- */
+  let frImg = null, frWait = null;
+  function frLoad(){ if (frImg || frWait) return; const im = new Image(); im.decoding = 'async'; im.src = 'fritti.webp?v=1'; frWait = im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(b => { frImg = b; if (detail && isBk(detail.it) && !$('kDetail').hidden) renderDetail(true); }).catch(() => { setTimeout(() => { frWait = null; }, 60000); }); }
+  /* pezzo del cestino → immagine (nel foglio dei fritti) e grandezza rispetto al piatto */
+  const BKP = {"suppli": [0, 0.37], "crocchetta": [1, 0.27], "oliva": [2, 0.19], "mozzarellina": [3, 0.19], "fiore": [4, 0.38], "patatina": [5, 0.33], "zucchina": [6, 0.29], "carota": [7, 0.27], "jalapeno": [8, 0.34], "stick": [9, 0.36], "anello": [10, 0.27], "carbonara": [11, 0.33], "cacio": [12, 0.33], "nugget": [13, 0.25]};
+  const BKN = [[/suppl/, 'suppli'], [/carbonara/, 'carbonara'], [/cacio/, 'cacio'], [/crocch/, 'crocchetta'], [/olive/, 'oliva'], [/stick/, 'stick'], [/mozzarell/, 'mozzarellina'], [/fiori/, 'fiore'], [/verdur|pastell/, 'zucchina', 'carota'], [/jalape/, 'jalapeno'], [/anelli/, 'anello'], [/nugget|pollo/, 'nugget']];
+  function bkLive(D){
+    const b = D.bk; if (!frImg || !b) return null; const w = [];
+    if (b.pat) for (let i = 0; i < 10; i++) w.push(['patatina', 'p' + i]);
+    Object.keys(b.cnt).forEach(n => { const t = BKN.find(x => x[0].test(norm(n))); for (let i = 0; i < (b.cnt[n] || 0); i++) w.push([t ? t[1 + i % (t.length - 1)] : 'crocchetta', n + '#' + i]); });
+    (b.salse || []).forEach(x => w.push(['salsa', x]));
+    return w.length ? { bb: [0], bk: w } : null;
+  }
+  function renderBkTops(sp){
+    const D = detail; if (!D.tp || !D.tp.pcs){ D.tp = { pcs: new Map() }; tpBox.textContent = ''; }
+    const T = D.tp, W = Math.round(Math.min(520, Math.max(220, ($('kdArt').clientWidth || 380) * Math.min(1.5, window.devicePixelRatio || 1))));
+    const sheet = z => { const c = document.createElement('canvas'); c.width = c.height = W; c.style.zIndex = z; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; return [c, g]; };
+    if (!T.bc){ const [c, g] = sheet(1); g.drawImage(frImg, 0, 1440, 360, 360, W * .015, W * .015, W * .97, W * .97); tpBox.appendChild(c); T.bc = c; }
+    const keys = sp.bk.map(x => x[1]); [...T.pcs.keys()].forEach(k => { if (!keys.includes(k)) T.pcs.delete(k); });
+    const nuovi = [];
+    sp.bk.forEach(([t, k]) => {
+      if (T.pcs.has(k)) return; const r = PIT.rng(hash(k + '|' + t)); let best = null, bd = -1e9; const s = t === 'salsa' ? .17 : BKP[t][1];
+      for (let j = 0; j < 40; j++){ const a = r() * 6.2832, d = Math.sqrt(r()) * (.415 - s * .5), x = .5 + Math.cos(a) * d, y = .5 + Math.sin(a) * d; let m = 9; T.pcs.forEach(q => { if ((q.t === 'patatina') !== (t === 'patatina')) return; m = Math.min(m, Math.hypot(q.x - x, q.y - y) - (q.s + s) * .5); }); m -= t === 'patatina' ? d * .3 : 0; if (m > bd){ bd = m; best = { x, y }; } }
+      if (t === 'salsa'){ const a = [3.95, 5.5, 2.4, .8][(D.bk.salse || []).indexOf(k) % 4]; best = { x: .5 + Math.cos(a) * .335, y: .5 + Math.sin(a) * .335 }; }
+      T.pcs.set(k, { t, s, x: best.x, y: best.y, a: r() * 6.2832 }); nuovi.push(k);
+    });
+    const Z = sp.bk.filter(x => x[0] !== 'patatina' && x[0] !== 'salsa').length > 10 ? .86 : 1;
+    const one = (g, q) => {
+      g.save(); g.translate(q.x * W, q.y * W); g.shadowColor = 'rgba(40,18,4,.55)'; g.shadowBlur = W * .018; g.shadowOffsetY = W * .009;
+      if (q.t === 'salsa'){ const S = q.s * W / 2, mai = /maion/i.test(q.k); g.fillStyle = '#FBF8F2'; g.beginPath(); g.arc(0, 0, S, 0, 7); g.fill(); g.shadowColor = 'transparent'; const l = g.createRadialGradient(-S * .3, -S * .35, S * .05, 0, 0, S * .84); const c = mai ? ['#FFFBE9', '#F3E3AE', '#D9C27E'] : /ketch|pomod|piccant|barbec|bbq/i.test(q.k) ? ['#E8452F', '#B7170F', '#7F0D08'] : ['#FBE3B0', '#E2B45C', '#B4822F']; l.addColorStop(0, c[0]); l.addColorStop(.55, c[1]); l.addColorStop(1, c[2]); g.fillStyle = l; g.beginPath(); g.arc(0, 0, S * .84, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = S * .07; g.lineCap = 'round'; g.beginPath(); g.arc(S * .05, S * .05, S * .5, 3.5, 4.6); g.stroke(); }
+      else { const ix = BKP[q.t][0], S = q.s * W * Z; g.rotate(q.a); g.drawImage(frImg, 360 + (ix % 7) * 154, 1440 + Math.floor(ix / 7) * 154, 154, 154, -S / 2, -S / 2, S, S); }
+      g.restore();
+    };
+    const rank = q => q.t === 'patatina' ? 0 : q.t === 'salsa' ? 3 : 2 - q.s, first = !D.tpDone && nuovi.length > 1; D.tpDone = true;
+    const L = [...T.pcs.entries()].map(([k, q]) => { q.k = k; return q; }).sort((a, b) => rank(a) - rank(b)), isN = q => nuovi.includes(q.k) && !first && rank(q) > 0;
+    const [c, g] = sheet(10); L.forEach(q => { if (!isN(q)) one(g, q); }); if (T.old) T.old.replaceWith(c); else tpBox.appendChild(c); T.old = c;
+    if (T.neu) T.neu.remove(); T.neu = null; const nn = L.filter(isN);
+    if (nn.length){ const [c2, g2] = sheet(11); nn.forEach(q => one(g2, q)); c2.className = 'in'; setTimeout(() => { c2.className = ''; }, 400); tpBox.appendChild(c2); T.neu = c2; }
+    if (tpBox.parentNode !== $('kdArt')) $('kdArt').appendChild(tpBox);
+  }
   function liveSpec(){
-    const D = detail, it = D.it; if (!tpImg || kMode !== 'cliente' || it.cup) return null;
+    const D = detail, it = D.it; if (kMode === 'cliente' && isBk(it)){ frLoad(); return bkLive(D); }
+    if (!tpImg || kMode !== 'cliente' || it.cup) return null;
     const k = kindOf(it), names = l => (l || []).filter(x => !x.d && x.n).map(x => x.n);
     if (k === 'pizza'){
       if (!isPhoto(it) && bsImg && ingsOf(it).length){
@@ -6359,7 +6421,8 @@ window.PLForno = (function(){
   }
   function renderTops(sp, prep){
     const D = detail;
-    if (!sp){ if (tpBox.parentNode) tpBox.remove(); return; }
+    if (!sp){ if (tpBox.parentNode) tpBox.remove(); if (D.tp && D.tp.pcs) D.tp = null; return; }
+    if (sp.bk) return renderBkTops(sp);
     if (!D.tp || D.tp.fmt !== !!sp.fmt || D.tp.live !== !!sp.bb){ D.tp = { fmt: !!sp.fmt, live: !!sp.bb, c: new Map(), pos: new Map(), sig: new Map(), base: '' }; tpBox.textContent = ''; }
     const T = D.tp, first = !D.tpDone; if (!prep) D.tpDone = true;
     if (!prep && tpBox.parentNode !== $('kdArt')) $('kdArt').appendChild(tpBox);
@@ -8289,7 +8352,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 118;
+  const APPVER = 119;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
