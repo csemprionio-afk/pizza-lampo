@@ -1098,6 +1098,7 @@ main[data-view="chiosco"] .kiosk,.kiosk.modal{display:block;position:fixed;inset
 .cfd-total{font:900 clamp(52px,11vh,132px)/1 var(--display);color:var(--k-bolt);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cfd-total.bump{animation:cfdBump .45s ease-out}
 @keyframes cfdBump{40%{transform:scale(1.1)}}
+.cfd-back{min-height:56px;padding:10px 20px;border-radius:16px;border:2px solid rgba(255,246,229,.4);background:transparent;color:var(--k-ink);font:800 clamp(15px,2.1vh,20px)/1.2 var(--ui);cursor:pointer}.cfd-back[hidden]{display:none}
 .cfd-hint{margin:0;font-size:clamp(14px,2.1vh,21px);color:var(--k-dim);line-height:1.35}
 .cfd-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;padding:3vh;background:var(--k-panel);border-radius:28px;box-shadow:0 3vh 6vh rgba(0,0,0,.45);animation:cfdFade .3s ease-out}
 .cfd-done .cfd-logo{max-height:26vh;max-width:min(460px,70vw)}
@@ -2224,6 +2225,45 @@ body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main
 body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main>.link>.led{flex:none;overflow:visible}
 body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main>.link>#devText{display:none}
 body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main>.link>.sync:nth-last-child(2){flex:none}
+/* v122: ricerca nel chiosco */
+.k-sbox{position:relative;flex:1 1 auto;min-width:0;max-width:440px;display:flex;align-items:center}
+.k-sbox .k-search{width:100%;max-width:none;padding:0 46px 0 44px}
+.k-sbox>.ic{position:absolute;left:14px;width:21px;height:21px;color:#8A2A22;pointer-events:none}
+.k-sbox>button{position:absolute;right:4px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#5C4A48;cursor:pointer}
+.k-sbox>button[hidden]{display:none}.k-sbox>button .ic{width:20px;height:20px}
+.kiosk:not(.modal) .k-top .k-algbtn{margin-left:auto}
+.kiosk:not(.modal) .k-sbox{max-width:620px;margin-left:clamp(0px,8vw,150px)}
+.kiosk:not(.modal) .k-search{height:54px;border-radius:999px;font-size:19px;font-weight:600;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+.kiosk:not(.modal) .k-search:focus{outline:0;box-shadow:0 0 0 4px rgba(255,210,63,.75)}
+.k-search::placeholder{color:#7A6866;opacity:1}
+.k-side.cerca button[aria-selected="true"]{background:transparent!important;box-shadow:none!important}.k-side.cerca button[aria-selected="true"]::before{display:none!important}
+.k-none{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:6vh 16px;text-align:center;color:var(--k-dim);font-size:19px}
+.k-none b{font:900 clamp(28px,4vh,42px)/1.05 var(--display);text-transform:uppercase;color:var(--k-ink)}
+.k-none button{margin-top:8px;min-height:54px;padding:0 24px;border-radius:999px;border:2px solid rgba(255,246,229,.35);background:transparent;color:var(--k-ink);font:800 17px/1 var(--ui);cursor:pointer}
+html.vkb-on .kiosk:not(.modal) .k-main:not(.lx-area){padding-bottom:calc(var(--vkb-h,300px) + 24px)}
+@media (max-width:900px){.kiosk:not(.modal) .k-sbox{margin-left:0}.kiosk:not(.modal) .k-search{height:46px;font-size:16px}}
+@media (max-width:520px){.kiosk:not(.modal) .k-top{padding:10px 12px;gap:8px}.kiosk:not(.modal) .k-sbox .k-search{padding:0 40px 0 38px;font-size:15px}.k-sbox>.ic{left:11px}.kiosk:not(.modal) .k-algbtn{padding:0 10px;font-size:13px}}
+/* v122: ingrediente doppio */
+.kd-extra .x2b{display:inline-grid;place-items:center;min-width:1.9em;height:1.55em;padding:0 .3em;border-radius:.5em;background:#FFD23F;color:#1A1414;font-weight:900;font-size:.92em;flex:none}
+.kd-extra button.x2{box-shadow:0 0 0 3px #FFD23F}
+.kd-x2h{font:600 .88em/1.2 var(--ui);letter-spacing:0;text-transform:none;color:var(--k-dim);margin-left:8px}
+/* v122: tastiera del chiosco */
+.vkb{background:linear-gradient(180deg,#2A1D1E,#171011);border-top:3px solid #E3262B;border-radius:24px 24px 0 0;padding:14px max(14px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));gap:9px;box-shadow:0 -14px 40px rgba(0,0,0,.5);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.vkb-row{max-width:1140px;gap:9px}
+.vkb button{height:clamp(46px,6.6vh,74px);border-radius:14px;background:#46383A;color:#FFF6E5;font:700 clamp(20px,2.5vh,29px)/1 var(--ui);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;gap:10px;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.vkb button:active,.vkb button.giu{background:#FFD23F;color:#1A1414;transform:translateY(2px);box-shadow:none}
+.vkb button svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vkb button.fn{background:#2C2122;flex:1.45 1 0;font-size:clamp(16px,2vh,22px)}
+.vkb button.sp{flex:5 1 0;font-size:clamp(15px,1.9vh,20px);font-weight:600;color:rgba(255,246,229,.65)}
+.vkb button.ok{flex:2 1 0;background:#E3262B;color:#fff;font-weight:900}
+.vkb button.ok:active{background:#B7171C;color:#fff}
+.vkb.shift button.l{text-transform:uppercase}.vkb.shift button.mai{background:#FFD23F;color:#1A1414}
+.vkb.cer .vkb-row:nth-of-type(3){padding:0 4.5%}
+.vkb.num .vkb-row{max-width:480px}.vkb.num button{height:clamp(56px,8vh,84px);font-size:32px}
+.vkb-sug{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;max-width:1140px;width:100%;margin:0 auto;padding-bottom:2px;touch-action:pan-x}
+.vkb .vkb-sug button{flex:0 0 auto;height:clamp(40px,5vh,52px);padding:0 20px;border-radius:999px;background:rgba(255,210,63,.13);border:2px solid rgba(255,210,63,.45);color:#FFE9A6;font-size:clamp(15px,1.9vh,20px);box-shadow:none;white-space:nowrap}
+.vkb .vkb-sug span{color:rgba(255,246,229,.6);font:600 clamp(14px,1.8vh,18px)/1 var(--ui);align-self:center;height:clamp(40px,5vh,52px);display:flex;align-items:center}
+@media (max-width:600px){.vkb{padding:10px 6px 10px;gap:7px;border-radius:18px 18px 0 0}.vkb-row{gap:5px}.vkb button{border-radius:9px;height:46px;font-size:19px}.vkb button.fn{font-size:14px}}
 /* v118: pizza al metro più grande nella finestra */
 @media (min-width:901px){.k-box.k-detail.fmt.mtr{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 @media (max-width:900px){.k-detail.fmt.mtr .kd-art.wide{max-width:min(560px,100%)}}
@@ -2271,7 +2311,7 @@ body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 120</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 122</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -2568,7 +2608,7 @@ body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main
       <div class="k-screen k-menu" id="kMenu" hidden>
         <div class="k-top"><span class="k-zaps top" aria-hidden="true"><i><svg viewBox="0 0 24 40"><path d="M15 0 L2 23 H11 L7 40 L22 14 H13 L19 0Z"/></svg></i><i><svg viewBox="0 0 24 40"><path d="M15 0 L2 23 H11 L7 40 L22 14 H13 L19 0Z"/></svg></i></span>
           <button class="k-brand" id="kBrand" aria-label="Pizza Lampo"><span id="kbWord">Pizza Lampo</span><img id="kbImg" alt="" hidden></button>
-          <input type="search" class="k-search" id="kSearch" placeholder="Cerca pizza, fritto, bibita…" autocomplete="off" hidden>
+          <span class="k-sbox" id="kSbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="text" class="k-search" id="kSearch" placeholder="Cerca pizza, fritto, bibita…" aria-label="Cerca nel menu" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="40"><button type="button" id="kSx" aria-label="Cancella la ricerca" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
           <span class="k-mode" id="kModeLabel"></span>
           <button class="k-algbtn" id="kAlgBtn">Allergeni</button>
           <button class="k-close" id="kClose" hidden>Chiudi</button>
@@ -2612,7 +2652,7 @@ body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main
             <div id="kdToltiWrap">
               <p class="kd-lab">Ingredienti: togli o raddoppia</p>
               <div class="kd-ings" id="kdTolti"></div>
-              <p class="kd-lab" style="margin-top:6px">Aggiungi ingredienti</p>
+              <p class="kd-lab" style="margin-top:6px">Aggiungi ingredienti <small class="kd-x2h">tocca due volte per il doppio (×2), una terza per togliere</small></p>
               <div class="kd-chips kd-extra" id="kdExtra"></div>
               <p class="k-pay" style="font-size:13px">Per cambiare un ingrediente: toglilo e aggiungine un altro.</p>
             </div>
@@ -2720,6 +2760,7 @@ body:not(.ca-on) main:is([data-view="cassa"],[data-view="entrambe"]) .cassa-main
               <b class="cfd-total" id="cfdTotal">€ 0,00</b>
             </div>
             <p class="cfd-hint">Controlla il tuo ordine mentre lo inseriamo:<br>se qualcosa non va, dillo pure alla cassa.</p>
+            <button type="button" class="cfd-back" id="cfdBack" hidden>Stavi ordinando? Torna al tuo ordine</button>
           </aside>
           <div class="cfd-done" id="cfdDone" hidden>
             <img class="cfd-logo" id="cfdLogo2" alt="Pizza Lampo">
@@ -3617,8 +3658,9 @@ window.PLForno = (function(){
   const LISTINO_REV = '2026-11-16';
   /* Pizze aggiunte dopo il listino (22/11/2026: Pomodoro e Mozzarella). Nei menu già salvati si inseriscono una volta
      sola vicino al prodotto indicato, senza toccare gli altri prezzi; il segno «ma» sui prodotti dice che è già fatto. */
-  const MENU_ADD_REV = 3;
-  const MENU_ADDS = [{ name: 'Pomodoro', after: 'Marinara' }, { name: 'Mozzarella', before: 'Gran Biscotto' }, { name: 'Pizza metà e metà', before: 'Pizza famiglia' }, { name: 'Frittura Lampo', before: 'Supplì classico', rev: 3 }];
+  const MENU_ADD_REV = 4;
+  const MENU_ADDS = [{ name: 'Pomodoro', after: 'Marinara' }, { name: 'Mozzarella', before: 'Gran Biscotto' }, { name: 'Pizza metà e metà', before: 'Pizza famiglia' }, { name: 'Frittura Lampo', before: 'Supplì classico', rev: 3 },
+    { name: 'Patatine e Wurstel', after: 'Wurstel', rev: 4 }, { name: 'Focaccia Mozzarella', before: 'Focaccia Prosciutto Cotto', rev: 4 }];
   let menuAddNames = [];
   /* v72: cestino di fritti componibile (il cliente sceglie misura e fritti) */
   const BK_DEF = { sizes: [{ n: 'Piccolo', pz: 6, p: 4 }, { n: 'Medio', pz: 10, p: 6 }, { n: 'Grande', pz: 15, p: 8.5 }], patP: 2, salse: 'Ketchup, Maionese' };
@@ -3647,6 +3689,7 @@ window.PLForno = (function(){
     P("rosse","Prosciutto e Funghi",9,"Pomodoro, fiordilatte, prosciutto crudo, funghi"),
     P("rosse","Funghi",8,"Pomodoro, fiordilatte, funghi"),
     P("rosse","Wurstel",8,"Pomodoro, fiordilatte, wurstel"),
+    P("rosse","Patatine e Wurstel",9,"Pomodoro, fiordilatte, wurstel, patatine"),
     P("rosse","Salsiccia",8,"Pomodoro, fiordilatte, salsiccia"),
     P("rosse","Bufala",8,"Pomodoro, mozzarella di bufala"),
     P("rosse","Peperoni",8,"Pomodoro, fiordilatte, peperoni"),
@@ -3712,6 +3755,7 @@ window.PLForno = (function(){
     P("bianche","Pizza al Volo",9,"Fiordilatte, salsa tartufata, pancetta"),
     P("bianche","La Modenese",9.5,"Fiordilatte, prosciutto crudo, scaglie di parmigiano, glassa di aceto balsamico"),
     P("bianche","Broccoli e Salsiccia",9.5,"Fiordilatte, broccoli, salsiccia"),
+    P("focacce","Focaccia Mozzarella",7.5,"Fiordilatte"),
     P("focacce","Focaccia Prosciutto Cotto",8.5,"Fiordilatte, prosciutto cotto"),
     P("focacce","Focaccia Salsiccia",8.5,"Fiordilatte, salsiccia"),
     P("focacce","Focaccia Speck e Scamorza",8.5,"Fiordilatte, speck, scamorza"),
@@ -4037,7 +4081,7 @@ window.PLForno = (function(){
     (i.gIng || []).forEach(g => { ings = ings.concat(String(g.ing || '').split(',')); });
     ings = ings.map(x => x.trim()).filter(x => x && FRY_RX.test(x) && !tolti.includes(nz(x)));
     (i.extra || []).forEach(e => { if (!e.d && FRY_RX.test(e.n)) ings.push(e.n); });
-    const doppi = (i.doppi || []).map(nz);
+    const doppi = (i.doppi || []).map(nz).concat((i.extra || []).filter(e => !e.d).map(e => nz(e.n)).filter((x, j, a) => a.indexOf(x) !== j));
     const out = [];
     ings.forEach(x => { const k = nz(x); if (!out.some(y => nz(y) === k || nz(y).replace(/ \(doppie\)$/, '') === k)) out.push(x + (doppi.includes(k) ? ' (doppie)' : '')); });
     return out;
@@ -5412,7 +5456,7 @@ window.PLForno = (function(){
 
   /* ---------- Chiosco ---------- */
   let presetDue = 0;   // orario di ritiro già scelto dalla Linea del forno
-  let cart = [], kCat = 'speciali', kMode = 'cliente', lastTouch = Date.now(), doneTimer = null, detail = null, pickCat = 'speciali';
+  let cart = [], kCat = 'speciali', kMode = 'cliente', lastTouch = Date.now(), userTouch = Date.now(), doneTimer = null, detail = null, pickCat = 'speciali';
   /* i prodotti fuori listino (nascosti) non si vedono al chiosco; quelli esauriti sì, con la scritta «Esaurito» */
   const visibleCats = () => CATS.filter(c => c.id === 'novita' ? false : state.menu.some(m => m.cat === c.id && !m.fuori));
   const catItems = id => (id === 'novita' ? state.menu.filter(m => m.novita) : state.menu.filter(m => m.cat === id)).filter(m => !m.fuori);
@@ -5454,12 +5498,38 @@ window.PLForno = (function(){
     box.innerHTML = html.replace(/aria-selected="__([^"]*)__"/g, (_, id) => 'aria-selected="' + (id === kCat) + '"');
   }
   let kQuery = '';
+  function kQClr(){ kQuery = ''; $('kSearch').value = ''; $('kSx').hidden = true; $('kTabs').classList.remove('cerca'); }
+  /* v122: ricerca che capisce accenti, più parole, categorie («fritti», «bibite», «birra») e piccoli errori di battitura */
+  const sNorm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'´`]/g, ' ').replace(/[^a-z0-9,. ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const S_CAT = { fritti: ['fritti', 'fritto', 'fritte', 'frittura'], bevande: ['bevande', 'bevanda', 'bibite', 'bibita', 'bere'], dolci: ['dolci', 'dolce', 'dessert'], calzoni: ['calzoni', 'calzone'], focacce: ['focacce', 'focaccia', 'ripiena', 'ripiene'], rosse: ['rosse', 'rossa'], bianche: ['bianche', 'bianca'], speciali: ['speciali', 'speciale'], formati: ['famiglia', 'metro', 'meta'], focu: ['focu'] };
+  const S_NUM = { '2': 'due', '3': 'tre', '4': 'quattro' };
+  /* un errore solo: lettera sbagliata, mancante, in più o scambiata (w può essere l'inizio della parola) */
+  function sTypo(a, w){ if (a.length < 4 || a[0] !== w[0]) return false; for (const L of [a.length, a.length + 1, a.length - 1]){ const b = w.slice(0, L); if (Math.abs(b.length - a.length) > 1) continue; let i = 0; while (i < a.length && a[i] === b[i]) i++; const x = a.slice(i), y = b.slice(i); if (x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2))) return true; } return false; }
+  let sIdx = null, sIdxK = '';
+  function sIndex(){ const k = gridMenuSig(); if (sIdx && sIdxK === k) return sIdx; sIdxK = k;
+    return (sIdx = state.menu.filter(m => !m.fuori).map(m => { const nm = sNorm(m.name), ing = sNorm(m.ing); return { m, nm, nw: nm.split(' '), iw: ing.split(/[ ,]+/).filter(Boolean), cw: S_CAT[m.cat] || [] }; })); }
+  function menuSearch(q){
+    let tk = sNorm(q).split(/[ ,]+/).filter(Boolean); if (!tk.length) return [];
+    const pz = tk.filter(t => !/^(pizz[ae]|con|e|di|la|il|al|una?|le|i|lo|alla|allo)$/.test(t)), onlyPz = !pz.length && /^pizz[ae]$/.test(tk.join('')); if (pz.length) tk = pz; else if (onlyPz) return sIndex().filter(x => PIZZA_CATS.includes(x.m.cat)).map(x => x.m);
+    const run = typo => sIndex().map((x, i) => { let sc = 0;
+      for (const t0 of tk){ let b = 0;
+        for (const t of [t0, S_NUM[t0]]){ if (!t) continue;
+          if (x.nw.includes(t)) b = Math.max(b, 5); else if (x.nw.some(w => w.startsWith(t))) b = Math.max(b, 4); else if (t.length > 2 && x.nm.includes(t)) b = Math.max(b, 2.5); else if (t.length > 4 && x.nm.replace(/ /g, '').includes(t)) b = Math.max(b, 4);
+          if (b < 3 && t.length > 2 && x.cw.some(w => w.startsWith(t))) b = Math.max(b, 3);
+          if (b < 2 && x.iw.some(w => w.startsWith(t))) b = Math.max(b, 2); else if (b < 1 && t.length > 2 && x.iw.some(w => w.includes(t))) b = 1;
+          if (!b && typo && x.nw.concat(x.iw, x.cw).some(w => sTypo(t, w))) b = .5; }
+        if (!b) return null; sc += b; }
+      if (x.nm.startsWith(tk[0])) sc += .5; if (x.m.off) sc -= 3; return { m: x.m, sc, i }; }).filter(Boolean).sort((a, b) => b.sc - a.sc || a.i - b.i).map(x => x.m);
+    const l = run(false); return l.length ? l : run(true);
+  }
   /* le schede fuori dallo schermo non animano (meno lavoro per il PC del chiosco) */
   const cardIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('far', !e.isIntersecting)), { rootMargin: '150px' }) : null;
   function renderGrid(){ renderGrid0(); gridPrewarm(); $('kGrid').classList.toggle('novgrid', kCat === 'novita' && !kQuery.trim()); if (cardIO){ cardIO.disconnect(); $('kGrid').querySelectorAll('.k-card').forEach(c => cardIO.observe(c)); } }
   /* v69: impronta del menu, per non ridisegnare la stessa griglia */
   const gridMenuSig = () => state.menu.map(m => m.id + ':' + m.price + ':' + (m.off ? 1 : 0) + (m.fuori ? 1 : 0) + (m.novita ? 1 : 0) + ':' + (m.img ? String(m.img).length : 0) + ':' + m.name + ':' + (m.ing || '').length + ':' + (m.all || []).join('')).join(',') + '|' + Object.keys(DIET).filter(k => DIET[k].on()).join('');
   let gridSig = ''; const gridKeep = new Map();
+  let kFast = false, kRest = null, kRestT = 0;
+  function kMore(){ const r = kRest; kRest = null; if (!r || r.sig !== gridSig) return; const G = $('kGrid'), n = G.children.length; G.insertAdjacentHTML('beforeend', cardsHtml(r.l)); if (cardIO) [...G.children].slice(n).forEach(c => cardIO.observe(c)); }
   function renderGrid0(){
     const q = kQuery.trim().toLowerCase();
     $('kCatTitle').textContent = q ? 'Risultati per «' + kQuery.trim() + '»' : catLabel(kCat);
@@ -5477,9 +5547,8 @@ window.PLForno = (function(){
     const kept = !q && gridKeep.get(sig);
     if (kept){ G.replaceChildren(...kept); renderFeet(); return; }
     /* nella ricerca non devono comparire i prodotti fuori listino (nascosti) */
-    const shown = state.menu.filter(m => !m.fuori);
-    const list = q ? shown.filter(m => m.name.toLowerCase().includes(q)).concat(shown.filter(m => !m.name.toLowerCase().includes(q) && (m.ing || '').toLowerCase().includes(q))) : catItems(kCat);
-    if (q && !list.length){ $('kGrid').innerHTML = '<p class="k-pay">Nessun prodotto trovato.</p>'; return; }
+    let list = q ? menuSearch(q).slice(0, 48) : catItems(kCat); kRest = null; if (q && kFast && list.length > 12){ kRest = { sig, l: list.slice(12) }; list = list.slice(0, 12); }
+    if (q && !list.length){ $('kGrid').innerHTML = '<div class="k-none"><b>Nessun prodotto trovato</b><span>Prova con il nome di una pizza, di un ingrediente o di una bibita.</span><button type="button" data-ksx="1">Cancella la ricerca</button></div>'; return; }
     if (spOn && list.length){ try { spBuild(list); return; } catch(e){ console.warn('speciali', e); $('kMain').classList.remove('lx-area'); $('kMenu').classList.remove('lx-on'); } }
     $('kGrid').innerHTML = cardsHtml(list);
     renderFeet();
@@ -5757,7 +5826,7 @@ window.PLForno = (function(){
     const t = e.target.closest('[data-cat],[data-open],[data-qadd],[data-qdec],[data-ladd],[data-ldec],[data-ledit]');
     if (!t) return;
     const d = t.dataset;
-    if (d.cat){ const same = d.cat === kCat; kCat = d.cat; kQuery = ''; $('kSearch').value = ''; renderKiosk(true); const KM = $('kMain'); KM.scrollTop = 0; if (!same){ KM.classList.remove('k-sw'); void KM.offsetWidth; KM.classList.add('k-sw'); } gridPrewarm(); return; }
+    if (d.cat){ const same = d.cat === kCat; kCat = d.cat; kQClr(); renderKiosk(true); const KM = $('kMain'); KM.scrollTop = 0; if (!same){ KM.classList.remove('k-sw'); void KM.offsetWidth; KM.classList.add('k-sw'); } gridPrewarm(); return; }
     if (d.qdec){ const l = quickLine(byId(d.qdec)); if (l){ l.q--; if (l.q <= 0) cart.splice(cart.indexOf(l), 1); } }
     else if (d.qadd && isBk(byId(d.qadd))){ openDetail(byId(d.qadd)); return; }
     else if (d.qadd){ const it = byId(d.qadd); if (it && !it.off){ const card = t.closest('[data-card]'); flyToCart(card && card.querySelector('.k-art')); addLine(it, 1, it.price); pulseCart(); } }
@@ -5888,31 +5957,43 @@ window.PLForno = (function(){
     const box = document.createElement('div'); box.className = 'vkb'; box.id = 'vkb'; box.hidden = true; box.setAttribute('aria-label', 'Tastiera sullo schermo');
     document.body.appendChild(box);
     const L = {
-      abc: [['q','w','e','r','t','y','u','i','o','p','⌫'], ['a','s','d','f','g','h','j','k','l','\''], ['⇧','z','x','c','v','b','n','m',',','.','⇧'], ['à','è','é','ì','ò','ù'], ['?123','␣','Fatto']],
+      abc: [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l','\''], ['⇧','z','x','c','v','b','n','m',',','.','⌫'], ['à','è','é','ì','ò','ù'], ['?123','␣','Fatto']],
+      cer: [['q','w','e','r','t','y','u','i','o','p'], ['a','s','d','f','g','h','j','k','l'], ['?123','z','x','c','v','b','n','m','⌫'], ['␣','Fatto']],
+      cersym: [['1','2','3','4','5','6','7','8','9','0'], ['ABC',',','.','\'','-','⌫'], ['␣','Fatto']],
       sym: [['1','2','3','4','5','6','7','8','9','0','⌫'], ['-','/',':',';','(',')','€','&','@','"'], ['+','=','%','*','#','?','!','.',',','\''], ['ABC','␣','Fatto']],
       num: [['1','2','3'], ['4','5','6'], ['7','8','9'], ['+','0','⌫'], ['Fatto']]
     };
-    const label = k => k === '␣' ? 'spazio' : k === '⇧' ? '⇧' : k;
+    const SV = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+    const isSearch = () => !!target && target.id === 'kSearch';
+    const label = k => k === '␣' ? 'spazio' : k === '⇧' ? SV('<path d="M12 4 4 13h4.5v6h7v-6H20z"/>') : k === '⌫' ? SV('<path d="M21 5H9l-6 7 6 7h12zM17.5 9.5l-5 5M12.5 9.5l5 5"/>') : k === 'Fatto' && isSearch() ? SV('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>') + 'Cerca' : esc(k);
+    const NOME = { '⌫': 'Cancella', '⇧': 'Maiuscole', '␣': 'Spazio', '?123': 'Numeri', 'ABC': 'Lettere' };
+    /* v122: suggerimenti sopra i tasti, solo nella ricerca del chiosco */
+    function sugg(){
+      const el = box.querySelector('.vkb-sug'); if (!el) return; let l = [];
+      try { const q = target.value.trim(); l = q ? menuSearch(q).filter(m => !m.off).slice(0, 6).map(m => m.name) : ['Margherita', 'Diavola', 'Patatine', 'Fritti', 'Bibite', 'Birra', 'Dolci']; if (l.length === 1 && sNorm(l[0]) === sNorm(q)) l = []; } catch(e){}
+      const h = l.map(x => '<button type="button" tabindex="-1" data-sug="' + esc(x) + '">' + esc(x) + '</button>').join('') || '<span>Tocca il prodotto qui sopra per aggiungerlo</span>'; if (el.__h !== h){ el.__h = h; el.innerHTML = h; el.scrollLeft = 0; }
+    }
     function draw(){
       const rows = L[layout];
-      box.className = 'vkb ' + layout + (shift ? ' shift' : '');
-      box.innerHTML = rows.map(r => '<div class="vkb-row">' + r.map(k => {
-        const cls = k === '␣' ? 'sp' : k === 'Fatto' ? 'ok' : (k === '⌫' || k === '⇧' || k === '?123' || k === 'ABC') ? 'fn' : '';
-        const txt = (shift && k.length === 1 && /[a-zàèéìòù]/.test(k)) ? k.toUpperCase() : label(k);
-        return '<button type="button" tabindex="-1" class="' + cls + (k === '⇧' && shift ? ' on' : '') + '" data-k="' + esc(k) + '">' + esc(txt) + '</button>';
+      box.className = 'vkb ' + layout.replace('sym', ' sym') + (shift ? ' shift' : '') + (isSearch() ? ' ric' : '');
+      box.innerHTML = (isSearch() ? '<div class="vkb-sug"></div>' : '') + rows.map(r => '<div class="vkb-row">' + r.map(k => {
+        const cls = k === '␣' ? 'sp' : k === 'Fatto' ? 'ok' : (k === '⌫' || k === '⇧' || k === '?123' || k === 'ABC') ? 'fn' : /[a-zàèéìòù]/.test(k) ? 'l' : '';
+        return '<button type="button" tabindex="-1" class="' + cls + (k === '⇧' ? ' mai' : '') + '" data-k="' + esc(k) + '"' + (NOME[k] ? ' aria-label="' + NOME[k] + '"' : '') + '>' + label(k) + '</button>';
       }).join('') + '</div>').join('');
+      sugg();
     }
     const isNumField = el => el.type === 'tel' || el.type === 'number' || /^(tel|numeric|decimal)$/.test(el.getAttribute('inputmode') || '');
     const eligible = el => el && !el.closest('.vkb') && !el.readOnly && !el.disabled && !el.dataset.novkb &&
       (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|tel|search|number|email|url|password|)$/.test(el.type)));
     function show(el){
-      target = el; layout = isNumField(el) ? 'num' : 'abc'; shift = layout === 'abc' && !el.value && el.type !== 'email' && el.type !== 'password';
+      stopRep(); target = el; layout = isNumField(el) ? 'num' : el.id === 'kSearch' ? 'cer' : 'abc'; shift = layout === 'abc' && !el.value && el.type !== 'email' && el.type !== 'password';
       if (origIM === null){ origIM = el.getAttribute('inputmode'); el.setAttribute('inputmode', 'none'); }   // niente tastiera di Windows sopra la nostra
       draw(); box.hidden = false; document.documentElement.classList.add('vkb-on');
       document.documentElement.style.setProperty('--vkb-h', box.offsetHeight + 'px');
-      setTimeout(() => { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch(e){} }, 60);
+      if (el.id !== 'kSearch') setTimeout(() => { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch(e){} }, 60);
     }
     function hide(){
+      stopRep();
       if (target && origIM !== null){ if (origIM) target.setAttribute('inputmode', origIM); else target.removeAttribute('inputmode'); }
       origIM = null; target = null; box.hidden = true; document.documentElement.classList.remove('vkb-on');
     }
@@ -5928,37 +6009,60 @@ window.PLForno = (function(){
       }
       el.dispatchEvent(new Event('input', { bubbles: true }));
     }
+    document.addEventListener('input', e => { if (e.target === target && isSearch()) sugg(); });
+    window.plVkbHide = () => { const el = target; if (!el) return; hide(); try { el.blur(); } catch(e){} };
+    let repT = 0; function stopRep(){ clearTimeout(repT); repT = 0; }
+    /* chi ordina al chiosco non ha una tastiera vera: nella ricerca esce sempre, con il dito o con il mouse */
+    const vuole = (el, pt) => { const m = mode(); return m !== 'off' && (m === 'on' || pt === 'touch' || pt === 'pen' || (el.id === 'kSearch' && kMode === 'cliente' && kioskOn)); };
     /* v71: la tastiera esce solo se il campo è stato appena toccato (mai quando l'app mette il cursore da sola) */
     let downEl = null, downAt = 0;
     document.addEventListener('pointerdown', e => { if (!e.target.closest || !e.target.closest('.vkb')){ lastPtr = e.pointerType || 'mouse'; window.__plPtr = lastPtr; downEl = e.target; downAt = Date.now(); } }, true);
     const touchedNow = el => { if (!downEl || Date.now() - downAt > 1500) return false; if (downEl === el || el.contains(downEl)) return true; const lb = downEl.closest && downEl.closest('label'); return !!(lb && (lb.control === el || lb.contains(el))); };
     document.addEventListener('focusin', e => {
-      const el = e.target, m = mode();
+      const el = e.target;
       if (!eligible(el)){ return; }
       if (!touchedNow(el)) return;
-      if (m === 'off' || (m === 'auto' && lastPtr !== 'touch' && lastPtr !== 'pen')) return;
+      if (!vuole(el, lastPtr)) return;
       if (target && target !== el && origIM !== null){ if (origIM) target.setAttribute('inputmode', origIM); else target.removeAttribute('inputmode'); origIM = null; }
       show(el);
     });
-    document.addEventListener('focusout', () => setTimeout(() => { if (target && document.activeElement !== target) hide(); }, 120));
+    /* finché il dito (o il mouse) è giù la tastiera non si chiude: le schede non si spostano sotto il dito e il tocco non si perde */
+    let premuto = false; window.addEventListener('pointerdown', () => { premuto = true; }, true); ['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, () => { premuto = false; }, true));
+    const chiudi = () => { if (!target || document.activeElement === target) return; if (premuto){ setTimeout(chiudi, 80); return; } hide(); };
+    document.addEventListener('focusout', () => setTimeout(chiudi, 120));
     // un tocco su un campo che ha già il cursore riapre la tastiera
     document.addEventListener('pointerup', e => {
       const el = e.target; if (!eligible(el) || document.activeElement !== el || (box.hidden === false && target === el)) return;
-      const m = mode(); if (m === 'off' || (m === 'auto' && e.pointerType !== 'touch' && e.pointerType !== 'pen')) return;
+      if (!vuole(el, e.pointerType)) return;
       show(el);
     });
-    box.addEventListener('pointerdown', e => e.preventDefault());   // il campo resta selezionato
+    /* v122: il tasto risponde appena lo si tocca (anche con due dita veloci); «Fatto» e i suggerimenti quando si alza il dito, così non si preme per sbaglio quello che c'è sotto */
+    function tasto(k){
+      if (k === '⌫'){ put(null); return; }
+      if (k === '⇧'){ shift = !shift; box.classList.toggle('shift', shift); return; }
+      if (k === '?123'){ layout = layout.startsWith('cer') ? 'cersym' : 'sym'; draw(); return; }
+      if (k === 'ABC'){ layout = layout.startsWith('cer') ? 'cer' : 'abc'; draw(); return; }
+      if (k === '␣'){ put(' '); return; }
+      put(shift ? k.toUpperCase() : k);
+      if (shift){ shift = false; box.classList.remove('shift'); }
+    }
+    box.addEventListener('pointerdown', e => {
+      const sg = e.target.closest('.vkb-sug'); if (!sg) e.preventDefault();   // il campo resta selezionato
+      try { lastTouch = userTouch = Date.now(); } catch(x){}
+      const b = e.target.closest('button[data-k]'); if (!b || !target || b.dataset.k === 'Fatto' || e.button > 0) return;
+      const k = b.dataset.k; b.classList.add('giu'); setTimeout(() => b.classList.remove('giu'), 130); tasto(k);
+      stopRep(); if (k === '⌫'){ const rip = () => { if (!target || !target.value) return stopRep(); put(null); repT = setTimeout(rip, 70); }; repT = setTimeout(rip, 430); }
+    });
+    ['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, stopRep, true));
+    box.addEventListener('mousedown', e => e.preventDefault());
+    box.addEventListener('contextmenu', e => e.preventDefault());
     box.addEventListener('click', e => {
+      const sb = e.target.closest('button[data-sug]'); if (sb && target){ target.value = sb.dataset.sug; target.dispatchEvent(new Event('input', { bubbles: true })); return; }
       const b = e.target.closest('button[data-k]'); if (!b || !target) return;
       const k = b.dataset.k;
       if (k === 'Fatto'){ const el = target; hide(); el.blur(); el.dispatchEvent(new Event('change', { bubbles: true })); return; }
-      if (k === '⌫'){ put(null); return; }
-      if (k === '⇧'){ shift = !shift; draw(); return; }
-      if (k === '?123'){ layout = 'sym'; draw(); return; }
-      if (k === 'ABC'){ layout = 'abc'; draw(); return; }
-      if (k === '␣'){ put(' '); return; }
-      put(shift ? k.toUpperCase() : k);
-      if (shift){ shift = false; draw(); }
+      if (e.detail) return;   // dito e mouse: già scritto quando il tasto è stato toccato (anche se lo si tiene premuto a lungo)
+      tasto(k);
     });
     window.addEventListener('resize', () => { if (!box.hidden) document.documentElement.style.setProperty('--vkb-h', box.offsetHeight + 'px'); });
     document.addEventListener('DOMContentLoaded', () => {});
@@ -6054,12 +6158,14 @@ window.PLForno = (function(){
   const toltiOf = () => isFmt() ? fmtMods('tolti') : ingsOf(detail.it).filter(x => detail.lv[x] === 0);
   const gCost = () => isFmt() ? fmtMods('doppi').reduce((t, x) => t + extraPrice(x.split(GSEP).pop()), 0) + fmtMods('extra').reduce((t, e) => t + (+e.p || 0), 0) : 0;
   /* riga d'ordine: le modifiche raggruppate per gusto («Diavola: senza cipolla, + friarielli») */
+  /* v122: due voci uguali si leggono «Rucola ×2» */
+  function exMerge(l){ const out = [], by = new Map(); (l || []).forEach(e => { if (!e || e.d) { if (e) out.push(e); return; } const o = by.get(e.n); if (o){ o.c++; o.p = Math.round(((+o.p || 0) + (+e.p || 0)) * 100) / 100; o.n = e.n + ' ×' + o.c; } else { const x = Object.assign({}, e, { c: 1 }); by.set(e.n, x); out.push(x); } }); return out; }
   function modsByGusto(i, up){
     const gr = new Map(), plain = { tolti: [], doppi: [], extra: [] };
     const add = (lab, s) => { if (!gr.has(lab)) gr.set(lab, []); gr.get(lab).push(s); };
     (i.tolti || []).forEach(x => { const p = String(x).split(' › '); if (p.length > 1) add(p[0], (up ? 'SENZA ' : 'senza ') + p.slice(1).join(' › ')); else plain.tolti.push(x); });
     (i.doppi || []).forEach(x => { const p = String(x).split(' › '); if (p.length > 1) add(p[0], (up ? 'DOPPIO ' : 'doppio ') + p.slice(1).join(' › ')); else plain.doppi.push(x); });
-    (i.extra || []).forEach(e => { if (e.d) return; const p = String(e.n).split(' › '); if (p.length > 1) add(p[0], '+ ' + p.slice(1).join(' › ')); else plain.extra.push(e); });
+    exMerge(i.extra).forEach(e => { if (e.d) return; const p = String(e.n).split(' › '); if (p.length > 1) add(p[0], '+ ' + p.slice(1).join(' › ')); else plain.extra.push(e); });
     return { groups: [...gr.entries()].map(([lab, l]) => (up ? lab.toUpperCase() : lab) + ': ' + (up ? l.join(', ').toUpperCase() : l.join(', '))), plain };
   }
   function unitPrice(){
@@ -6114,6 +6220,10 @@ window.PLForno = (function(){
     } else el.innerHTML = arr.join('');
     el.__l = arr;
   }
+  /* v122: ingredienti in più: un tocco = aggiunto, due tocchi = ×2 (prezzo doppio), tre = tolto.
+     Il doppio è scritto come DUE voci uguali: prezzi, codici, sito e schermi non aggiornati contano giusto senza cambiare nulla */
+  const xCnt = (l, n) => (l || []).filter(x => !x.d && x.n === n).length;
+  const xTap = (l, n, p) => xCnt(l, n) >= 2 ? l.filter(x => x.d || x.n !== n) : l.concat({ n, p });
   /* v114: ingredienti in evidenza e «altri». Quelli simili a uno già sulla pizza (es. Mozzarella di bufala sulla Margherita) prima sparivano: adesso si trovano negli «altri» */
   const SWEET_RX = /nutella|kinder|cioccolat|gianduia|pistacch|nocciol|mandorl|\bnoci\b|miele|marmellata|confettura|crema pasticcera|panna montata|mascarpone|ricotta|fragol|banan|frutti di bosco|mirtill|lampon|ananas|cocco|\bmela\b|\bpere?\b|biscott|amarett|savoiard|mering|caramell/;
   /* v115: per un dolce si propongono solo gli ingredienti dolci che avete davvero: quelli dei dolci in menu e quelli dolci dell'elenco extra */
@@ -6137,7 +6247,7 @@ window.PLForno = (function(){
     if (kindOf(it) === 'pizza'){
       detail.extra.filter(e => e.d).forEach(e => l.push(['dt', 'd', e.d, e.n]));
       toltiOf().forEach(x => l.push(['no', 't', x, 'senza ' + x])); doppiOf().forEach(x => l.push(['x2', 't', x, 'doppio ' + x]));
-      detail.extra.filter(e => !e.d).forEach(e => l.push(['add', 'e', e.n, '+ ' + e.n]));
+      [...new Set(detail.extra.filter(e => !e.d).map(e => e.n))].forEach(x => { const c = xCnt(detail.extra, x); l.push(['add', 'e', x, '+ ' + x + (c > 1 ? ' ×' + c : '')]); });
     }
     box.hidden = !l.length;
     box.innerHTML = l.length ? '<b>Modifiche: tocca per toglierle</b><div>' + l.map(x => '<button type="button" class="' + x[0] + '" data-su="' + x[1] + '" data-sv="' + esc(x[2]) + '">' + ic('x') + '<span>' + esc(x[3]) + '</span></button>').join('') + '</div>' : '';
@@ -6287,7 +6397,7 @@ window.PLForno = (function(){
       if (lv[x] === 2 && !isOil(k)) L.push(...cmpIng(x, nm + (flat || ''), '2 '));
     });
     if (bad && bad > L.length) return null;
-    (ex || []).forEach(n => L.push(...cmpIng(n, nm + (flat || ''), '+ ')));
+    { const v = new Set(); (ex || []).forEach(n => { L.push(...cmpIng(n, nm + (flat || ''), v.has(n) ? '+2 ' : '+ ')); v.add(n); }); }
     return { w: L.filter(t => t.s < .3).length < 3 ? 1.35 : 1.1, b: shut || (nut ? 4 : pom ? (moz ? 1 : 0) : moz ? 2 : 3), L };
   }
   /* v119: quale foto per ogni fritto e per ogni bevanda (null = resta il disegno). Le bevande sono generiche, senza marchi: per quelle vere c'è «Foto» nel Menu */
@@ -6429,7 +6539,7 @@ window.PLForno = (function(){
         if (p){ D.warm = 1; return { bb: [p.b], m: 0, mode: modeOf(p.b), w: ok.w, parts: [p] }; }
       }
       /* con la foto vera (o col disegno) si aggiungono solo gli ingredienti in più */
-      const L = []; names(D.extra).forEach(n => L.push(...cmpIng(n, norm(it.name), '+ '))); doppiOf().forEach(n => L.push(...cmpIng(n, norm(it.name), '2 ')));
+      const L = [], v = new Set(); names(D.extra).forEach(n => { L.push(...cmpIng(n, norm(it.name), v.has(n) ? '+2 ' : '+ ')); v.add(n); }); doppiOf().forEach(n => L.push(...cmpIng(n, norm(it.name), '2 ')));
       return { bb: null, m: 0, mode: it.cat === 'calzoni' && it.img ? 'cal' : 'full', parts: [{ L }] };
     }
     if (k !== 'formato' || !bsImg) return null;
@@ -6485,7 +6595,7 @@ window.PLForno = (function(){
     try { live = liveSpec(); } catch(e){ console.warn('ingredienti sulla foto', e); }
     const full = !!(live && live.bb);
     try { if (kindOf(it) === 'pizza' && !full && !(it.img && photoUrl(it.img)) && !(kMode !== 'cliente' && cmpHas(it))){
-      const base = ingsOf(it), tolti = base.filter(x => detail.lv && detail.lv[x] === 0), add = (detail.extra || []).filter(x => !x.d && x.n && !(tpOn(it) && tpFind(x.n))).map(x => x.n);
+      const base = ingsOf(it), tolti = base.filter(x => detail.lv && detail.lv[x] === 0), add = (detail.extra || []).filter(x => !x.d && x.n && !(tpOn(it) && tpFind(x.n))).map(x => x.n).filter((x, j, a) => a.indexOf(x) === j);
       if (tolti.length || add.length) artIt = Object.assign({}, it, { ing: base.filter(x => !tolti.includes(x)).concat(add).join(', ') });
     } } catch(e){ artIt = it; }
     const artKey = full ? '\u0001' : artIt === it ? '' : artIt.ing;
@@ -6513,7 +6623,7 @@ window.PLForno = (function(){
     const xs = exSplit(own, it), exOwn = xs.ev, others = xs.altri, chosen = n => detail.extra.some(x => !x.d && x.n === n);
     /* v114: «Nascondi» adesso chiude davvero; gli ingredienti già scelti restano sempre in vista */
     const moreOn = detail.more == null ? it.cat === 'dolci' || others.some(chosen) : detail.more;
-    const xb = (attr, n, p) => { const on = chosen(n); return '<button ' + attr + '="' + esc(n) + '" aria-pressed="' + on + '"><span class="xl">' + ic(on ? 'check' : 'plus') + esc(n) + '</span><em>' + pTxt(p) + '</em></button>'; };
+    const xb = (attr, n, p) => { const c = xCnt(detail.extra, n), on = c > 0; return '<button ' + attr + '="' + esc(n) + '" aria-pressed="' + on + '"' + (c > 1 ? ' class="x2" aria-label="' + esc(n) + ', doppio"' : '') + '><span class="xl">' + (c > 1 ? '<b class="x2b">×2</b>' : ic(on ? 'check' : 'plus')) + esc(n) + '</span><em>' + pTxt(c > 1 ? p * 2 : p) + '</em></button>'; };
     const xL = [];
     /* v114: alla cassa si scrive il nome dell'ingrediente (es. «fri») e resta solo quello */
     const banco = kMode !== 'cliente', xq = banco ? norm(detail.xq || '') : '';
@@ -6554,7 +6664,7 @@ window.PLForno = (function(){
         if (!g){ slots += '<div class="kd-slot empty">Gusto ' + (i + 1) + '<small>Scegli qui sotto</small></div>'; continue; }
         const m = detail.gm[i] || { lv: {}, ex: [] }, ch = [];
         gIngs(g).forEach(x => { if (m.lv[x] === 0) ch.push('senza ' + x); else if (m.lv[x] === 2) ch.push('doppio ' + x); });
-        m.ex.forEach(e => ch.push('+ ' + e.n));
+        exMerge(m.ex).forEach(e => ch.push('+ ' + e.n));
         slots += '<div class="kd-slot full' + (detail.gEdit === i ? ' on' : '') + '"><span class="ks-n"><b>' + esc(g) + '</b><small>' + (ch.length ? esc(ch.join(', ')) : 'Ingredienti normali') + '</small></span>'
           + '<span class="ks-b">' + (fixedHere(byName(g)) ? '' : '<button type="button" data-gedit="' + i + '" aria-expanded="' + (detail.gEdit === i) + '">' + ic('pencil') + ' Ingredienti</button>') + '<button type="button" class="x" data-slot="' + i + '" aria-label="Togli ' + esc(g) + '">' + ic('x') + '</button></span></div>';
       }
@@ -6566,13 +6676,14 @@ window.PLForno = (function(){
         const g = detail.gusti[gi], m = gmOf(gi), gi1 = gIngs(g), own = gi1.map(norm);
         const xs = exSplit(own), exM = xs.ev, oth = xs.altri, hasX = n => m.ex.some(x => x.n === n), moreOn = m.more == null ? oth.some(hasX) : m.more;
         gw.hidden = false;
+        const gxb = (nm, p) => { const c = xCnt(m.ex, nm); return '<button data-gx="' + esc(nm) + '" aria-pressed="' + (c > 0) + '"' + (c > 1 ? ' class="x2"' : '') + '>' + (c > 1 ? '<span class="xl"><b class="x2b">×2</b>' : '<span class="xl">+ ') + esc(nm) + '</span><em>' + pTxt(c > 1 ? p * 2 : p) + '</em></button>'; };
         const gwH = '<div class="kg-h"><b>Ingredienti: ' + esc(gLab(detail.gusti, gi)) + '</b><button type="button" class="kg-ok" data-gclose="1">Fatto</button></div>'
           + '<div class="kd-ings">' + gi1.map(x => { const lv = m.lv[x] == null ? 1 : m.lv[x], at = ' data-ging="' + esc(x) + '"'; return '<div class="kd-ing lv' + lv + '"><span>' + esc(x) + '</span><div class="kd-tri"><button class="no"' + at + ' data-glv="0" aria-pressed="' + (lv === 0) + '"><span class="kt">' + ic('x') + 'Senza</span></button><button class="mid"' + at + ' data-glv="1" aria-pressed="' + (lv === 1) + '"><span class="kt">' + ic('check') + 'Normale</span></button><button class="dbl"' + at + ' data-glv="2" aria-pressed="' + (lv === 2) + '"><span class="kt">' + ic('plus') + 'Doppio</span><em>+ ' + pTxt(extraPrice(x)).replace('gratis', '0 €') + '</em></button></div></div>'; }).join('') + '</div>'
-          + '<p class="kd-lab" style="margin-top:6px">Aggiungi a questo gusto</p><div class="kd-chips kd-extra">'
-          + exM.map(e => '<button data-gx="' + esc(e.n) + '" aria-pressed="' + m.ex.some(x => x.n === e.n) + '">+ ' + esc(e.n) + '<em>' + pTxt(e.p) + '</em></button>').join('')
-          + (moreOn ? '' : oth.filter(hasX).map(nm => '<button data-gx="' + esc(nm) + '" aria-pressed="true">+ ' + esc(nm) + '<em>' + pTxt(extraPrice(nm)) + '</em></button>').join(''))
+          + '<p class="kd-lab" style="margin-top:6px">Aggiungi a questo gusto <small class="kd-x2h">tocca due volte per il doppio (×2)</small></p><div class="kd-chips kd-extra">'
+          + exM.map(e => gxb(e.n, e.p)).join('')
+          + (moreOn ? '' : oth.filter(hasX).map(nm => gxb(nm, extraPrice(nm))).join(''))
           + (oth.length ? '<button class="kd-more" data-gmore="1" aria-expanded="' + moreOn + '">' + (moreOn ? 'Nascondi gli altri ingredienti' : '+ Altri ingredienti (' + oth.length + ')') + '</button>' : '')
-          + (moreOn ? oth.map(nm => '<button data-gx="' + esc(nm) + '" aria-pressed="' + m.ex.some(x => x.n === nm) + '">+ ' + esc(nm) + '<em>' + pTxt(extraPrice(nm)) + '</em></button>').join('') : '') + '</div>';
+          + (moreOn ? oth.map(nm => gxb(nm, extraPrice(nm))).join('') : '') + '</div>';
         if (detail.gwH !== gwH || !gw.firstChild){ detail.gwH = gwH; gw.innerHTML = gwH; }
       } else { gw.hidden = true; gw.innerHTML = ''; detail.gwH = ''; }
       const pc = CATS.filter(c => PIZZA_CATS.includes(c.id) && state.menu.some(m => m.cat === c.id && !m.off));
@@ -6609,16 +6720,16 @@ window.PLForno = (function(){
     else if (d.bksal != null){ const s = d.bksal; detail.bk.salse = detail.bk.salse.includes(s) ? detail.bk.salse.filter(x => x !== s) : detail.bk.salse.concat(s); }
     else if (d.ing != null){ detail.lv[d.ing] = +d.lv; }
     else if (d.diet){ const D = DIET[d.diet]; if (D){ detail.extra = detail.extra.some(x => x.d === d.diet) ? detail.extra.filter(x => x.d !== d.diet) : [{ n: D.n, p: D.p(), d: d.diet }].concat(detail.extra.filter(x => !((d.diet === 'sg' && x.d === 'in') || (d.diet === 'in' && x.d === 'sg')))).sort((a, b) => (a.d ? (a.d === 'sl' ? 1 : 0) : 2) - (b.d ? (b.d === 'sl' ? 1 : 0) : 2)); } }
-    else if (d.extra != null){ const e = (state.extras || []).find(x => x.n === d.extra); if (e){ detail.extra = detail.extra.some(x => x.n === e.n) ? detail.extra.filter(x => x.n !== e.n) : detail.extra.concat({ n: e.n, p: e.p }); } }
+    else if (d.extra != null){ const e = (state.extras || []).find(x => x.n === d.extra); if (e) detail.extra = xTap(detail.extra, e.n, e.p); }
     else if (d.xmore != null){ detail.more = t.getAttribute('aria-expanded') !== 'true'; }
     else if (d.su){ const v = d.sv; if (d.su === 't') delete detail.lv[v]; else if (d.su === 'd') detail.extra = detail.extra.filter(x => x.d !== v); else detail.extra = detail.extra.filter(x => x.d || x.n !== v); }
     else if (d.xg != null){ detail.xg = +d.xg; }
-    else if (d.xing != null){ const n = d.xing; detail.extra = detail.extra.some(x => x.n === n) ? detail.extra.filter(x => x.n !== n) : detail.extra.concat({ n, p: extraPrice(n) }); }
+    else if (d.xing != null){ detail.extra = xTap(detail.extra, d.xing, extraPrice(d.xing)); }
     else if (d.slot != null){ const i = +d.slot; detail.gusti.splice(i, 1); detail.gm.splice(i, 1); if (detail.gEdit === i) detail.gEdit = -1; else if (detail.gEdit > i) detail.gEdit--; artToo = true; }
     else if (d.gedit != null){ detail.gEdit = detail.gEdit === +d.gedit ? -1 : +d.gedit; if (detail.gEdit >= 0) requestAnimationFrame(() => { const g = $('kdGIng'); if (g && !g.hidden) g.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); }
     else if (d.gclose != null){ detail.gEdit = -1; }
     else if (d.ging != null){ const m = gmOf(detail.gEdit); const v = +d.glv; if (v === 1) delete m.lv[d.ging]; else m.lv[d.ging] = v; }
-    else if (d.gx != null){ const m = gmOf(detail.gEdit), n = d.gx; m.ex = m.ex.some(x => x.n === n) ? m.ex.filter(x => x.n !== n) : m.ex.concat({ n, p: ((state.extras || []).find(x => x.n === n) || { p: extraPrice(n) }).p }); }
+    else if (d.gx != null){ const m = gmOf(detail.gEdit), n = d.gx; m.ex = xTap(m.ex, n, ((state.extras || []).find(x => x.n === n) || { p: extraPrice(n) }).p); }
     else if (d.gmore != null){ const m = gmOf(detail.gEdit); m.more = t.getAttribute('aria-expanded') !== 'true'; }
     else if (d.pcat){ pickCat = d.pcat; }
     else if (d.pick){ const m = byId(d.pick), n = detail.it.gusti || 2; if (m){ if (detail.gusti.length < n){ detail.gusti.push(m.name); detail.gm[detail.gusti.length - 1] = { lv: {}, ex: [] }; } else { detail.gusti[n - 1] = m.name; detail.gm[n - 1] = { lv: {}, ex: [] }; if (detail.gEdit === n - 1) detail.gEdit = -1; } artToo = true; } }
@@ -6823,7 +6934,7 @@ window.PLForno = (function(){
   $('kReprint').addEventListener('click', () => { if (!lastKioskOrder) return; lastPrinted[lastKioskOrder.id] = 0; printBrowser(lastKioskOrder); $('kReprint').hidden = true; });
   function resetKiosk(){
     /* se ci sono novità il chiosco si apre proprio lì */
-    clearInterval(doneTimer); cart = []; detail = null; spIdx = 0; try { if ($('spHero')) spShow(0, 0); } catch(e){} kCat = 'speciali'; kQuery = ''; $('kSearch').value = ''; upsellDone = false;
+    clearInterval(doneTimer); cart = []; detail = null; spIdx = 0; try { if ($('spHero')) spShow(0, 0); } catch(e){} kCat = 'speciali'; kQClr(); try { if (window.plVkbHide) window.plVkbHide(); } catch(e){} upsellDone = false;
     ['kUp', 'kAlg'].forEach(id => { $(id).hidden = true; });
     ['kConfirm', 'kDone', 'kDetail', 'kPin'].forEach(id => { $(id).hidden = true; });
     $('kCart').classList.remove('open');
@@ -6917,7 +7028,14 @@ window.PLForno = (function(){
     renderKiosk(false); pulseCart();
     e.target.textContent = added ? 'Aggiunto al carrello' : 'Prodotti non più disponibili';
   });
-  $('kSearch').addEventListener('input', e => { kQuery = e.target.value; renderGrid(); });
+  { let raf = 0; $('kSearch').addEventListener('input', e => { kQuery = e.target.value; $('kSx').hidden = !kQuery; if (kMode === 'cliente') lastTouch = Date.now();
+      clearTimeout(kRestT); kFast = true;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; clearTimeout(kRestT); try { renderGrid(); } finally { kFast = false; } if (kRest) kRestT = setTimeout(kMore, 260); $('kMain').scrollTop = 0; $('kTabs').classList.toggle('cerca', !!kQuery.trim()); }); }); }
+  $('kGrid').addEventListener('click', e => { if (e.target.closest('[data-ksx]')) kSet(''); });
+  $('kSx').addEventListener('pointerdown', e => e.preventDefault());   /* la tastiera resta aperta */
+  $('kSx').addEventListener('click', () => { kSet(''); });
+  $('kSearch').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); if (kMode === 'cliente') e.target.blur(); } });
+  function kSet(v){ $('kSearch').value = v; $('kSearch').dispatchEvent(new Event('input', { bubbles: true })); }
   const buildItems = lines => lines.map(l => { const i = { name: l.name, q: l.q, price: l.price, g: l.g || 'pizze' }; if ((byName(l.name) || {}).cup) i.cup = 1; if (l.gusti && l.gusti.length) i.gusti = l.gusti.slice(); if (l.tolti && l.tolti.length) i.tolti = l.tolti.slice(); if (l.doppi && l.doppi.length) i.doppi = l.doppi.slice(); if (l.extra && l.extra.length) i.extra = l.extra.map(e => e.d ? { n: e.n, p: e.p, d: e.d } : { n: e.n, p: e.p }); return i; }).sort((x, y) => GORD[x.g || 'pizze'] - GORD[y.g || 'pizze']);
   /* Modifica di un ordine già fatto (chiosco, telefono o banco): riapre il carrello con i suoi prodotti */
   let editId = null;
@@ -6957,7 +7075,7 @@ window.PLForno = (function(){
     document.body.classList.add('bk-on'); $('kiosk').classList.add('modal'); $('kClose').hidden = false; $('kModeLabel').textContent = kMode === 'telefono' ? 'Ordine al telefono' : 'Ordine al banco';
     $('kWelcome').hidden = true; $('kMenu').hidden = false; renderKiosk(true);
     const phone = kMode === 'telefono';
-    $('kCust').hidden = !phone; $('kMenu').classList.toggle('phone', phone); $('kSearch').hidden = false;
+    $('kCust').hidden = !phone; $('kMenu').classList.toggle('phone', phone);
     ['kcTel', 'kcName', 'kcNote', 'kcAddr'].forEach(id => { $(id).value = ''; }); $('kcKnown').innerHTML = ''; custLast = null; $('kcDel').checked = false; $('kcAddrW').hidden = true;
     /* v71: il cursore si mette da solo solo con mouse e tastiera; col dito si tocca il campo quando serve */
     if ((window.__plPtr || 'mouse') === 'mouse') setTimeout(() => { (phone ? $('kcTel') : $('kSearch')).focus(); }, 60);
@@ -6966,14 +7084,20 @@ window.PLForno = (function(){
   /* ---------- Schermo per il cliente ----------
      Mentre l'operatore fa un ordine AL BANCO, il chiosco mostra al cliente le righe, i prezzi e il totale dal vivo
      (come i display cliente delle casse). Così chi non sa usare il chiosco vede e controlla il suo ordine. */
-  let cfdT = 0, cfdActive = false, cfdLast = 0;
+  let cfdT = 0, cfdActive = false, cfdLast = 0, cfdN = 0, cfdAtN = 0, cfdMsg = null;
   const cfdOn = () => state.settings.cfdOn !== false;
-  /* invio subito al primo cambio; poi al massimo ogni 100 ms (server del PC) o 250 ms (internet), mai in ritardo */
+  /* v121: allo schermo accanto (stesso PC) ogni tocco arriva subito, senza passare da internet;
+     agli altri dispositivi il primo cambio parte subito, poi al massimo ogni 100 ms (server del PC) o 250 ms (internet), sempre con l'ultimo stato */
   function cfdPush(){
-    if (kMode !== 'banco' || !cfdOn()) return;
-    clearTimeout(cfdT);
-    const gap = !cloud.on ? 0 : window.PL_SERVER ? 100 : 250;
-    cfdT = setTimeout(cfdSendCart, Math.max(0, cfdLast + gap - Date.now()));
+    if (kMode !== 'banco' || !cfdOn() || cfdN) return;
+    cfdN = setTimeout(() => { cfdN = 0; cfdSendCart(); }, 0);
+  }
+  const cfdStamp = () => (cfdAtN = Math.max(Date.now(), cfdAtN + 1));
+  function cfdStop(){ clearTimeout(cfdT); cfdT = 0; clearTimeout(cfdN); cfdN = 0; cfdMsg = null; }
+  function cfdOut(m){
+    m.from = tabId; if (bc) try { bc.postMessage(m); } catch(e){}
+    if (!cloud.on) return; cfdMsg = m; if (cfdT) return;
+    cfdT = setTimeout(() => { cfdT = 0; const x = cfdMsg; cfdMsg = null; if (!x) return; cfdLast = Date.now(); try { cloudSend(x); } catch(e){ console.warn('cloudSend', e); } }, Math.max(0, cfdLast + (window.PL_SERVER ? 100 : 250) - Date.now()));
   }
   /* la pizza che l'operatore sta componendo adesso (scheda prodotto aperta): il cliente la vede già, tratteggiata */
   function cfdPending(){
@@ -6985,20 +7109,21 @@ window.PLForno = (function(){
     if (kMode !== 'banco' || !cfdOn()) return;
     const sub = Math.round(cartTotal() * 100) / 100;
     const ig = !$('kConfirm').hidden && state.settings.igOn !== false && $('kIg').checked ? igCalc(sub) : null, amount = ig ? ig.amount : 0;
-    cfdActive = true; cfdLast = Date.now();
-    send({ type: 'cfd', on: true, phase: 'cart', edit: !!editId, sub, total: Math.round((sub - amount) * 100) / 100, disc: amount ? { pct: ig.pct, amount } : null, at: Date.now(), pending: cfdPending(),
-      lines: cart.filter(l => !(detail && detail.editKey === l.key && !$('kDetail').hidden)).map(l => ({ k: l.key, id: l.id, gusti: l.gusti || [], q: l.q, name: l.name, sub: [dietText(l), subText(l)].filter(Boolean).join('; '), tot: Math.round(l.q * l.price * 100) / 100 })) }, false);
+    cfdActive = true;
+    cfdOut({ type: 'cfd', on: true, phase: 'cart', edit: !!editId, sub, total: Math.round((sub - amount) * 100) / 100, disc: amount ? { pct: ig.pct, amount } : null, at: cfdStamp(), pending: cfdPending(),
+      lines: cart.filter(l => !(detail && detail.editKey === l.key && !$('kDetail').hidden)).map(l => ({ k: l.key, id: l.id, gusti: l.gusti || [], q: l.q, name: l.name, sub: [dietText(l), subText(l)].filter(Boolean).join('; '), tot: Math.round(l.q * l.price * 100) / 100 })) });
   }
   function cfdDone(o, edited){
-    clearTimeout(cfdT);
+    cfdStop();
     if (!cfdActive || !cfdOn()) return;
-    cfdActive = false;
-    send({ type: 'cfd', on: true, phase: 'done', edit: !!edited, n: labOf(o), total: o.total, at: Date.now() }, false);
+    cfdActive = false; cfdLast = 0;
+    cfdOut({ type: 'cfd', on: true, phase: 'done', edit: !!edited, n: labOf(o), total: o.total, at: cfdStamp() });
   }
-  function cfdClear(){ clearTimeout(cfdT); if (!cfdActive) return; cfdActive = false; send({ type: 'cfd', on: false, at: Date.now() }, false); }
+  function cfdClear(){ if (!cfdActive) return; cfdStop(); cfdActive = false; cfdLast = 0; cfdOut({ type: 'cfd', on: false, at: cfdStamp() }); }
   /* lato chiosco */
   let cfdShown = false, cfdHideT = 0, cfdPrev = new Map();
-  function cfdHide(){ clearTimeout(cfdHideT); cfdShown = false; cfdPrev = new Map(); $('kCfd').hidden = true; $('cfdLines').innerHTML = ''; }
+  const kSuo = () => cart.length > 0 || !!detail || !!kQuery;   /* il cliente ha qualcosa di suo aperto sul chiosco */
+  function cfdHide(){ clearTimeout(cfdHideT); const via = cfdShown && kioskOn && kMode === 'cliente' && kSuo() && Date.now() - userTouch > 180000; if (cfdShown && kSuo()) lastTouch = Date.now(); /* l'ordine lasciato dal cliente è ancora lì: ha di nuovo tutto il suo tempo, ma se nessuno tocca da 3 minuti si azzera (non resta al cliente dopo) */ if (via) setTimeout(() => { if (!cfdShown && Date.now() - userTouch > 180000) resetKiosk(); }, 0); cfdShown = false; cfdPrev = new Map(); $('kCfd').hidden = true; $('cfdLines').innerHTML = ''; }
   /* aggiorna solo le righe che cambiano (niente sfarfallio, i disegni delle pizze non si ridisegnano ogni volta) */
   function cfdRenderLines(m){
     const ul = $('cfdLines'), lines = (m.lines || []).map(l => Object.assign({}, l));
@@ -7038,24 +7163,29 @@ window.PLForno = (function(){
   }
   /* v71: il messaggio arrivato mentre il chiosco era occupato non si perde: si mostra appena si libera.
      L'età si misura con l'orologio di questo PC quando il messaggio arriva in diretta (niente problemi di orologi diversi). */
-  var cfdWait = null, cfdAt = {}, kDoneAt = 0, cfdRx = 0;
-  setInterval(() => { if (cfdWait && !cfdShown && kioskOn && kMode === 'cliente') cfdShow(cfdWait); }, 1000);
+  var cfdM = null, cfdWait = null, cfdAt = {}, kDoneAt = 0, cfdRx = 0;
+  setInterval(() => { if (cfdWait && !cfdShown && kioskOn && kMode === 'cliente') cfdShow(cfdWait); }, 250);
   function cfdShow(m){
     if (!kioskOn || kMode !== 'cliente') return;
     if (m.from && m.at){ const last = cfdAt[m.from] || 0; if (m.at < last) return; if (m.at === last && m !== cfdWait && cfdShown) return; cfdAt[m.from] = m.at; }
     const age = m._rx ? Date.now() - m._rx : Date.now() - (m.at || 0);
     /* un messaggio vecchio trovato all'apertura del chiosco (non arrivato in diretta) vale solo 20 secondi */
-    if (!m.on || age > (m.phase === 'done' ? 60000 : m._rx ? 300000 : 20000)){ if (cfdShown) cfdHide(); if (cfdWait === m) cfdWait = null; return; }
+    if (!m.on || age > (m.phase === 'done' ? 60000 : m._rx ? 300000 : 20000)){ if (cfdShown) cfdHide(); if (cfdWait === m || !m.on) cfdWait = null; return; }
     cfdRx = Date.now();
     if (!cfdShown){
-      /* se un cliente sta già usando il chiosco non lo interrompiamo */
-      /* la schermata «Il tuo numero» del cliente di prima resta 6 secondi, poi lascia il posto all'ordine al banco */
-      const busy = cart.length > 0 || !$('kConfirm').hidden || !$('kDetail').hidden || !$('kUp').hidden || (!$('kDone').hidden ? Date.now() - kDoneAt < 6000 : (!$('kMenu').hidden && Date.now() - lastTouch < 30000));
+      /* se un cliente sta toccando il chiosco non lo interrompiamo. v121: attese molto più corte (prima 30 secondi, e con un ordine lasciato lì fino a 90):
+         menu aperto senza niente nell'ordine = 2 secondi dall'ultimo tocco; ordine o finestra aperti = 10 secondi, e il suo ordine resta sotto, non si perde;
+         «Il tuo numero» del cliente di prima = 4 secondi */
+      const fermo = Date.now() - lastTouch, suo = cart.length > 0 || !!kQuery || document.activeElement === $('kSearch') || !$('kConfirm').hidden || !$('kDetail').hidden || !$('kUp').hidden;
+      const busy = !$('kDone').hidden ? Date.now() - kDoneAt < 4000 : $('kMenu').hidden ? false : fermo < (suo ? 10000 : 2000);
+      /* il numero di un ordine del banco non copre mai l'ordine che un altro cliente sta facendo qui */
+      if (m.phase === 'done' && kSuo() && $('kDone').hidden){ cfdWait = null; return; }
       if (busy){ cfdWait = m.on ? m : null; return; }
     }
     cfdWait = null;
     if (!cfdShown && !$('kDone').hidden) resetKiosk();
-    cfdShown = true; $('kCfd').hidden = false;
+    try { if (window.plVkbHide) window.plVkbHide(); } catch(e){}
+    cfdShown = true; $('kCfd').hidden = false; cfdM = m; { const h = !kSuo(); if ($('cfdBack').hidden !== h) $('cfdBack').hidden = h; }
     const done = m.phase === 'done';
     $('cfdDone').hidden = !done;
     clearTimeout(cfdHideT);
@@ -7078,11 +7208,12 @@ window.PLForno = (function(){
     cfdHideT = setTimeout(cfdHide, 300000);
   }
   /* il cliente può chiudere lo schermo se è finito, o se la cassa non lo aggiorna più da 20 secondi */
+  $('cfdBack').addEventListener('click', e => { e.stopPropagation(); const m = cfdM; userTouch = Date.now(); cfdHide(); lastTouch = Date.now(); if (m && m.on && m.phase !== 'done') cfdWait = m; });
   $('kCfd').addEventListener('click', () => { if (!$('cfdDone').hidden || Date.now() - cfdRx > 20000) cfdHide(); });
   function closeBanco(){
     cfdClear(); presetDue = 0;
     kMode = 'cliente'; editId = null; resetKiosk();
-    $('kCust').hidden = true; $('kMenu').classList.remove('phone'); $('kSearch').hidden = true;
+    $('kCust').hidden = true; $('kMenu').classList.remove('phone');
     document.body.classList.remove('bk-on'); $('kiosk').classList.remove('modal'); $('kClose').hidden = true; $('kModeLabel').textContent = '';
   }
   $('kClose').addEventListener('click', closeBanco);
@@ -7100,9 +7231,9 @@ window.PLForno = (function(){
   });
   $('kAlgX').addEventListener('click', () => { $('kAlg').hidden = true; });
   $('kAlg').addEventListener('click', e => { if (e.target === $('kAlg')) $('kAlg').hidden = true; });
-  $('kiosk').addEventListener('pointerdown', () => { lastTouch = Date.now(); });
+  $('kiosk').addEventListener('pointerdown', e => { lastTouch = Date.now(); if (!e.target.closest('#kCfd')) userTouch = lastTouch; });
   setInterval(() => {
-    if (kioskOn && kMode === 'cliente' && $('kDone').hidden && !$('kMenu').hidden && Date.now() - lastTouch > 90000) resetKiosk();
+    if (kioskOn && kMode === 'cliente' && $('kDone').hidden && !$('kMenu').hidden && !cfdShown && Date.now() - lastTouch > 90000) resetKiosk();
   }, 5000);
   let holdT;
   $('kBrand').addEventListener('pointerdown', () => { if (kioskOn) holdT = setTimeout(openPin, 2000); });
@@ -8380,7 +8511,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 120;
+  const APPVER = 122;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -9465,7 +9596,7 @@ window.PLForno = (function(){
   ensureAllergens(state.menu);
   if (maybeListino()){ ensureAllergens(state.menu); save(); setTimeout(() => { try { menuChanged(); feedback('Menu aggiornato al listino ufficiale del 16/11/2026: controlla in «Menu» i prodotti nuovi.', 'ok'); } catch(e){} }, 600); }
   { const menuBefore = (state.menu || []).some(m => (m.ma || 0) >= MENU_ADD_REV); const nAdd = maybeMenuAdds();
-    if (nAdd) setTimeout(() => { try { menuChanged(); feedback('Nel menu ' + (nAdd === 1 ? 'c’è un prodotto nuovo' : 'ci sono ' + nAdd + ' prodotti nuovi') + ': ' + menuAddNames.join(', ') + '. Controllali in «Menu».', 'ok'); } catch(e){} }, 700);
+    if (nAdd) setTimeout(() => { try { if (cloud.on) save(); else menuChanged(); feedback('Nel menu ' + (nAdd === 1 ? 'c’è un prodotto nuovo' : 'ci sono ' + nAdd + ' prodotti nuovi') + ': ' + menuAddNames.join(', ') + '. Controllali in «Menu».', 'ok'); } catch(e){} }, 700);
     else if (!menuBefore) save(); }
   setView(location.hash.slice(1));
   gate(location.hash.slice(1));
