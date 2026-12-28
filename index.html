@@ -2290,6 +2290,9 @@ html.vkb-on .kiosk:not(.modal) .k-main:not(.lx-area){padding-bottom:calc(var(--v
 .kd-extra .bks{width:46px;height:auto;margin-right:6px;flex:none}
 @media (max-width:900px){.kd-salon img{width:78px}.kd-salon{margin-top:-40px;min-height:54px}}
 @media (max-width:480px){.kd-sal{gap:10px}.kd-sal .sl{font-size:18px}.kd-sal .sl em{font-size:16px}}
+/* v124 */
+.fl-sito{display:block;font-size:11.5px;font-weight:700;line-height:1.2;margin-top:3px;padding:3px 4px;border-radius:7px;background:#E4F4EB;color:#12613A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-sito.ultimi{background:#FFF1C9;color:#6B4A00}.fl-sito.pieno{background:#FBDDDC;color:#9C1418}.fl-sito.chiuso{background:#ECE7E1;color:#5B524B}
 </style>
 </head>
 <body>
@@ -2334,7 +2337,7 @@ html.vkb-on .kiosk:not(.modal) .k-main:not(.lx-area){padding-bottom:calc(var(--v
         <button class="btn-new touch i-monitor" id="kioskTouchBtn" title="Apre il chiosco a schermo intero sullo schermo touch dei clienti">Apri chiosco sul touch</button>
         <button class="btn-new kclose" id="kioskCloseBtn" type="button" hidden title="Chiude la finestra del chiosco sul touch"><span class="i-x"></span>Chiudi chiosco</button>
       </div>
-      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 123</span><span class="q-stats" id="qStats"></span></div>
+      <div class="link"><span class="led" id="led"></span><span id="linkText">Ricerca TV…</span><span class="sync" id="devText"></span><span class="sync" id="syncText">Collegamento: solo questo browser</span><button type="button" class="sync web-badge" id="webBadge" hidden></button><span class="sync">versione 124</span><span class="q-stats" id="qStats"></span></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <!-- Linea del forno in piccolo: solo nella vista Telefono -->
       <div class="fl-mini" id="flMini">
@@ -4460,6 +4463,7 @@ window.PLForno = (function(){
     document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.go === v)));
     $('tvAudio').hidden = audioReady || !tvOn;
     if (kioskOn){ resetKiosk(); setTimeout(kioskFullscreen, 400); }
+    if (v === 'cassa') setTimeout(() => { try { if (cmpTodo.size) cmpGo(1500); } catch(e){} }, 0);   /* v124: riprende le foto rimaste da preparare */
     if (v === 'stats') renderStats();
     if (v === 'menu') renderMenuEd();
     if (v === 'spesa') renderSpesa();
@@ -6548,7 +6552,7 @@ window.PLForno = (function(){
   }
   /* --- le foto composte: pronte nel browser, preparate dall'aiutante --- */
   const CMPV = 1, cmpUrl = new Map(), cmpBlob = new Map(), cmpTodo = new Map(), cmpKeys = new Map(), cmpBad = new Map();
-  let cmpDb = null, cmpW = null, cmpT = 0, cmpSaveT = 0, cmpOff = false, cmpEnd = 0;
+  let cmpDb = null, cmpDbAt = 0, cmpW = null, cmpT = 0, cmpSaveT = 0, cmpOff = false, cmpEnd = 0;
   const cmpView = () => (document.body && document.body.dataset.pv) || '';
   const cmpMake = () => /^(chiosco|entrambe|menu)$/.test(cmpView());   /* la cassa usa solo quelle già pronte: non lavora mai per le foto */
   function cmpKey(it, gusti){
@@ -6583,12 +6587,17 @@ window.PLForno = (function(){
   }, 3000); }
   async function cmpRun(){
     if (cmpOff || !cmpTodo.size) return;
+    /* v124: anche la cassa ha tutte le foto. Prima rilegge quelle già pronte (le fa il chiosco); quelle che mancano le prepara l'aiutante, fuori dalla pagina, UNA alla volta e con calma */
+    const cassa = cmpView() === 'cassa';
+    if (cassa && cmpDb && Date.now() - cmpDbAt > 20000) cmpDb = null;
+    if (!cmpDb) cmpDbAt = Date.now();
     if (!cmpDb) cmpDb = IDB.get('cmp').then(o => { if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (k.startsWith('c' + CMPV + '_') && o[k] instanceof Blob) cmpBlob.set(k, o[k]); }); }).catch(() => {});
     await cmpDb;
     cmpTodo.forEach((sp, k) => { if (cmpBlob.has(k)){ cmpTodo.delete(k); cmpPut(k, cmpBlob.get(k)); } });
-    if (!cmpTodo.size || !cmpMake()) return;
+    if (!cmpTodo.size || !(cmpMake() || cassa)) return;
+    if (cassa && document.hidden){ cmpGo(15000); return; }
     if (!window.Worker || !window.OffscreenCanvas || !window.createImageBitmap){ cmpOff = true; return; }
-    const fail = e => { console.warn('foto composte', (e && e.message) || e || ''); try { if (cmpW) cmpW.terminate(); } catch(x){} cmpW = null; cmpOff = true; setTimeout(() => { cmpOff = false; }, 300000); };
+    const fail = e => { console.warn('foto composte', (e && e.message) || e || ''); try { if (cmpW) cmpW.terminate(); } catch(x){} cmpW = null; cmpOff = true; cmpTodo.forEach(sp => { if (sp) sp.sent = 0; }); setTimeout(() => { cmpOff = false; if (cmpTodo.size) cmpGo(1500); }, 300000); };
     try {
       if (!cmpW){
         const src = 'const K=(' + TPK.toString() + ')();const M={},Q=[];let on=false;const get=u=>M[u]||(M[u]=fetch(u).then(r=>{if(!r.ok)throw new Error("file "+r.status);return r.blob()}).then(b=>createImageBitmap(b)).catch(e=>{delete M[u];throw e}));' +
@@ -6598,10 +6607,10 @@ window.PLForno = (function(){
         cmpW.onerror = fail;
         cmpW.onmessage = e => { const d = e.data;
           if (d.miss){ cmpTodo.delete(d.k); cmpBad.set(d.k, Date.now() + 300000); console.warn('foto composte', d.miss); return; }
-          if (d.end){ cmpSave(); clearTimeout(cmpEnd); cmpEnd = setTimeout(() => { if (cmpW && !cmpTodo.size){ cmpW.terminate(); cmpW = null; } }, 30000); return; }
+          if (d.end){ cmpSave(); clearTimeout(cmpEnd); cmpEnd = setTimeout(() => { if (cmpW && !cmpTodo.size){ cmpW.terminate(); cmpW = null; } }, 30000); if (cmpView() === 'cassa' && cmpTodo.size) cmpGo(1200); return; }
           cmpTodo.delete(d.k); cmpPut(d.k, d.b); };
       }
-      const jobs = []; cmpTodo.forEach((sp, k) => { if (sp && !sp.sent){ sp.sent = 1; jobs.push({ k, sp }); } });
+      const jobs = []; cmpTodo.forEach((sp, k) => { if (sp && !sp.sent && !(cassa && jobs.length)){ sp.sent = 1; jobs.push({ k, sp }); } });
       if (jobs.length) cmpW.postMessage({ jobs, urls: ['ingredienti.webp?v=1', 'basi.webp?v=1', 'fritti.webp?v=1', 'bevande.webp?v=1'].map(u => new URL(u, location.href).href) });
     } catch(e){ fail(e); }
   }
@@ -7246,6 +7255,7 @@ window.PLForno = (function(){
     cfdActive = false; cfdLast = 0;
     cfdOut({ type: 'cfd', on: true, phase: 'done', edit: !!edited, n: labOf(o), total: o.total, at: cfdStamp() });
   }
+  window.addEventListener('pagehide', () => { try { if (cfdActive){ cfdClear(); clearTimeout(cfdT); cfdT = 0; if (cloud.on && cfdMsg) cloudSend(cfdMsg); } } catch(e){} });   /* v124 */
   function cfdClear(){ if (!cfdActive) return; cfdStop(); cfdActive = false; cfdLast = 0; cfdOut({ type: 'cfd', on: false, at: cfdStamp() }); }
   /* lato chiosco */
   let cfdShown = false, cfdHideT = 0, cfdPrev = new Map();
@@ -8638,7 +8648,7 @@ window.PLForno = (function(){
     if (el.className !== cls) el.className = cls;
     if (el.textContent !== txt) el.textContent = txt;
   }
-  const APPVER = 123;
+  const APPVER = 124;
   /* v65: modalità leggera. «auto» misura i fotogrammi per 3 secondi: se il PC non regge le animazioni le spegne */
   (function animMode(){
     const KEY = 'pl-anim', get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch(e){ return 'auto'; } };
@@ -9380,15 +9390,17 @@ window.PLForno = (function(){
   function menuIdx(){
     if (flIdx && Date.now() - flIdxAt < 1500) return flIdx;
     flIdxAt = Date.now();
-    const sig = state.menu.length + '|' + state.menu.map(m => m.name + (m.cat || '') + (m.shape || '') + (m.u || '') + (m.fp || '') + (m.fm || '')).join(',').length + '|' + (state.menu[0] || {}).name + '|' + (state.menu[state.menu.length - 1] || {}).name;
+    const sig = state.menu.length + '|' + state.menu.map(m => m.name + (m.cat || '') + (m.shape || '') + (m.u || '') + (m.fp || '') + (m.fm || '')).join(',') + '|' + (state.menu[0] || {}).name + '|' + (state.menu[state.menu.length - 1] || {}).name;
     if (!flIdx || sig !== flIdxSig){ flIdx = FN.indexMenu(state.menu); flIdxSig = sig; }
     return flIdx;
   }
+  const colLibera = (b, j) => FN.slotState(b.slots[j], b.cfg, b.now).st === 'libera';
   let flMemo = null;
   function fornoBase(at){
     if (!at && flMemo && Date.now() - flMemo.t < 800) return flMemo.b;
     const now = at || Date.now(), d = fornoDay(now);
-    const b = FN.placeAll(fornoOrders(), menuIdx(), fornoCfgRaw(), { now, squad: d.squad, delay: at ? 0 : d.delay, busy: at ? false : d.busy });
+    /* v124: per un altro giorno contano solo gli ordini con un orario: i «subito» di stasera non occupano il forno di domani */
+    const b = FN.placeAll(at ? fornoOrders().filter(o => o.due) : fornoOrders(), menuIdx(), fornoCfgRaw(), { now, squad: d.squad, delay: at ? 0 : d.delay, busy: at ? false : d.busy });
     if (!at) flMemo = { t: Date.now(), b };
     return b;
   }
@@ -9485,6 +9497,13 @@ window.PLForno = (function(){
   const WORD = { libera: 'LIBERI', margine: 'MARGINE', piena: 'PIENO', troppo: 'TROPPO', passata: 'PASSATA' };
   const BYIC = { squadra: ic('users'), forno: ic('flame'), friggitrice: ic('fryer') };
   const BYTX = { squadra: 'la squadra', forno: 'il forno', friggitrice: 'la friggitrice' };
+  /* v124: quello che il cliente vede sul sito per una pizza, con le stesse regole: ordine almeno 20 minuti prima, solo posti sicuri, «ultimi» se non ci stanno altre 3 pizze */
+  function sitoTono(b, k){
+    const s = b.slots[k]; if (!s || k < b.cur || s.t1 < Date.now() + 20 * 60000) return '';
+    const f = q => FN.fitAt(b, [{ name: '__tonda__', q, g: 'pizze' }], menuIdx(), k) === 'verde';
+    return !colLibera(b, k) || !f(1) ? 'pieno' : f(4) ? 'libero' : 'ultimi';
+  }
+  const SITOW = { libero: 'libero', ultimi: 'ultimi posti', pieno: 'pieno', '': 'chiuso' };
   function colHtml(s, k, b){
     const st = FN.slotState(s, b.cfg, b.now), cap = s.capW || 1, pc = v => Math.max(0, Math.min(100, v / cap * 100));
     const mar = Math.ceil(s.capW * b.cfg.margin) / cap * 100;
@@ -9502,6 +9521,7 @@ window.PLForno = (function(){
       '<span class="fl-bar ov' + (st.po >= 1 ? ' full' : '') + '" title="Forno ' + Math.round(ovA) + '%"><i class="a" style="width:' + ovA + '%"></i><i class="m" style="width:' + ovM + '%"></i></span>' +
       '<span class="fl-bar fr' + (st.pf >= 1 ? ' full' : '') + '" title="Fritti ' + Math.round(frA) + '%"><i class="a" style="width:' + frA + '%"></i></span>' +
       '<span class="fl-mt' + (st.metroOk || st.past ? '' : ' no') + '">' + (st.past ? 'fatta' : 'metro: ' + (st.metroOk ? 'sì' : 'no') + ' · fritti ' + st.fryFree) + '</span>' +
+      (!st.past && window.plWebOn && window.plWebOn() ? '<span class="fl-sito ' + (sitoTono(b, k) || 'chiuso') + '">Sito: ' + SITOW[sitoTono(b, k)] + '</span>' : '') +
       (!st.past && s.t1 > b.now + 60000 ? '<span class="fl-add">' + ic('plus') + 'Ordine</span>' : '') + '</button>';
   }
   let flScrolled = 0;
@@ -9647,7 +9667,9 @@ window.PLForno = (function(){
         blocks.map(x => '<i style="left:' + ((x.a - s.t0) / (sl * 60000) * 100) + '%;width:' + ((x.b - x.a) / (sl * 60000) * 100) + '%">METRO</i>').join('') + '</div>' +
       (blocks.length ? '<p class="note" style="margin:0">' + blocks.map(x => 'Forno occupato dal metro ' + hhmm(x.a) + '–' + hhmm(x.b) + (x.o ? ' (' + esc(labOf(x.o)) + ')' : '')).join(' · ') + ': in quei minuti non caricare tonde.</p>' : '') +
       (!st.past && s.t1 > Date.now() + 60000 ? '<div class="fd-new"><button type="button" data-fdnew="telefono" data-pt="' + s.t1 + '">' + ic('phone') + 'Ordine al telefono per le ' + hhmm(s.t1) + '</button><button type="button" class="alt" data-fdnew="banco" data-pt="' + s.t1 + '">' + ic('receipt') + 'Ordine al banco per le ' + hhmm(s.t1) + '</button></div>' : '') +
-      '<p class="fs-h">Ordini dentro</p><div class="fd-pills">' + pills + '</div>' + move;
+      (!st.past && window.plWebOn && window.plWebOn() ? '<p class="note" style="margin:8px 0 0">Sul sito, per una pizza alle ' + hhmm(s.t1) + ', il cliente vede: <b>' + SITOW[sitoTono(b, k)] + '</b>' + (sitoTono(b, k) === '' ? ' (dal sito si ordina almeno 20 minuti prima)' : sitoTono(b, k) === 'pieno' && st.free > 0 ? ' (i posti rimasti sono il margine: restano per telefono e banco)' : '') + '.</p>' : '') +
+      (() => { const L = fornoOrders().filter(o => o.due === s.t1); return L.length ? '<p class="fs-h">Clienti che ritirano alle ' + hhmm(s.t1) + '</p><div class="fd-pills">' + L.map(o => '<span class="' + (o.web ? 's-web' : o.src === 'telefono' ? 's-tel' : o.src === 'banco' ? 's-ban' : 's-chi') + '">' + esc(labOf(o) + (o.cliente ? ' ' + o.cliente : '') + ' · ' + ({ web: 'sito', tel: 'telefono', banco: 'banco' }[srcKind(o)] || 'chiosco') + (s.orders.includes(o) ? '' : FN.unitsOf(o, menuIdx(), b.cfg).length ? ' · si prepara nella fascia prima' : '')) + '</span>').join('') + '</div>' : ''; })() +
+      '<p class="fs-h">Lavoro in questa fascia</p><div class="fd-pills">' + pills + '</div>' + move;
   }
   /* v87: dalla fascia si apre l'ordine già con il ritiro a quell'ora */
   $('fdBody').addEventListener('click', e => {
@@ -9750,6 +9772,7 @@ window.PLForno = (function(){
     let unsubAnn = null;
     let unsub = null, pubSig = '', pubAt = 0, lockOk = false, lockAt = 0, timer = null;
     /* v112: pubOkAt = ultima volta che gli orari sono davvero arrivati al sito; altro = cosa sta pubblicando un altro PC */
+    let pubCorto = false;   /* v124: true solo se il database rifiuta i dati nuovi: allora si manda il riassunto, come prima */
     let pubOkAt = 0, pubErr = '', altro = null, veloce = null, firmaPrima = '', sveglia = null;
 
     /* casella nelle impostazioni (vale solo per questo dispositivo) */
@@ -9769,6 +9792,7 @@ window.PLForno = (function(){
         .map(m => ({ n: m.name, c: m.cat || '', p: +m.price || 0, i: m.ing || '', a: Array.isArray(m.all) ? m.all.filter(x => typeof x === 'number') : [],
           md: m.mode === 'parti' ? 'parti' : '', pp: +m.pp || 0, gs: +m.gusti || 0, sh: m.shape || '',
           /* v96: per togliere/raddoppiare ingredienti sul sito: tipo, pizza «bloccata», prezzo di ogni ingrediente (come al chiosco) */
+          h: m.half ? 1 : 0, ...['u', 'fp', 'fm'].reduce((o, x) => { if (m[x] != null) o[x] = m[x]; return o; }, {}),   /* v124: come occupa il forno, se il prodotto ha valori suoi */
           k: kindOf(m), fx: fixedPizza(m) ? 1 : 0, ip: kindOf(m) === 'pizza' ? ingsOf(m).map(x => +extraPrice(x) || 0) : [] }));
     }
     /* v96: ingredienti da aggiungere, impasti speciali e sconto per gli ingredienti tolti (gli stessi del chiosco) */
@@ -9785,9 +9809,14 @@ window.PLForno = (function(){
         while (n < MAXQ && FN.fitAt(b, [{ name: '__tonda__', q: n + 1, price: 0, g: 'pizze' }], idx, j) === 'verde') n++;
         const fam = FN.fitAt(b, [{ name: 'Pizza famiglia', q: 1, price: 0, g: 'pizze' }], idx, j) === 'verde' ? 1 : 0;
         const metro = FN.fitAt(b, [{ name: 'Pizza al metro', q: 1, price: 0, g: 'pizze' }], idx, j) === 'verde' ? 1 : 0;
-        out.push({ t: s.t1, n: n, f: fam, m: metro });   /* oggetto: Firestore non accetta liste dentro liste */
+        /* v124: se nella Linea del forno la colonna non è LIBERI (margine, pieno, troppo) sul sito quell'ora è «Pieno», anche se si potrebbe preparare prima */
+        const lib = colLibera(b, j); out.push(lib ? { t: s.t1, n: n, f: fam, m: metro, p: 0 } : { t: s.t1, n: 0, f: 0, m: 0, p: 1 });   /* oggetto: Firestore non accetta liste dentro liste */
       });
-      return { d: d0, s: out };
+      /* v124: lo stato vero di ogni fascia (squadra, forno, friggitrice: usato e massimo). Il sito prova il carrello con lo stesso motore della cassa:
+         anche con fritti, famiglia, metro e «sotto lu focu» il cliente vede gli stessi orari che la cassa accetta. Solo numeri, nessun nome */
+      const r = { d: d0, s: out };
+      if (!pubCorto) r.g = b.slots.map(s => ({ a: s.t0, b: s.t1, w: s.w, o: s.o, f: s.f, x: s.capW, y: s.capO, z: s.capF }));
+      return r;
     }
     function pubblica(forza){
       if (!cloud.db || (ricevo() && !(cloud.ready && lockOk))) return;   /* v112: mai orari calcolati prima di aver letto tutti gli ordini, e mai da un secondo dispositivo (prima scriveva «chiuso» al sito) */
@@ -9795,12 +9824,13 @@ window.PLForno = (function(){
       let dati;
       try {
         dati = { v: 2, aperto: ricevo() && lockOk, slot: fornoCfgRaw().slot || 15, menu: menuPub(), ex: extraPub(), diet: dietPub(), less: lessOn() ? 1 : 0, giorni: ricevo() && lockOk ? [giornoPub(d0), giornoPub(d1)] : [] };
+        if (!pubCorto) dati.fn = FN.cfgOf(fornoCfgRaw());
       } catch(e){ console.warn('pub/sito', e); return; }
       const sig = JSON.stringify(dati);
       /* scrive solo se qualcosa è cambiato (al massimo ogni 4 s) e comunque ogni 5 minuti per dire «la cassa è accesa» */
       if (!forza && ((sig === pubSig && Date.now() - pubAt < 5 * 60000) || Date.now() - pubAt < 4000)) return;
       pubSig = sig; pubAt = Date.now(); dati.at = Date.now();
-      cloud.db.doc('pub/sito').set(dati).then(() => { pubOkAt = Date.now(); pubErr = ''; segnale(); }, e => { console.warn('pub/sito', e); pubErr = (e && e.message) || 'errore'; pubSig = ''; segnale(); });
+      cloud.db.doc('pub/sito').set(dati).then(() => { pubOkAt = Date.now(); pubErr = ''; segnale(); }, e => { console.warn('pub/sito', e); if (!pubCorto && e && /denied|not_granted|insufficient|invalid|argument/i.test((e.code || '') + ' ' + (e.message || ''))){ pubCorto = true; pubSig = ''; pubAt = 0; pubblica(true); return; } pubCorto = false; pubErr = (e && e.message) || 'errore'; pubSig = ''; segnale(); });
     }
 
     /* un solo PC riceve gli ordini: «lucchetto» con battito ogni minuto */
@@ -9828,7 +9858,7 @@ window.PLForno = (function(){
       const b = d0 === startOfDay(Date.now()) ? fornoBase() : fornoBase(d0 + 60000), min = Date.now() + ANTICIPO * 60000;
       for (let j = Math.max(0, b.cur); j < b.slots.length; j++){
         if (b.slots[j].t1 < min) continue;
-        if (FN.fitAt(b, items, menuIdx(), j) === 'verde') return b.slots[j].t1;
+        if (colLibera(b, j) && FN.fitAt(b, items, menuIdx(), j) === 'verde') return b.slots[j].t1;
       }
       return 0;
     }
@@ -9924,7 +9954,7 @@ window.PLForno = (function(){
        se sì aggiorna subito il sito e i clienti, senza aspettare il giro dei 15 secondi */
     function firma(){
       const da = startOfDay(Date.now());
-      return JSON.stringify([(state.orders || []).filter(o => o && ((o.due || 0) >= da || (o.at || 0) >= da)).map(o => [o.id, o.status, o.due || 0, o.started ? 1 : 0, o.total, (o.items || []).length]), state.forno && state.forno[dayKey(Date.now())]]);
+      return JSON.stringify([(state.orders || []).filter(o => o && ((o.due || 0) >= da || (o.at || 0) >= da)).map(o => [o.id, o.status, o.due || 0, o.started ? 1 : 0, o.total, (o.items || []).map(i => i.name + '×' + i.q).join()]), state.forno && state.forno[dayKey(Date.now())], fornoCfgRaw()]);
     }
     function guarda(){
       if (!pronta()) return;
@@ -9951,6 +9981,7 @@ window.PLForno = (function(){
       if (!confirm('Collegare il sito a QUESTO dispositivo?\n\nFallo solo sul PC della cassa: riceverà gli ordini del sito e invierà gli orari liberi del forno.')) return;
       box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true }));
     });
+    window.plWebOn = () => (ricevo() && lockOk) || !!(altro && altro.aperto && Date.now() - (+altro.at || 0) < 7 * 60000);
     setInterval(segnale, 5000);
     (function ascoltaAltro(){
       if (window.PL_CLOUD !== 'firebase') return;
